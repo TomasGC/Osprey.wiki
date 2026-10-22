@@ -2,26 +2,59 @@
 
 ## Problem
 
-A photo/video library accumulated over 10+ years of camera dumps, phone syncs, and app forwards ends up with nested date folders, sync-tool copy-suffix noise ("photo (2).jpg"), byte-identical duplicates, visually-identical-but-different-bytes duplicates (recompression, re-export, cross-device forwards), timestamps scrambled by sync/forwarding, and inconsistent camera/screenshot/app filenames. Osprey is a six-action cleanup pipeline for exactly this, validated against a real multi-year library before any of it is trusted.
+A photo and video library built over 10+ years of camera dumps, phone syncs and app forwards ends up with files in the wrong or no year folder, nested date folders, sync-tool copy-suffix noise ("photo (2).jpg"), byte-identical duplicates, same-picture-different-bytes duplicates (recompression, re-export, cross-device forwards), scrambled timestamps and inconsistent file names. On Android the media is also spread over many places (Camera, WhatsApp, Pictures, Videos). Osprey cleans this up, and every rule was validated against a real multi-year library before it was trusted.
 
-## The six actions (all proven in the Python POC)
+## Principles
 
-1. **Flatten** — collapse nested `<year>/<month>/[<day>]/files` folders into the year folder. Handles the one real collision case: two subfolders producing the same destination filename.
-2. **Rename** — strip sync/OS copy-suffix noise ("photo (2).jpg", "photo - Copy.jpg", "photo_1.jpg"), while deliberately leaving multi-digit underscore suffixes alone (`_12`, `DSC_0067`) because those are real camera/sequence filenames, not copy markers.
-3. **Dedupe** — remove byte-identical duplicates. The safest, highest-confidence action in the tool; never touches anything already parked in `TODELETE`.
-4. **Dates** — fix scrambled timestamps, in priority order: EXIF, then video-container metadata, then a date parsed from the filename. That priority order is a product decision, validated by hand against a real library (idempotent re-run, zero mismatches on a 207-file sample).
-5. **Standardize** — rename every file to `IMG_YYYY-MM-DD_HH-MM-SS` / `VID_...`, resolving its own date independently of whether Dates has already run.
-6. **Visual Dupes** — find same-photo-different-bytes duplicates (perceptual hash) that byte-hash dedup can never catch, including recompression and cross-date forwards. Burst-mode frames (visually near-identical, but N distinct real shots) are explicitly recognized and excluded from being treated as duplicates of each other. Always review-before-apply, never auto-applied — perceptual similarity can still be wrong (e.g. an annotated photo vs. its clean original).
+- **Scan, review, apply.** Scan shows the exact plan; apply performs that plan and nothing else. Nothing is applied automatically.
+- **Nothing is deleted.** Files that are not wanted move to the [[Trash]]; the user decides when to clear it.
+- **Never overwrite.** A name collision gets a suffix, never replaces a file.
+- **Idempotent.** Running an action again right after applying it finds nothing to do.
+- **Never guess.** A file whose date cannot be resolved stays where it is and is listed.
+- **Local only.** No cloud, no account, no server.
 
-Only Visual Dupes requires manual per-group review; the other five run scan → dry-run count → apply.
+## Library layout
+
+```
+<library root>/
+  2016/  2017/  ...  2022/      year folders: the keepers
+  Trash/<year>/<action>/        files an action set aside (Dedupe, VisualDupes)
+```
+
+The library root is the folder the user picks. `Trash` is not a four-digit folder, so no action ever treats it as a year. See [[Trash]].
+
+## Actions
+
+Most actions run on the selected year folder; two run on the library root. Suggested order: Flatten, Year folders, Rename, Dedupe, Visual Dupes, Dates, Standardize. None depends on another's output.
+
+| Action | Runs on | In one line |
+|--------|---------|-------------|
+| [[Flatten\|Action Flatten]] | year | Collapse nested date folders into the year folder |
+| [[Year folders\|Action Year Folders]] | library root | Move each file into the folder of its capture year, fixing misfiled ones |
+| [[Rename\|Action Rename]] | year | Strip sync and OS copy-suffix noise when safe |
+| [[Dedupe\|Action Dedupe]] | year | Set byte-identical duplicates aside in the Trash |
+| [[Visual Dupes\|Action Visual Dupes]] | year | Find same-picture-different-bytes duplicates, reviewed per group, burst-aware |
+| [[Dates\|Action Dates]] | year | Set timestamps from EXIF, video metadata or the file name |
+| [[Standardize\|Action Standardize]] | year | Rename to `IMG_YYYY-MM-DD_HH-MM-SS` / `VID_...` |
+| [[Migrate old trash\|Action Migrate Old Trash]] | library root | One-time move of old `TODELETE` folders into the Trash |
+
+How a capture date is decided, shared by Dates, Standardize and Year folders: [[Date Resolution]].
 
 ## Platforms
 
-- **Desktop** (Windows/Unix) — where the product already works today (Python POC); the Kotlin rework proves end-to-end viability here first, before Android-specific complexity (scoped storage, bundled ffmpeg) enters the picture.
-- **Android** — the platform the Python/pywebview build structurally cannot reach at all. Storage access goes through Android's Storage Access Framework (SAF) rather than raw file paths; see [[Architecture]].
+- **Desktop** (Windows/Unix): all actions. Needs `ffmpeg` and `ffprobe` on the path to read video dates and frames; without them video dates and frames are skipped instead of failing. Dates sets the Created time on Windows only, the modified time elsewhere. The library folder is remembered between runs.
+- **Android** (API 26+): all actions through the Storage Access Framework, with the library folder picked through the system picker. **Dates is scan-only** there. See [[Android Platform]].
 
-## Explicitly out of scope
+## Planned
 
-- No cloud sync, no account, no server — fully local to the device/library being cleaned.
-- No automatic application of anything perceptual (Visual Dupes) — always scan → review → apply.
-- No reinterpretation of the POC's validated behavior during the rework — every `:core` port issue treats the Python POC as the spec/oracle, not as a starting point to redesign from.
+Tracked in [[Roadmap]].
+
+- [[Settings|Planned Settings]] (#39): persisted output folder and input folders, each with a Move / Copy switch; the action screens then only ask for the year.
+- [[Reorg|Planned Reorg]] (#40): the first action, gathering media from several folders into the output's year folders; replaces Year folders.
+- [[Trash screen|Planned Trash Screen]] (#41): review and empty the Trash by year and action.
+
+## Out of scope
+
+- No cloud sync, no account, no server.
+- No automatic application of anything perceptual (Visual Dupes): always scan, review, apply.
+- No inline video playback on desktop: video cards show their representative frame and open the file in the system player.

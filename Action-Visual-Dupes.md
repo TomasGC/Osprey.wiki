@@ -1,0 +1,24 @@
+# Visual Dupes
+
+Finds the same picture saved as different bytes (recompression, re-export, a forward through a messaging app), which byte-level [[Dedupe|Action Dedupe]] can never catch. It is the only action that needs a human review per group.
+
+**Runs on:** the selected year folder. **Status:** shipped on desktop and Android. Since #38 unchecked files go to `Trash/<year>/VisualDupes`.
+
+## What it does
+
+- Images and videos are compared with a perceptual hash (videos use one representative frame, the same one shown on the card).
+- **Burst-mode frames** (visually near-identical but distinct real shots) are recognized and never treated as duplicates of each other.
+- The match threshold is deliberately strict (#26): distinct-but-similar shots of the same scene are not grouped.
+- It is always **review before apply**, per group. The user checks the ones to keep; "Move unchecked" sends the rest to `Trash/<year>/VisualDupes`. At least one file must stay checked, and a group with nothing unchecked moves nothing.
+- A name collision in the Trash gets `__dupN`. A file that vanished since the scan is skipped, not an error.
+
+## The screen
+
+A grid of groups with stats chips, a lightbox preview, and burst badges. Video cards show the representative frame with a play badge; on desktop a click opens the file in the system player (no inline playback). On Android the grid wraps to about two columns on its own.
+
+## Notes
+
+- This action has no automatic apply by design: perceptual similarity can still be wrong, for example an annotated photo against its clean original.
+- Recompression is proven end to end against real JPEGs in a permanent test.
+
+_Screenshots and a short clip will be added once the app is finished._

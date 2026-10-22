@@ -1,50 +1,42 @@
 # Roadmap
 
-Tracked as [GitHub Issues](https://github.com/TomasGC/Osprey/issues) and the [project board](https://github.com/users/TomasGC/projects/13). Each issue is written with product rationale, an architecture decision, an implementation plan, and a definition of done — this page is the sequencing, not a restatement of each issue's content.
+Tracked as [GitHub Issues](https://github.com/TomasGC/Osprey/issues) and the [project board](https://github.com/users/TomasGC/projects/13). Each issue carries the product rationale, the engineering scope, a definition of done and, once merged, a resolution note. This page is the sequencing, not a restatement of each issue.
 
-## #1 — Scaffold ✅ done
+## Done
 
-`:core`/`:desktop`/`:app` Gradle modules, CI wired to Condor. See [[Architecture]].
+**Foundation and the Kotlin rework (#1 to #15)**
 
-## #2 — Core interfaces
+- #1 Scaffold: `:core`, `:desktop`, `:app`, CI wired to Condor.
+- #2 Core interfaces: `FileSystemRepository` and `MediaMetadataReader`, in-memory fakes, KDoc contracts.
+- #3 to #8 The six actions ported into `:core` against the fakes: Flatten, Rename, Dedupe, Dates, Standardize, Visual Dupes (hand-rolled perceptual hash, union-find, burst rule).
+- #9 Android SAF feasibility spike: no performance cliff, no interface shape change needed.
+- #10 Desktop implementations, with a permanent real-files end-to-end test.
+- #11 and #12 Desktop UI: sidebar and the five simple tabs, then the Visual Dupes screen.
+- #13 and #14 Android implementations and UI: drawer navigation, all actions, Dates scan-only.
+- #15 Python POC retired: Kotlin-only README, GPL-3.0.
 
-`FileSystemRepository`/`MediaMetadataReader`, defined in `:core` with in-memory fakes, no real implementation yet. Everything else in `:core` depends on this landing first.
+**Fixes and additions since**
 
-## #9 — Android SAF feasibility spike (parallel with #3-8)
+- #26 Visual Dupes threshold tightened so distinct-but-similar shots are no longer grouped.
+- #32 Android first-run screen now paints the app theme background.
+- #34 Dates and Standardize: impossible capture dates are rejected and video UTC times converted to local.
+- #36 Year folders action: group files into year folders by capture date.
+- #38 Trash: Dedupe and Visual Dupes park files in `<root>/Trash/<year>/<action>`, plus a one-time migration of old `TODELETE` folders. Checked on the Android emulator and on a copy of the real test set.
 
-The highest-uncertainty item in the backlog, run alongside the `:core` ports rather than after them, specifically because its answer may force a shape change on #2's interfaces before more code builds on top of them. Time-boxed, throwaway code, output is a decision document.
+## Next
 
-## #3-8 — Port the six actions into `:core`
+Three issues, in this order, each building on the one before.
 
-Each ports one action from the Python POC (treated as spec/oracle, not code to carry forward — see [[Architecture]]), against `FileSystemRepository`/`MediaMetadataReader`'s fakes:
+1. **#39 Settings.** Persisted output folder and a list of input folders, each with a Move / Copy switch; the action screens ask only for the year. Needs the Trash from #38 (it lives in the output folder).
+2. **#40 Reorg.** The first action: gather media from every input folder into the output's year folders, with safe move (copy, verify, delete) and a content-based skip so Copy mode never duplicates. Replaces the Year folders action. Needs #38 and #39.
+3. **#41 Trash screen.** Review the Trash by year and action, clear per scope or everything, with confirmation. Needs #38; the icon placement follows #39.
 
-- #3 Flatten
-- #4 Rename
-- #5 Dedupe
-- #6 Dates
-- #7 Standardize
-- #8 Visual Dupes (highest-value, highest-risk: perceptual hash, burst-frame handling)
+## Open, deferred
 
-## #10 — Desktop: real `FileSystemRepository`/`MediaMetadataReader`
+- **#29 Android all-files access.** The one real way to write modified times on Android. Deliberately deferred: it is heavyweight, Play-Store-gated, and the real library no longer has files with a wrong modified time, so it matters less for now.
 
-Plain Windows/Unix paths. Desktop goes first because it's the platform that already works today (the POC) — this is what proves the Kotlin rework end-to-end before Android-specific complexity enters the picture.
+## Known follow-ups, not yet issues
 
-## #11 — Desktop: UI shell + simple actions
-
-The first point in the rework where someone can actually open Osprey-in-Kotlin and clean up a real folder. Scoped to the five non-review actions (Flatten/Rename/Dedupe/Dates/Standardize); Visual Dupes' heavier UI is split out to #12 so this ships sooner.
-
-## #12 — Desktop: Visual Dupes UI
-
-Grid, lightbox, burst-set badges, stats chips — ports the POC's already-validated, already-redesigned screen as-is. Review-before-apply, never auto-applied.
-
-## #13 — Android: real `FileSystemRepository`/`MediaMetadataReader`
-
-Turns #9's findings into a real implementation. Everything upstream (the whole `:core` port) was designed so this is the *only* place Android's storage model has to be dealt with.
-
-## #14 — Android: Compose UI for all actions
-
-The payoff for the whole Android track: an installable app running the same six actions against a real camera roll / synced folder, mobile-adapted layout, same scan → review → apply mental model as desktop.
-
-## #15 — Retire the Python POC
-
-Once Kotlin desktop is confirmed at parity, the POC (`Python-POC/`) is a deliberate, confirmed cutover — not left around as a "safety net" that's actually just two implementations to maintain.
+- Standardize for videos shot in another timezone: prefer the file name's local time when it matches the container instant within two minutes at a whole-timezone offset.
+- Remove the `TODELETE*` skip rules from the other actions once a migrated library is the norm.
+- An "Empty trash" action is part of #41; nothing else ever deletes.

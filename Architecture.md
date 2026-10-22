@@ -1,39 +1,69 @@
 # Architecture
 
-## Module layout
+## Modules
 
-Plain `kotlin("jvm")` core, one app module per platform — the same shape this org already ships twice (Anglerfish's DNS/NAT core, Raven), not Kotlin Multiplatform with `expect`/`actual`.
+Plain `kotlin("jvm")` core, one app module per platform: the same shape this org already ships in Anglerfish and Raven, not Kotlin Multiplatform with `expect`/`actual`.
 
 ```
-:core      Business logic only. Zero Android/Desktop imports. "What should happen,"
-           never "how to touch the OS." Depends on nothing platform-specific.
-:desktop   Compose Desktop app. Real FileSystemRepository/MediaMetadataReader for
-           plain Windows/Unix paths.
-:app       Compose Android app. Real FileSystemRepository/MediaMetadataReader for
-           Android's scoped storage (SAF).
+:core      Business logic only. Zero Android or Desktop imports. "What should happen",
+           never "how to touch the OS".
+:desktop   Compose Desktop app. Real filesystem and metadata implementations for plain
+           Windows/Unix paths.
+:app       Compose Android app. Real implementations over the Storage Access Framework (SAF).
 ```
 
-`:desktop` and `:app` both depend on `:core`; `:core` depends on neither. (Named `:app`, not `:android` — see [[Development Conventions]] for why.)
+`:desktop` and `:app` depend on `:core`; `:core` depends on neither. The Android module is `:app`, not `:android`: see [[Development Conventions]].
 
-## The two interfaces every action needs
+## The two platform interfaces
 
-Every one of the six actions in [[Product Requirements]] needs to answer "what files exist, what's their timestamp/EXIF/video metadata, how do I rename/move them" — on two very different storage models. Two interfaces, defined in `:core`, with no implementation there:
+Defined in `:core`, implemented per platform. `:core` never sees a `java.nio.file.Path` or a SAF `Uri`, only these.
 
-- **`FileSystemRepository`** — list entries in a folder, rename, move, read/write timestamps, read raw bytes (for hashing).
-- **`MediaMetadataReader`** — EXIF datetime, video-container creation-time, decode an image (or a video frame) into a plain pixel buffer for perceptual hashing.
+- **`FileSystemRepository`**: `list`, `rename`, `move`, `createFolder`, `deleteEmptyFolder`, `readBytes`, `readTimestamps`, `writeTimestamps`. Every method takes and returns an opaque `FileHandle`. `list` of a missing folder is empty, not an error. `rename`, `move` and `createFolder` never overwrite: they throw `FileAlreadyExistsException`; `deleteEmptyFolder` throws `DirectoryNotEmptyException`. `createFolder` is idempotent for an existing folder.
+- **`MediaMetadataReader`**: EXIF capture time for images, container creation time for video, and decoding an image or one video frame into a plain pixel buffer for perceptual hashing.
 
-`:core` never sees a `java.nio.file.Path` or a SAF `Uri`/`DocumentFile` — only these interfaces. That's deliberate: Android's real implementation won't have a `Path` for an arbitrary user-picked folder in general, so keeping `:core` on an interface means that distinction never leaks into planning logic. In-memory fake implementations of both, in `:core`'s own test sources, back every planner's unit tests from here on.
+In-memory fakes of both back every planner's unit tests, so planning logic is tested without a disk, a phone or ffmpeg.
 
-This is the same dependency-inversion shape Anglerfish already ships (`BlocklistRepository`/`AppRepository` interfaces in `:core`, real implementations kept in `:app`, deliberately excluded from `:core`'s coverage gate because OS/network glue isn't meaningfully unit-testable).
+## Planners
 
-## Android's open question: SAF
+Every action is a planner in `:core` with the same three steps: **plan** reads and returns a plan, **describe** turns it into the log lines the user reviews, **apply** performs exactly that plan. Planners share small building blocks instead of each re-deriving them:
 
-Android's scoped storage means a user-picked folder outside app-private storage typically comes back as a SAF tree URI + `DocumentFile`, not a raw path — the exact thing every `:core` planner assumes it can get via `FileSystemRepository`. A dedicated spike answers, against a real device: whether SAF operations cover everything the interface needs at acceptable performance for hundreds of files, whether a real path is ever recoverable from a SAF tree, and whether `ffmpeg-kit-android` needs a real path or can consume a `Uri` directly. If the answer forces an interface shape change (e.g. an opaque handle instead of a path-like value), that's a tracked follow-up on the interface issue, not a silent reinterpretation later — see [[Roadmap]].
+- **`resolveMediaDate`** (with `utcToLocal`): the one date resolution used by Dates, Standardize and Year folders. EXIF, then video container (UTC converted to local), then the file name; a date before 1970 counts as missing.
+- **`TrashLocation`, `TrashAction`, `TrashFolders`, `freeTrashName`**: where a year's trash lives (`<root>/Trash/<year>/<action>`), created lazily so a run with nothing to move leaves no clutter, and one shared `__dupN` collision rule.
+- **Visual Dupes** uses a hand-rolled perceptual hash, a union-find for grouping and a burst-id rule. It has no `apply()` on purpose: review-before-apply lives in the UI, and "move unchecked" is a separate core function.
+
+Planners that run on the library root (Year folders, Migrate old trash) take the root handle; the others take the selected year folder plus a `TrashLocation` where they park files.
+
+## Desktop implementation
+
+- `DesktopFileSystemRepository` over `java.nio.file`; wraps `java.nio` exceptions as the interface's own, keeping the cause.
+- `DesktopMediaMetadataReader`: EXIF through metadata-extractor, video dates and frames through `ffprobe`/`ffmpeg`. Missing ffmpeg degrades gracefully instead of failing.
+- Created time is written on Windows through `BasicFileAttributeView`; elsewhere only the modified time is set.
+- The library path is saved in `~/.osprey/config.json`, merged on write so future keys are never dropped.
+
+## Android implementation
+
+- `AndroidFileSystemRepository` over `DocumentFile` and `DocumentsContract`; `AndroidMediaMetadataReader` with `androidx.exifinterface` for EXIF and `MediaMetadataRetriever` for video.
+- Measured on an API 34 emulator with 120 files: list 133 ms cold / 46 ms warm, rename 58 ms, move 52 ms. No performance cliff.
+- Raw-path recovery from a SAF tree works for primary storage but is an undocumented trick, so it is a fast path at most, never the design.
+- `ffmpeg-kit-android` was dropped before any code used it: it is archived and unmaintained, and `MediaMetadataRetriever` provides the same video date and frame with no third-party dependency.
+- `move` renames before moving: a `DocumentFile` wrapper from `fromSingleUri` cannot rename after a move.
+- `writeTimestamps` is a permanent no-op. SAF exposes no writable timestamp column and scoped storage blocks a raw-path write, so Dates is scan-only on Android.
+- `FileHandle` stayed an opaque marker throughout: the SAF spike confirmed the interface needed no shape change.
+
+## UI structure
+
+- **Desktop:** a collapsible sidebar (library and year picker, one button per action). **Android:** a navigation drawer with the same entries, chosen over a bottom bar because there are too many destinations.
+- Most actions share one generic `SimpleActionController<Plan>` and `ActionPane`: scan caches the plan, apply consumes that exact plan once, never re-scanning. The planners themselves stay separate.
+- Year folders and Migrate old trash use a root-scoped path of the same controller, work without a selected year, and refresh the year list after apply. Migrate old trash is listed only while old folders exist.
+- Visual Dupes is its own screen (grid, stats, lightbox, burst badges); on Android the grid wraps to about two columns by itself.
+- Dates on Android shows its limit in the UI: Apply is disabled with an inline explanation.
 
 ## CI
 
-Wired to this org's shared Condor Gradle pipelines (`push-ci.yml`, `pr-ci.yml`, `cd.yml`), the same pattern as Otter and Anglerfish: validation + lint (detekt, ktlint, Android Lint, OSV dependency scan, secret scan) beside a chained unit → integration-mock → integration-real tier, then APK build + size gate and a merged Kover coverage gate. `:core` carries `test`/`integrationMock`/`integrationReal` JVM test suites from the start so later issues only add sources, never touch build wiring.
+Wired to the org's shared Condor Gradle pipelines (`push-ci.yml`, `pr-ci.yml`, `cd.yml`), the same pattern as Otter and Anglerfish: validation and lint (detekt, ktlint, Android Lint, dependency scan, secret scan), then unit, integration-mock and integration-real test tiers, then the APK build and a merged Kover coverage gate. `:core` and `:desktop` carry `test`, `integrationMock` and `integrationReal` suites. The Android instrumented job is intentionally skipped.
 
-## Explicitly not a continuation of the Python POC
+Dependency verification metadata regenerated on Windows misses Linux-only artifacts that only CI resolves (`aapt2`, Compose Desktop and skiko runtimes); when that happens the Linux hashes are added explicitly.
 
-The Python app (same repo, `Python-POC/`) is the spec and oracle for behavior — every action's validated rules (copy-suffix cutoff, date priority order, burst-frame handling) carry over exactly — but it is not code being wrapped or ported line-for-line. The Kotlin build is a fresh implementation treated as a re-platform of a proven design, not a port, specifically so Python-specific shortcuts (e.g. pywin32 for Windows Created-time) get replaced by whatever the native target actually offers (e.g. desktop's `BasicFileAttributeView`) instead of carried along out of inertia.
+## Origin
+
+The Python proof of concept was the spec and oracle for behavior: every action's validated rules carried over exactly. The Kotlin build is a re-platform, not a line-by-line port, so Python-specific shortcuts were replaced by what each platform offers natively. The POC was never committed to the repository.

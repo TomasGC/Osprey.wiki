@@ -1,0 +1,23 @@
+# Dates
+
+Sets each file's timestamps from its best known capture date, so gallery apps sort the library correctly.
+
+**Runs on:** the selected year folder. **Status:** shipped on desktop; **scan-only on Android** (see [[Android Platform|Android Platform]]).
+
+## What it does
+
+- The date comes from the shared [[date resolution|Date Resolution]]: EXIF, then video container metadata, then a date parsed from the file name.
+- A file whose timestamps already match is left alone. A file with no resolvable date is listed as unfixable.
+- Both created and modified times are set where the platform allows it: on Windows both, elsewhere on desktop the modified time.
+- Reference point: Google Photos orders a library by EXIF date taken, then by file modified time, and ignores file names. This is why fixing the modified time matters.
+
+## On Android
+
+Scan works normally, but the framework allows no timestamp writes and Android has no API for a creation time. Apply is disabled and the screen says why. [#29](https://github.com/TomasGC/Osprey/issues/29) tracks the one remaining option, the "all files access" permission, deliberately deferred.
+
+## Notes
+
+- Idempotent: applying and scanning again finds nothing.
+- Checked against the original Python behavior on 117 real files: no mismatches across the POC, desktop and Android once video UTC times are converted to local.
+
+_Screenshots and a short clip will be added once the app is finished._

@@ -1,0 +1,27 @@
+# Android platform
+
+What is the same as desktop, and the limits that come from Android itself.
+
+## Access to files
+
+Android reaches files through the Storage Access Framework (SAF): the user picks a folder with the system picker and grants access to it. Osprey keeps that grant between launches. All actions run on top of it, through the same `:core` planners as desktop.
+
+Measured on an API 34 emulator with 120 files: listing 133 ms cold and 46 ms warm, a rename 58 ms, a move 52 ms. Nothing slow enough to matter in an interactive screen.
+
+## Limits
+
+- **Dates is scan-only.** SAF exposes no writable timestamp column, and scoped storage blocks writing through a raw path even when one can be recovered. Android also has no API at all to set a creation time. Apply is disabled and the screen explains why.
+- **Only primary storage for the raw-path trick.** It is an unofficial fast path, never something the design relies on.
+- **One grant per folder.** Each folder Osprey reads from or writes to needs its own persisted grant; the planned [[Settings|Planned Settings]] page handles several.
+
+## Decisions
+
+- `ffmpeg-kit-android` was dropped before any code used it (archived, unmaintained). Video dates and frames come from `MediaMetadataRetriever`, with no third-party dependency.
+- Navigation is a drawer, not a bottom bar: there are too many destinations for a bottom bar, and the drawer maps one to one onto the desktop sidebar.
+- The app is dark-only by design.
+
+## Possible later
+
+The "all files access" permission would allow writing modified times. It is heavyweight and gated by the Play Store, and the real library no longer has wrong modified times, so it is deferred in [#29](https://github.com/TomasGC/Osprey/issues/29).
+
+_Screenshots will be added once the app is finished._

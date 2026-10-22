@@ -1,16 +1,31 @@
 # Osprey
 
-Photo/video library cleanup pipeline — flatten nested date folders, strip sync/OS duplicate-copy suffixes, remove byte-identical duplicates, find visually-identical duplicates (perceptual hash, burst-aware), fix timestamps from EXIF/video metadata or the filename, and standardize filenames.
+Photo and video library cleanup tool for desktop (Windows/Unix) and Android. It sorts a library into year folders, strips sync copy-suffix noise, finds exact and visually-identical duplicates (burst-aware), fixes timestamps from EXIF, video metadata or the filename, and standardizes file names. Nothing is ever deleted: unwanted files are moved to a `Trash` folder for the user to clear out.
 
-Proven as a Python/pywebview desktop app against a real 10+ year photo library. Being rebuilt from scratch in Kotlin to reach native Windows/Unix desktop and Android from one codebase — see [[Product Requirements]] for what it does and [[Architecture]] for how.
+Every action works the same way: **scan, review, apply**. Scan shows exactly what would change; apply performs that exact plan.
+
+One Kotlin codebase: a platform-independent `:core` (all the planning logic) with a Compose Desktop app and a Jetpack Compose Android app on top. It is a Kotlin rewrite of a Python proof of concept that was validated against a real 10+ year photo library; the POC was the behavioral spec and was never published.
+
+## Status
+
+Shipped on desktop and Android: Flatten, Year folders, Rename, Dedupe, Visual Dupes, Dates, Standardize, the Trash layout and the one-time migration of old `TODELETE` folders. Dates is scan-only on Android (platform limit, see [[Product Requirements]]).
+
+Next, in order: persisted Settings with input and output folders, Reorg from several folders, a Trash screen. See [[Roadmap]].
 
 ## Pages
 
-- [[Product Requirements]] — what the tool does, from a user point of view, validated by the Python POC
-- [[Architecture]] — module layout (`:core`/`:desktop`/`:app`), the two storage/metadata interfaces, CI
-- [[Roadmap]] — backlog sequencing, issue by issue
-- [[Development Conventions]] — commit format, branch naming, test tiers, CI wiring
+- [[Product Requirements]]: the problem, principles, library layout, the action table, platforms
+- Actions: [[Flatten|Action Flatten]], [[Year folders|Action Year Folders]], [[Rename|Action Rename]], [[Dedupe|Action Dedupe]], [[Visual Dupes|Action Visual Dupes]], [[Dates|Action Dates]], [[Standardize|Action Standardize]], [[Migrate old trash|Action Migrate Old Trash]]
+- Concepts: [[Trash]], [[Date Resolution]], [[Android Platform]]
+- Planned: [[Settings|Planned Settings]], [[Reorg|Planned Reorg]], [[Trash screen|Planned Trash Screen]]
+- [[Architecture]]: modules, the two platform interfaces, how each platform implements them, UI structure, CI
+- [[Roadmap]]: what is done, what is next and why, issue by issue
+- [[Development Conventions]]: commits, branches, tests, the local gate, the per-issue workflow
 
-## Backlog
+Screenshots and short clips of each action will be added once the app is finished.
 
-Tracked as [GitHub Issues](https://github.com/TomasGC/Osprey/issues) and the [project board](https://github.com/users/TomasGC/projects/13).
+## Links
+
+- Code and README: [TomasGC/Osprey](https://github.com/TomasGC/Osprey)
+- Backlog: [GitHub Issues](https://github.com/TomasGC/Osprey/issues) and the [project board](https://github.com/users/TomasGC/projects/13)
+- License: GPL-3.0
