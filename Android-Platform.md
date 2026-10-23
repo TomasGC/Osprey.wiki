@@ -4,7 +4,7 @@ What is the same as desktop, and the limits that come from Android itself.
 
 ## Access to files
 
-Android reaches files through the Storage Access Framework (SAF): the user picks a folder with the system picker and grants access to it. Osprey keeps that grant between launches. All actions run on top of it, through the same `:core` planners as desktop.
+Android reaches files through the Storage Access Framework (SAF): the user picks a folder with the system picker and grants access to it. Osprey keeps one grant per folder between launches. All actions run on top of it, through the same `:core` planners as desktop.
 
 Measured on an API 34 emulator with 120 files: listing 133 ms cold and 46 ms warm, a rename 58 ms, a move 52 ms. Nothing slow enough to matter in an interactive screen.
 
@@ -12,7 +12,7 @@ Measured on an API 34 emulator with 120 files: listing 133 ms cold and 46 ms war
 
 - **Dates is scan-only.** SAF exposes no writable timestamp column, and scoped storage blocks writing through a raw path even when one can be recovered. Android also has no API at all to set a creation time. Apply is disabled and the screen explains why.
 - **Only primary storage for the raw-path trick.** It is an unofficial fast path, never something the design relies on.
-- **One grant per folder.** Each folder Osprey reads from or writes to needs its own persisted grant; the planned [[Settings|Planned Settings]] page handles several.
+- **One grant per folder.** Each folder Osprey reads from or writes to needs its own persisted grant; the [[Settings]] page manages several, releasing a grant when its folder is refused or removed.
 
 ## Decisions
 

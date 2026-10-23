@@ -8,16 +8,16 @@ One Kotlin codebase: a platform-independent `:core` (all the planning logic) wit
 
 ## Status
 
-Shipped on desktop and Android: Flatten, Year folders, Rename, Dedupe, Visual Dupes, Dates, Standardize, the Trash layout and the one-time migration of old `TODELETE` folders. Dates is scan-only on Android (platform limit, see [[Product Requirements]]).
+Shipped on desktop and Android: Flatten, Year folders, Rename, Dedupe, Visual Dupes, Dates, Standardize, the Trash layout, the one-time migration of old `TODELETE` folders, and Settings (an output folder and input folders, remembered between launches). Dates is scan-only on Android (platform limit, see [[Product Requirements]]).
 
-Next, in order: persisted Settings with input and output folders, Reorg from several folders, a Trash screen. See [[Roadmap]].
+Next, in order: Reorg from several folders, a Trash screen, then the testing and coverage work. See [[Roadmap]].
 
 ## Pages
 
 - [[Product Requirements]]: the problem, principles, library layout, the action table, platforms
 - Actions: [[Flatten|Action Flatten]], [[Year folders|Action Year Folders]], [[Rename|Action Rename]], [[Dedupe|Action Dedupe]], [[Visual Dupes|Action Visual Dupes]], [[Dates|Action Dates]], [[Standardize|Action Standardize]], [[Migrate old trash|Action Migrate Old Trash]]
-- Concepts: [[Trash]], [[Date Resolution]], [[Android Platform]]
-- Planned: [[Settings|Planned Settings]], [[Reorg|Planned Reorg]], [[Trash screen|Planned Trash Screen]]
+- Concepts: [[Settings]], [[Trash]], [[Date Resolution]], [[Android Platform]]
+- Planned: [[Reorg|Planned Reorg]], [[Trash screen|Planned Trash Screen]]
 - [[Architecture]]: modules, the two platform interfaces, how each platform implements them, UI structure, CI
 - [[Roadmap]]: what is done, what is next and why, issue by issue
 - [[Development Conventions]]: commits, branches, tests, the local gate, the per-issue workflow

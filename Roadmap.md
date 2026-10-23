@@ -22,14 +22,15 @@ Tracked as [GitHub Issues](https://github.com/TomasGC/Osprey/issues) and the [pr
 - #34 Dates and Standardize: impossible capture dates are rejected and video UTC times converted to local.
 - #36 Year folders action: group files into year folders by capture date.
 - #38 Trash: Dedupe and Visual Dupes park files in `<root>/Trash/<year>/<action>`, plus a one-time migration of old `TODELETE` folders. Checked on the Android emulator and on a copy of the real test set.
+- #39 Settings: a persisted output folder and input folders with a Move / Copy switch each, folder rules that refuse overlaps, a cog on both platforms, and Settings opening first on a fresh install. Checked on the Android emulator.
 
 ## Next
 
-Three issues, in this order, each building on the one before.
+Two features, in this order, then the testing work.
 
-1. **#39 Settings.** Persisted output folder and a list of input folders, each with a Move / Copy switch; the action screens ask only for the year. Needs the Trash from #38 (it lives in the output folder).
-2. **#40 Reorg.** The first action: gather media from every input folder into the output's year folders, with safe move (copy, verify, delete) and a content-based skip so Copy mode never duplicates. Replaces the Year folders action. Needs #38 and #39.
-3. **#41 Trash screen.** Review the Trash by year and action, clear per scope or everything, with confirmation. Needs #38; the icon placement follows #39.
+1. **#40 Reorg.** The first action: gather media from every input folder into the output's year folders, with safe move (copy, verify, delete) and a content-based skip so Copy mode never duplicates. The output is always scanned too, for misfiled files, and never needs to be an input. Replaces the Year folders action. Needs #38 and #39, both shipped.
+2. **#41 Trash screen.** Review the Trash by year and action, clear per scope or everything, with confirmation. Needs #38; the icon sits next to the Settings cog from #39.
+3. **#46 Testing.** Close the coverage gaps: 100% line and branch on `:core`, the stores and glue covered in CI, and the gate raised to match. After #40 and #41 so the new code is covered once.
 
 ## Open, deferred
 

@@ -2,6 +2,7 @@
 
 **Product**
 - [[Product Requirements]]
+- [[Settings]]
 - [[Trash]]
 - [[Date Resolution]]
 - [[Android Platform]]
@@ -17,7 +18,6 @@
 - [[Migrate old trash|Action Migrate Old Trash]]
 
 **Planned**
-- [[Settings|Planned Settings]]
 - [[Reorg|Planned Reorg]]
 - [[Trash screen|Planned Trash Screen]]
 

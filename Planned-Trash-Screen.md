@@ -16,4 +16,4 @@ Once actions park files in the [[Trash]], the user needs one place to see what i
 
 ## Depends on
 
-The Trash layout (#38, shipped); the icon placement follows [[Settings|Planned Settings]] (#39).
+The Trash layout (#38) and [[Settings]] (#39), both shipped; the icon sits next to the Settings cog.

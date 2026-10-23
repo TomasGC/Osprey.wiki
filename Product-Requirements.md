@@ -21,7 +21,11 @@ A photo and video library built over 10+ years of camera dumps, phone syncs and 
   Trash/<year>/<action>/        files an action set aside (Dedupe, VisualDupes)
 ```
 
-The library root is the folder the user picks. `Trash` is not a four-digit folder, so no action ever treats it as a year. See [[Trash]].
+The library root is the output media folder chosen in [[Settings]]. `Trash` is not a four-digit folder, so no action ever treats it as a year. See [[Trash]].
+
+## Settings
+
+One output media folder and a list of input media folders, each input with a Move / Copy switch, saved between launches. A fresh install opens Settings first; the actions then only ask for the year. Details and the folder rules: [[Settings]].
 
 ## Actions
 
@@ -42,14 +46,13 @@ How a capture date is decided, shared by Dates, Standardize and Year folders: [[
 
 ## Platforms
 
-- **Desktop** (Windows/Unix): all actions. Needs `ffmpeg` and `ffprobe` on the path to read video dates and frames; without them video dates and frames are skipped instead of failing. Dates sets the Created time on Windows only, the modified time elsewhere. The library folder is remembered between runs.
-- **Android** (API 26+): all actions through the Storage Access Framework, with the library folder picked through the system picker. **Dates is scan-only** there. See [[Android Platform]].
+- **Desktop** (Windows/Unix): all actions. Needs `ffmpeg` and `ffprobe` on the path to read video dates and frames; without them video dates and frames are skipped instead of failing. Dates sets the Created time on Windows only, the modified time elsewhere. The output and input folders are remembered between runs: see [[Settings]].
+- **Android** (API 26+): all actions through the Storage Access Framework, with every folder picked through the system picker (see [[Settings]]). **Dates is scan-only** there. See [[Android Platform]].
 
 ## Planned
 
 Tracked in [[Roadmap]].
 
-- [[Settings|Planned Settings]] (#39): persisted output folder and input folders, each with a Move / Copy switch; the action screens then only ask for the year.
 - [[Reorg|Planned Reorg]] (#40): the first action, gathering media from several folders into the output's year folders; replaces Year folders.
 - [[Trash screen|Planned Trash Screen]] (#41): review and empty the Trash by year and action.
 

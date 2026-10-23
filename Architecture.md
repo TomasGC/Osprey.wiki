@@ -31,6 +31,16 @@ Every action is a planner in `:core` with the same three steps: **plan** reads a
 - **`TrashLocation`, `TrashAction`, `TrashFolders`, `freeTrashName`**: where a year's trash lives (`<root>/Trash/<year>/<action>`), created lazily so a run with nothing to move leaves no clutter, and one shared `__dupN` collision rule.
 - **Visual Dupes** uses a hand-rolled perceptual hash, a union-find for grouping and a burst-id rule. It has no `apply()` on purpose: review-before-apply lives in the UI, and "move unchecked" is a separate core function.
 
+## Settings
+
+The folder rules and the state of the Settings screen are `:core` logic; only reading and writing is per platform.
+
+- **`FolderLocation`** (volume plus path segments, compared case-insensitively) lets two folders be compared without a platform path type: desktop builds one from a `Path`, Android from a SAF tree document id.
+- **`MediaSettings`** holds the output and the inputs (`COPY` or `MOVE`); changes that break a folder rule come back as a refusal naming both folders.
+- **`SettingsSession`** is the value a screen edits: each change returns the next session, with the refusal message when there is one, so the screens only save when the settings actually changed.
+- **`SettingsStore`** is the persistence interface. `DesktopSettingsStore` shares the config JSON file (merging on write, reading an older library path as the output); `AndroidSettingsStore` keeps JSON in the preferences and drops any folder whose persisted grant is gone.
+- On Android each folder is its own SAF grant, released as soon as a pick is refused or an input removed.
+
 Planners that run on the library root (Year folders, Migrate old trash) take the root handle; the others take the selected year folder plus a `TrashLocation` where they park files.
 
 ## Desktop implementation
@@ -38,7 +48,7 @@ Planners that run on the library root (Year folders, Migrate old trash) take the
 - `DesktopFileSystemRepository` over `java.nio.file`; wraps `java.nio` exceptions as the interface's own, keeping the cause.
 - `DesktopMediaMetadataReader`: EXIF through metadata-extractor, video dates and frames through `ffprobe`/`ffmpeg`. Missing ffmpeg degrades gracefully instead of failing.
 - Created time is written on Windows through `BasicFileAttributeView`; elsewhere only the modified time is set.
-- The library path is saved in `~/.osprey/config.json`, merged on write so future keys are never dropped.
+- The settings (output and input folders) are saved in `~/.osprey/config.json`, merged on write so other keys are never dropped.
 
 ## Android implementation
 
@@ -56,6 +66,7 @@ Planners that run on the library root (Year folders, Migrate old trash) take the
 - Most actions share one generic `SimpleActionController<Plan>` and `ActionPane`: scan caches the plan, apply consumes that exact plan once, never re-scanning. The planners themselves stay separate.
 - Year folders and Migrate old trash use a root-scoped path of the same controller, work without a selected year, and refresh the year list after apply. Migrate old trash is listed only while old folders exist.
 - Visual Dupes is its own screen (grid, stats, lightbox, burst badges); on Android the grid wraps to about two columns by itself.
+- Settings is a screen on both platforms, opened from a cog (sidebar bottom on desktop, drawer on Android); it is the first screen until an output folder is set, and the actions read the output as the library.
 - Dates on Android shows its limit in the UI: Apply is disabled with an inline explanation.
 
 ## CI

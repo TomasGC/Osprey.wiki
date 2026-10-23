@@ -8,7 +8,7 @@ A phone keeps media in many places. Reorg gathers every photo and video from the
 
 ## What
 
-- For each input folder from [[Settings|Planned Settings]], scan recursively and send every image or video to `<output>/<year>/`. The output folder, `Trash` and legacy `TODELETE*` folders are never read as sources.
+- For each input folder from [[Settings]], scan recursively and send every image or video to `<output>/<year>/`. The output folder is also scanned, always, for misfiled files: it needs no Move / Copy switch and is never in the input list. `Trash` and legacy `TODELETE*` folders are never read as sources.
 - The year comes from the shared [[date resolution|Date Resolution]]. A file with no resolvable date stays where it is and is listed.
 - **Per input, Move or Copy:**
   - **Move** is copy, verify (size, then content), then delete the source. A file that fails verification keeps its source and is reported.
@@ -24,4 +24,4 @@ A phone keeps media in many places. Reorg gathers every photo and video from the
 
 ## Depends on
 
-The Trash layout (#38, shipped) and [[Settings|Planned Settings]] (#39).
+The Trash layout (#38) and [[Settings]] (#39), both shipped.
