@@ -23,14 +23,14 @@ Tracked as [GitHub Issues](https://github.com/TomasGC/Osprey/issues) and the [pr
 - #36 Year folders action: group files into year folders by capture date.
 - #38 Trash: Dedupe and Visual Dupes park files in `<root>/Trash/<year>/<action>`, plus a one-time migration of old `TODELETE` folders. Checked on the Android emulator and on a copy of the real test set.
 - #39 Settings: a persisted output folder and input folders with a Move / Copy switch each, folder rules that refuse overlaps, a cog on both platforms, and Settings opening first on a fresh install. Checked on the Android emulator.
+- #40 Reorg: the first action, gathering media from every input folder into the output's year folders with a verified Move or a Copy, a content-based skip, progress, Stop and a failure report. Replaces the Year folders action. Checked on the Android emulator and on a copy of the real test set.
 
 ## Next
 
-Two features, in this order, then the testing work.
+One feature, then the testing work.
 
-1. **#40 Reorg.** The first action: gather media from every input folder into the output's year folders, with safe move (copy, verify, delete) and a content-based skip so Copy mode never duplicates. The output is always scanned too, for misfiled files, and never needs to be an input. Replaces the Year folders action. Needs #38 and #39, both shipped.
-2. **#41 Trash screen.** Review the Trash by year and action, clear per scope or everything, with confirmation. Needs #38; the icon sits next to the Settings cog from #39.
-3. **#46 Testing.** Close the coverage gaps: 100% line and branch on `:core`, the stores and glue covered in CI, and the gate raised to match. After #40 and #41 so the new code is covered once.
+1. **#41 Trash screen.** Review the Trash by year and action, clear per scope or everything, with confirmation. Needs #38; the icon sits next to the Settings cog from #39.
+2. **#46 Testing.** Close the coverage gaps: 100% line and branch on `:core`, the stores and glue covered in CI, and the gate raised to match. After #41 so the new code is covered once; it also covers the Android Reorg controller.
 
 ## Open, deferred
 
@@ -40,4 +40,5 @@ Two features, in this order, then the testing work.
 
 - Standardize for videos shot in another timezone: prefer the file name's local time when it matches the container instant within two minutes at a whole-timezone offset.
 - Remove the `TODELETE*` skip rules from the other actions once a migrated library is the norm.
+- In Move mode, an input file already in the output (for example after an interrupted Move) is skipped and stays; deleting a verified-identical original would clean these up.
 - An "Empty trash" action is part of #41; nothing else ever deletes.

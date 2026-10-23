@@ -8,8 +8,8 @@
 - [[Android Platform]]
 
 **Actions**
+- [[Reorg|Action Reorg]]
 - [[Flatten|Action Flatten]]
-- [[Year folders|Action Year Folders]]
 - [[Rename|Action Rename]]
 - [[Dedupe|Action Dedupe]]
 - [[Visual Dupes|Action Visual Dupes]]
@@ -18,7 +18,6 @@
 - [[Migrate old trash|Action Migrate Old Trash]]
 
 **Planned**
-- [[Reorg|Planned Reorg]]
 - [[Trash screen|Planned Trash Screen]]
 
 **Project**

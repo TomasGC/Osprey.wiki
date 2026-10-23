@@ -8,16 +8,16 @@ One Kotlin codebase: a platform-independent `:core` (all the planning logic) wit
 
 ## Status
 
-Shipped on desktop and Android: Flatten, Year folders, Rename, Dedupe, Visual Dupes, Dates, Standardize, the Trash layout, the one-time migration of old `TODELETE` folders, and Settings (an output folder and input folders, remembered between launches). Dates is scan-only on Android (platform limit, see [[Product Requirements]]).
+Shipped on desktop and Android: Reorg (gathering media from several folders), Flatten, Rename, Dedupe, Visual Dupes, Dates, Standardize, the Trash layout, the one-time migration of old `TODELETE` folders, and Settings (an output folder and input folders, remembered between launches). Dates is scan-only on Android (platform limit, see [[Product Requirements]]).
 
-Next, in order: Reorg from several folders, a Trash screen, then the testing and coverage work. See [[Roadmap]].
+Next, in order: a Trash screen, then the testing and coverage work. See [[Roadmap]].
 
 ## Pages
 
 - [[Product Requirements]]: the problem, principles, library layout, the action table, platforms
-- Actions: [[Flatten|Action Flatten]], [[Year folders|Action Year Folders]], [[Rename|Action Rename]], [[Dedupe|Action Dedupe]], [[Visual Dupes|Action Visual Dupes]], [[Dates|Action Dates]], [[Standardize|Action Standardize]], [[Migrate old trash|Action Migrate Old Trash]]
+- Actions: [[Reorg|Action Reorg]], [[Flatten|Action Flatten]], [[Rename|Action Rename]], [[Dedupe|Action Dedupe]], [[Visual Dupes|Action Visual Dupes]], [[Dates|Action Dates]], [[Standardize|Action Standardize]], [[Migrate old trash|Action Migrate Old Trash]]
 - Concepts: [[Settings]], [[Trash]], [[Date Resolution]], [[Android Platform]]
-- Planned: [[Reorg|Planned Reorg]], [[Trash screen|Planned Trash Screen]]
+- Planned: [[Trash screen|Planned Trash Screen]]
 - [[Architecture]]: modules, the two platform interfaces, how each platform implements them, UI structure, CI
 - [[Roadmap]]: what is done, what is next and why, issue by issue
 - [[Development Conventions]]: commits, branches, tests, the local gate, the per-issue workflow

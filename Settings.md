@@ -22,7 +22,7 @@ Media is rarely in one place, especially on Android (Camera, WhatsApp, Pictures,
 - **Copy** (the default for a new input) keeps the original in the input folder.
 - **Move** removes the original once the copy is verified.
 - On desktop a tooltip on the switch explains this; on Android an info button opens a short dialog, since touch has no hover.
-- The choice is saved now and used by [[Reorg|Planned Reorg]], which does the gathering. Files already in the output are skipped by content, so Copy never imports the same file twice.
+- The choice is used by [[Reorg|Action Reorg]], which does the gathering. Files already in the output are skipped by content, so Copy never imports the same file twice.
 
 ## Rules
 
@@ -35,7 +35,7 @@ A change that would break one of these is refused. Nothing is saved, and a messa
 | An input that overlaps another input, or repeats one | A file would be reached twice |
 | An output that overlaps an input | Same as the first two, from the other side |
 
-Folders are compared by volume and path, ignoring case, so the same rules apply to desktop paths and to Android tree ids. The output itself is always a source for misfiled files in [[Reorg|Planned Reorg]]; it never needs to be in the input list.
+Folders are compared by volume and path, ignoring case, so the same rules apply to desktop paths and to Android tree ids. The output itself is always a source for misfiled files in [[Reorg|Action Reorg]]; it never needs to be in the input list.
 
 ## Where it is saved
 
@@ -49,6 +49,6 @@ Folders are compared by volume and path, ignoring case, so the same rules apply 
 
 ## Related
 
-[[Architecture]] describes how the rules and the two stores are structured. The next step that uses these settings is [[Reorg|Planned Reorg]].
+[[Architecture]] describes how the rules and the two stores are structured. The next step that uses these settings is [[Reorg|Action Reorg]].
 
 _Screenshots will be added once the app is finished._

@@ -17,7 +17,7 @@ Collapses nested date folders into the year folder, so every file sits directly 
 
 ## Notes
 
-- Suggested first step in the order: Flatten, [[Year folders|Action Year Folders]], Rename, Dedupe, Visual Dupes, Dates, Standardize.
+- Suggested first step in the order: [[Reorg|Action Reorg]], Flatten, Rename, Dedupe, Visual Dupes, Dates, Standardize.
 - Idempotent: once flat, a second scan finds nothing.
 
 _Screenshots and a short clip will be added once the app is finished._

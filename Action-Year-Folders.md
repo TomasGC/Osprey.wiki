@@ -2,7 +2,7 @@
 
 Sorts photos and videos into `<library root>/<year>/` by capture date, creating year folders as needed. It also repairs misfiled files: a 2016 photo sitting in `2019` ends up in `2016`.
 
-**Runs on:** the library root (no year selection needed). **Status:** shipped (#36). It will be replaced by [[Reorg|Planned Reorg]] (#40), of which it is the special case where input and output are the same folder.
+**Runs on:** the library root (no year selection needed). **Status:** replaced by [[Reorg|Action Reorg]] (#40), of which it is the special case where input and output are the same folder. The action no longer exists in the app; this page records what it did (shipped in #36).
 
 ## What it does
 

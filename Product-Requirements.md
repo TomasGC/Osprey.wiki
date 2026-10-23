@@ -29,12 +29,12 @@ One output media folder and a list of input media folders, each input with a Mov
 
 ## Actions
 
-Most actions run on the selected year folder; two run on the library root. Suggested order: Flatten, Year folders, Rename, Dedupe, Visual Dupes, Dates, Standardize. None depends on another's output.
+Most actions run on the selected year folder; Reorg runs on the folders from Settings and Migrate old trash on the library root. Suggested order: Reorg, Flatten, Rename, Dedupe, Visual Dupes, Dates, Standardize. None depends on another's output.
 
 | Action | Runs on | In one line |
 |--------|---------|-------------|
+| [[Reorg\|Action Reorg]] | Settings folders | Gather media from the input folders into the output year folders, and refile misfiled ones |
 | [[Flatten\|Action Flatten]] | year | Collapse nested date folders into the year folder |
-| [[Year folders\|Action Year Folders]] | library root | Move each file into the folder of its capture year, fixing misfiled ones |
 | [[Rename\|Action Rename]] | year | Strip sync and OS copy-suffix noise when safe |
 | [[Dedupe\|Action Dedupe]] | year | Set byte-identical duplicates aside in the Trash |
 | [[Visual Dupes\|Action Visual Dupes]] | year | Find same-picture-different-bytes duplicates, reviewed per group, burst-aware |
@@ -42,7 +42,7 @@ Most actions run on the selected year folder; two run on the library root. Sugge
 | [[Standardize\|Action Standardize]] | year | Rename to `IMG_YYYY-MM-DD_HH-MM-SS` / `VID_...` |
 | [[Migrate old trash\|Action Migrate Old Trash]] | library root | One-time move of old `TODELETE` folders into the Trash |
 
-How a capture date is decided, shared by Dates, Standardize and Year folders: [[Date Resolution]].
+How a capture date is decided, shared by Dates, Standardize and Reorg: [[Date Resolution]].
 
 ## Platforms
 
@@ -53,7 +53,6 @@ How a capture date is decided, shared by Dates, Standardize and Year folders: [[
 
 Tracked in [[Roadmap]].
 
-- [[Reorg|Planned Reorg]] (#40): the first action, gathering media from several folders into the output's year folders; replaces Year folders.
 - [[Trash screen|Planned Trash Screen]] (#41): review and empty the Trash by year and action.
 
 ## Out of scope

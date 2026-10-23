@@ -1,6 +1,6 @@
 # Date resolution
 
-One rule decides a file's capture date, shared by [[Dates|Action Dates]], [[Standardize|Action Standardize]] and [[Year folders|Action Year Folders]] (and by Reorg later). Because it is one function, these actions can never disagree about a file.
+One rule decides a file's capture date, shared by [[Dates|Action Dates]], [[Standardize|Action Standardize]] and [[Reorg|Action Reorg]]. Because it is one function, these actions can never disagree about a file.
 
 ## Priority order
 
@@ -13,7 +13,7 @@ If none works, the file is undated: actions leave it where it is and list it, ra
 ## Guards
 
 - A date before 1970 is treated as missing. An unset camera clock leaves an EXIF date with year 0, and an MP4 with no creation time reports its 1904 epoch; neither is a real capture date.
-- Dates carry no timezone, because EXIF and file names do not. Only the video container is converted (UTC to local) so it is comparable with the others. The year used by Year folders is the local one, so the machine's zone decides a 31 December night.
+- Dates carry no timezone, because EXIF and file names do not. Only the video container is converted (UTC to local) so it is comparable with the others. The year used by Reorg is the local one, so the machine's zone decides a 31 December night.
 
 ## Validation
 

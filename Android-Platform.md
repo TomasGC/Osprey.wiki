@@ -14,6 +14,8 @@ Measured on an API 34 emulator with 120 files: listing 133 ms cold and 46 ms war
 - **Only primary storage for the raw-path trick.** It is an unofficial fast path, never something the design relies on.
 - **One grant per folder.** Each folder Osprey reads from or writes to needs its own persisted grant; the [[Settings]] page manages several, releasing a grant when its folder is refused or removed.
 
+- **Cross-provider copy is a stream copy.** `DocumentsContract.moveDocument` only works inside one provider, so [[Reorg|Action Reorg]] copies by stream to a temporary name, renames, verifies and only then deletes. It is slower than a move; it was measured on the emulator with 100+ files and took about 40 seconds.
+
 ## Decisions
 
 - `ffmpeg-kit-android` was dropped before any code used it (archived, unmaintained). Video dates and frames come from `MediaMetadataRetriever`, with no third-party dependency.
