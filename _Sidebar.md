@@ -4,6 +4,7 @@
 - [[Product Requirements]]
 - [[Settings]]
 - [[Trash]]
+- [[Trash screen|Trash Screen]]
 - [[Date Resolution]]
 - [[Android Platform]]
 
@@ -16,9 +17,6 @@
 - [[Dates|Action Dates]]
 - [[Standardize|Action Standardize]]
 - [[Migrate old trash|Action Migrate Old Trash]]
-
-**Planned**
-- [[Trash screen|Planned Trash Screen]]
 
 **Project**
 - [[Architecture]]

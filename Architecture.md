@@ -31,6 +31,7 @@ Every action is a planner in `:core` with the same three steps: **plan** reads a
 - **Reorg** (`app.osprey.actions.reorg`): `ReorgPlanner` plans from the output and the reachable inputs, scanning recursively and never entering a Trash folder. Content duplicates are found by a `ContentIndex` (size first, hash only on a size match, built per scan). Destination names come from `DestinationNames` (`__yearN`). Move is copy, verify size and SHA-256, then delete; cancellation is a predicate polled between files.
 - **`FileTransfer`**: the cross-folder copy, delete and chunked SHA-256 (`sha256Hex`) that Reorg needs. Desktop copies to `<name>.osprey-part` then renames; Android stream-copies across SAF providers to the same temporary name, because `moveDocument` only works inside one provider.
 - **`TrashLocation`, `TrashAction`, `TrashFolders`, `freeTrashName`**: where a year's trash lives (`<root>/Trash/<year>/<action>`), created lazily so a run with nothing to move leaves no clutter, and one shared `__dupN` collision rule.
+- **Trash screen** (`app.osprey.actions.trash`): `TrashScanner` reads `Trash/<year>/<known action>/` only; `TrashClearer` and `TrashRestorer` find every file again by name through a `TrashLocator` before touching it, so a handle from outside the Trash is never deleted; cancellation is a predicate polled between files. `TrashSelection` is a set of entry labels, stable across a rescan. Restore never overwrites: a name clash becomes a `RestoreConflict` settled as Trash copy (the library file goes to `Trash/<year>/Replaced`), library copy or both (`__dupN`).
 - **Visual Dupes** uses a hand-rolled perceptual hash, a union-find for grouping and a burst-id rule. It has no `apply()` on purpose: review-before-apply lives in the UI, and "move unchecked" is a separate core function.
 
 ## Settings
@@ -68,7 +69,9 @@ Planners that run on the library root (Migrate old trash) take the root handle; 
 - Most actions share one generic `SimpleActionController<Plan>` and `ActionPane`: scan caches the plan, apply consumes that exact plan once, never re-scanning. The planners themselves stay separate.
 - Migrate old trash uses a root-scoped path of the same controller. Both it and Reorg work without a selected year and refresh the year list after apply; the content pane treats them as one small `RootAction`.
 - Reorg has its own `ReorgController` per platform: it runs on the folders from Settings, reports progress per file, stops between files and keeps going past a failed file. Migrate old trash is listed only while old folders exist.
+- `MediaCard` and `MediaPreview` are the one card and lightbox of Visual Dupes, the Trash and the restore-conflict dialog; `formatSize` and the destructive button colour are shared too.
 - Visual Dupes is its own screen (grid, stats, lightbox, burst badges); on Android the grid wraps to about two columns by itself.
+- The Trash screen (#41) is a screen on both platforms too, opened from a bin icon beside the cog; it is a flag on the app state, not an `ActionTab`, and works on the library root. A `TrashController` per platform holds the scanned `TrashContents` and a `TrashSelection` in Compose state and delegates to the `:core` classes.
 - Settings is a screen on both platforms, opened from a cog (sidebar bottom on desktop, drawer on Android); it is the first screen until an output folder is set, and the actions read the output as the library.
 - Dates on Android shows its limit in the UI: Apply is disabled with an inline explanation.
 

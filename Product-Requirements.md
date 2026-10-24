@@ -7,7 +7,7 @@ A photo and video library built over 10+ years of camera dumps, phone syncs and 
 ## Principles
 
 - **Scan, review, apply.** Scan shows the exact plan; apply performs that plan and nothing else. Nothing is applied automatically.
-- **Nothing is deleted.** Files that are not wanted move to the [[Trash]]; the user decides when to clear it.
+- **No action deletes.** Files that are not wanted move to the [[Trash]]; the user decides when to clear it, in the [[Trash screen|Trash Screen]], the only place a file is deleted, after a confirmation.
 - **Never overwrite.** A name collision gets a suffix, never replaces a file.
 - **Idempotent.** Running an action again right after applying it finds nothing to do.
 - **Never guess.** A file whose date cannot be resolved stays where it is and is listed.
@@ -21,7 +21,7 @@ A photo and video library built over 10+ years of camera dumps, phone syncs and 
   Trash/<year>/<action>/        files an action set aside (Dedupe, VisualDupes)
 ```
 
-The library root is the output media folder chosen in [[Settings]]. `Trash` is not a four-digit folder, so no action ever treats it as a year. See [[Trash]].
+The library root is the output media folder chosen in [[Settings]]. `Trash` is not a four-digit folder, so no action ever treats it as a year. See [[Trash]] and the [[Trash screen|Trash Screen]].
 
 ## Settings
 
@@ -53,7 +53,7 @@ How a capture date is decided, shared by Dates, Standardize and Reorg: [[Date Re
 
 Tracked in [[Roadmap]].
 
-- [[Trash screen|Planned Trash Screen]] (#41): review and empty the Trash by year and action.
+- Zoom and rotate when comparing photos (#51), and long actions running in the background with notifications (#50).
 
 ## Out of scope
 

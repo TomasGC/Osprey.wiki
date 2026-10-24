@@ -1,0 +1,49 @@
+# Trash screen
+
+Where the [[Trash]] is reviewed and emptied. Shipped in #41 on desktop and Android. It is the only place Osprey ever deletes a file.
+
+## Opening it
+
+A bin icon next to the Settings cog: at the bottom of the desktop sidebar, and beside **Settings** at the bottom of the Android drawer. It works on the library root, so it needs no selected year, and it reads the Trash again each time it opens. Opening it closes Settings, and choosing an action or Settings closes it.
+
+## What it shows
+
+- One tab per year, one sub-tab per action: `Dedupe`, `VisualDupes`, and `Replaced` (see Restore below). Each tab shows its file count.
+- The files of the open tab as cards: a thumbnail (a video shows its frame and opens in the system player), the name and the size. A card opens a large preview.
+- A tick on each card. The ticks are kept while moving between tabs. **Select all in this tab** ticks or unticks a whole year-and-action in one go, which is how a year or an action is cleared.
+
+## Delete and Restore
+
+One **Delete** and one **Restore** at the top act on everything ticked, across tabs. Both stay disabled while nothing is ticked: there is no "all" when nothing is selected.
+
+**Delete** is the only irreversible step in Osprey, so it always asks first, stating the scope, the number of files, their total size and that it cannot be undone:
+
+> Permanently delete 34 files (212 MB) from Trash/2019/Dedupe? This cannot be undone.
+
+The scope reads `Trash/<year>/<action>`, `Trash/<year>` or "the Trash, across N years", depending on what is ticked. A progress bar shows the file being handled, **Stop** ends the run between two files, and a file that cannot be deleted is listed with its reason while the rest carry on. A folder left empty is removed with its last file (the action folder, then the year folder); `Trash` itself always stays.
+
+**Restore** moves the ticked files back into `<output>/<year>/`, recreating the year folder if it is gone. It never overwrites. When a file of the same name is already there, a dialog shows both files side by side (thumbnail, name, size) and asks:
+
+| Choice | Result |
+|--------|--------|
+| Keep Trash copy | The Trash file takes the name; the library file is moved to `Trash/<year>/Replaced`, so nothing is lost |
+| Keep library copy | The library file stays; the Trash file stays in the Trash |
+| Keep both | The Trash file is restored as `name__dup1` (next free `__dupN`) |
+
+"Do this for all" applies the choice to every waiting conflict.
+
+## Safety
+
+A delete only touches a file it finds again under `Trash/<year>/<known action>/` of the library, so nothing outside the Trash can be removed. Folders that are not a year, action folders Osprey does not know, loose files and subfolders are not listed at all.
+
+## Checked
+
+On a copy of the real test set, on the desktop file system: clearing a year, then one action, then restoring a year, then clearing the rest each changed exactly their scope, and restored files were byte-identical. On the Android emulator: counts per tab, Cancel deleting nothing, Delete removing exactly the ticked files and pruning the emptied folder, and a restore with a name clash resolved with Keep both.
+
+## Known limits
+
+- Two ticked files with the same name from different actions cannot both be restored to one year: the second is reported and stays in the Trash.
+- Thumbnails are decoded at full resolution; on Android a Visual Dupes scan runs out of memory on large photos (#49).
+- Rotate and zoom: #51. Running long jobs in the background with notifications: #50.
+
+_Screenshots will be added once the app is finished._
