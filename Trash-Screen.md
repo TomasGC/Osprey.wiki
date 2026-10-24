@@ -43,7 +43,6 @@ On a copy of the real test set, on the desktop file system: clearing a year, the
 ## Known limits
 
 - Two ticked files with the same name from different actions cannot both be restored to one year: the second is reported and stays in the Trash.
-- Thumbnails are decoded at full resolution; on Android a Visual Dupes scan runs out of memory on large photos (#49).
 - Rotate and zoom: #51. Running long jobs in the background with notifications: #50.
 
 _Screenshots will be added once the app is finished._

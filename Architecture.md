@@ -19,7 +19,7 @@ Plain `kotlin("jvm")` core, one app module per platform: the same shape this org
 Defined in `:core`, implemented per platform. `:core` never sees a `java.nio.file.Path` or a SAF `Uri`, only these.
 
 - **`FileSystemRepository`** (which also extends **`FileTransfer`**: `copyTo`, `delete`, `contentHash`): `list`, `rename`, `move`, `createFolder`, `deleteEmptyFolder`, `readBytes`, `readTimestamps`, `writeTimestamps`. Every method takes and returns an opaque `FileHandle`. `list` of a missing folder is empty, not an error. `rename`, `move` and `createFolder` never overwrite: they throw `FileAlreadyExistsException`; `deleteEmptyFolder` throws `DirectoryNotEmptyException`. `createFolder` is idempotent for an existing folder.
-- **`MediaMetadataReader`**: EXIF capture time for images, container creation time for video, and decoding an image or one video frame into a plain pixel buffer for perceptual hashing.
+- **`MediaMetadataReader`**: EXIF capture time for images, container creation time for video, and decoding an image or one video frame into a plain pixel buffer. `decodeFrame(entry, maxSide)` takes an optional longest side (#49): `null` is the full resolution, a value is subsampled while reading, so the full image is never allocated. `subsampleStepFor` in `:core` is the one rule both platforms use; the result lands between `maxSide` and about twice it, never upscaled.
 
 In-memory fakes of both back every planner's unit tests, so planning logic is tested without a disk, a phone or ffmpeg.
 
@@ -69,7 +69,7 @@ Planners that run on the library root (Migrate old trash) take the root handle; 
 - Most actions share one generic `SimpleActionController<Plan>` and `ActionPane`: scan caches the plan, apply consumes that exact plan once, never re-scanning. The planners themselves stay separate.
 - Migrate old trash uses a root-scoped path of the same controller. Both it and Reorg work without a selected year and refresh the year list after apply; the content pane treats them as one small `RootAction`.
 - Reorg has its own `ReorgController` per platform: it runs on the folders from Settings, reports progress per file, stops between files and keeps going past a failed file. Migrate old trash is listed only while old folders exist.
-- `MediaCard` and `MediaPreview` are the one card and lightbox of Visual Dupes, the Trash and the restore-conflict dialog; `formatSize` and the destructive button colour are shared too.
+- `MediaCard` and `MediaPreview` are the one card and lightbox of Visual Dupes, the Trash and the restore-conflict dialog. Cards decode at 512 px (`CARD_DECODE_MAX_SIDE`); the Android lightbox at 2048 px, the desktop one at full resolution (#49); `formatSize` and the destructive button colour are shared too.
 - Visual Dupes is its own screen (grid, stats, lightbox, burst badges); on Android the grid wraps to about two columns by itself.
 - The Trash screen (#41) is a screen on both platforms too, opened from a bin icon beside the cog; it is a flag on the app state, not an `ActionTab`, and works on the library root. A `TrashController` per platform holds the scanned `TrashContents` and a `TrashSelection` in Compose state and delegates to the `:core` classes.
 - Settings is a screen on both platforms, opened from a cog (sidebar bottom on desktop, drawer on Android); it is the first screen until an output folder is set, and the actions read the output as the library.
