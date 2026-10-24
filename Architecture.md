@@ -77,7 +77,7 @@ Planners that run on the library root (Migrate old trash) take the root handle; 
 
 ## CI
 
-Wired to the org's shared Condor Gradle pipelines (`push-ci.yml`, `pr-ci.yml`, `cd.yml`), the same pattern as Otter and Anglerfish: validation and lint (detekt, ktlint, Android Lint, dependency scan, secret scan), then unit, integration-mock and integration-real test tiers, then the APK build and a merged Kover coverage gate. `:core` and `:desktop` carry `test`, `integrationMock` and `integrationReal` suites. The Android instrumented job is intentionally skipped.
+Wired to the org's shared Condor Gradle pipelines (`push-ci.yml`, `pr-ci.yml`, `cd.yml`), the same pattern as Otter and Anglerfish: validation and lint (detekt, ktlint, Android Lint, dependency scan, secret scan), then unit, integration-mock and integration-real test tiers, then the APK build and a merged Kover coverage gate (line coverage of `:core`, `:desktop` and `:app` without the Compose screens, threshold 65). `:core` is held at 100% line and branch by `:core:koverVerify`, which the coverage report task depends on: see [[Development Conventions]]. `:core` and `:desktop` carry `test`, `integrationMock` and `integrationReal` suites. The Android instrumented job is intentionally skipped.
 
 Dependency verification metadata regenerated on Windows misses Linux-only artifacts that only CI resolves (`aapt2`, Compose Desktop and skiko runtimes); when that happens the Linux hashes are added explicitly.
 

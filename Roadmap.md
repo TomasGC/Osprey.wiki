@@ -25,15 +25,16 @@ Tracked as [GitHub Issues](https://github.com/TomasGC/Osprey/issues) and the [pr
 - #39 Settings: a persisted output folder and input folders with a Move / Copy switch each, folder rules that refuse overlaps, a cog on both platforms, and Settings opening first on a fresh install. Checked on the Android emulator.
 - #40 Reorg: the first action, gathering media from every input folder into the output's year folders with a verified Move or a Copy, a content-based skip, progress, Stop and a failure report. Replaces the Year folders action. Checked on the Android emulator and on a copy of the real test set.
 - #41 Trash screen: review the Trash by year and action with thumbnails, select across tabs, Delete (after a confirmation) and Restore (with a Windows-style conflict dialog), and a `Replaced` action folder so a swapped library file is never lost. Shared `MediaCard` and `MediaPreview` extracted from Visual Dupes. Checked on the Android emulator and on a copy of the real test set.
+- #46 Testing: `:core` at 100% line and branch with a build rule that keeps it there, unreachable branches removed rather than excluded, the Android settings rules moved into a JVM-testable `SettingsCodec`, `:desktop` measured and merged into the coverage report, and the merged threshold raised from 0 to 65. Checked on the Android emulator.
+- #49 Visual Dupes no longer runs out of memory on Android: photos are decoded at a bounded size (128 px for the hash, 512 px for cards, 2048 px for the Android preview).
 
 ## Next
 
-The testing work, then the follow-ups found along the way.
+The follow-ups found along the way.
 
-1. **#46 Testing.** Close the coverage gaps: 100% line and branch on `:core`, the stores and glue covered in CI, and the gate raised to match. Now that #41 has landed, the new code is covered once; it also covers the Android Reorg and Trash controllers, which are near-copies of the desktop ones.
-2. **#49 Visual Dupes out of memory on Android.** The scan crashes on full-resolution photos because the perceptual hash decodes the whole bitmap; decode downsampled.
-3. **#50 Background jobs and notifications.** A foreground service on Android, a toast on desktop, and one shared job type replacing the per-action progress code.
-4. **#51 Zoom and rotate.** In the shared preview, view-only first, then an optional saved rotation.
+1. **#50 Background jobs and notifications.** A foreground service on Android, a toast on desktop, and one shared job type replacing the per-action progress code. It reworks the Android and desktop controllers, so it brings them under test and raises the merged coverage threshold (65 today).
+2. **#51 Zoom and rotate.** In the shared preview, view-only first, then an optional saved rotation.
+3. **#53 PR-CI trigger.** PR-CI runs on `workflow_run` and ends in `startup_failure` on every pull request, so the title, secret and context checks never run; move it to `pull_request`, as Condor#19 did.
 
 ## Open, deferred
 

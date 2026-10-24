@@ -10,7 +10,7 @@ One Kotlin codebase: a platform-independent `:core` (all the planning logic) wit
 
 Shipped on desktop and Android: Reorg (gathering media from several folders), Flatten, Rename, Dedupe, Visual Dupes, Dates, Standardize, the Trash layout and the Trash screen (review, restore, delete), the one-time migration of old `TODELETE` folders, and Settings (an output folder and input folders, remembered between launches). Dates is scan-only on Android (platform limit, see [[Product Requirements]]).
 
-Next: the testing and coverage work, then the follow-ups listed in [[Roadmap]].
+Next: background jobs and notifications, zoom and rotate, and the follow-ups listed in [[Roadmap]].
 
 ## Pages
 
