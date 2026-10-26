@@ -30,16 +30,19 @@ Tracked as [GitHub Issues](https://github.com/TomasGC/Osprey/issues) and the [pr
 - #50 Jobs: every scan and apply is a job in one queue with progress and Stop between two files; a job strip on both platforms; the taskbar shows progress and flashes on desktop; on Android a foreground service keeps a run alive in the background with a progress notification, a Stop button and a result notification, and ends cleanly at Android's time limit. The Android controllers are now under test. Checked on the desktop with screenshots, on an emulator and on a Galaxy S23 Ultra (One UI 8.5).
 - #53 PR-CI trigger: PR-CI runs on the pull request instead of after Push-CI, so its title and secret checks run again on every pull request (they ended in `startup_failure` since #40). The context check is off for Osprey, through a new `context-check` switch in Condor (Condor#21). Checked on its own pull request: a bad title fails, the corrected one passes.
 - #56 Closing the window during a job: the desktop asks before closing while a job that changes files runs (Keep running, Stop and quit, Quit now), and the desktop state is no longer rebuilt when a job ends. It was built inside `application { }`, where reading Compose state subscribed that scope to the year list, so the end of a job recomposed it. Checked on the real window with screenshots; the close dialog and the state start have tests.
+- #59 HEIC on desktop: HEIC photos decode through ffmpeg (cards, viewer, Visual Dupes hash), and any photo that cannot be decoded now says "Preview unavailable". Checked on 44 real HEIC photos on the desktop and on a Galaxy S23.
 
 ## Next
 
 The follow-ups found along the way.
 
-1. **#51 Zoom and rotate.** In the shared preview, view-only first, then an optional saved rotation.
+1. **#51 Upright photos, zoom and pan, view-only turn.** Orientation applied everywhere, including the HEIC that shows sideways on Android today.
+2. **#60 Full-detail zoom on Android**, then **#61 Save a rotation with a history and a revert** (JPEG first; PNG and HEIC after).
 
 ## Open, deferred
 
 - **#29 Android all-files access.** The one real way to write modified times on Android. Deliberately deferred: it is heavyweight, Play-Store-gated, and the real library no longer has files with a wrong modified time, so it matters less for now.
+- **#62 Recognise more image types** (`.heif`, `.webp`, `.avif`, `.tiff`), unscheduled.
 
 ## Known follow-ups, not yet issues
 
@@ -51,3 +54,4 @@ The follow-ups found along the way.
 - Copying through the Storage Access Framework slows as a folder grows (about 1 s to 7 s per file at a few hundred files on the emulator).
 - Nothing but the Trash screen ever deletes.
 - A headless Compose test in `:desktop` that waits for a state that never arrives hangs the test run instead of failing (seen while writing `CloseGuardTest`); the module sets no test timeout.
+- Visual Dupes on a large HEIC library is slow (about 0.5 s of decoding per photo); decoding several photos at once would be its own issue.

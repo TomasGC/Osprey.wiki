@@ -50,6 +50,7 @@ Planners that run on the library root (Migrate old trash) take the root handle; 
 
 - `DesktopFileSystemRepository` over `java.nio.file`; wraps `java.nio` exceptions as the interface's own, keeping the cause.
 - `DesktopMediaMetadataReader`: EXIF through metadata-extractor, video dates and frames through `ffprobe`/`ffmpeg`. Missing ffmpeg degrades gracefully instead of failing.
+- HEIC (#59): `ImageIO` has no reader for it, so `.heic` goes to `ffmpeg` through the `HeicRenderer` seam (`FfmpegHeicRenderer`): one frame as PNG on stdout, compression level 1, read on its own thread with a 60 s limit. ffmpeg stitches the tile grid and applies the rotation, so the pixels come out upright; the PNG then goes through the same subsampling decoder as video frames. Measured on 44 Samsung photos (grids of 512 px tiles, 4000 x 3000): 420 to 746 ms each, median 534 ms. The embedded thumbnail is not used: finding it costs an ffprobe call, so the saving is small, and a hash taken from it differs from the full photo's by up to 8 bits.
 - Created time is written on Windows through `BasicFileAttributeView`; elsewhere only the modified time is set.
 - The settings (output and input folders) are saved in `~/.osprey/config.json`, merged on write so other keys are never dropped.
 
@@ -87,6 +88,7 @@ One mechanism for every long run, with no Android or Desktop import in `:core`. 
 - The Trash screen (#41) is a screen on both platforms too, opened from a bin icon beside the cog; it is a flag on the app state, not an `ActionTab`, and works on the library root. A `TrashController` per platform holds the scanned `TrashContents` and a `TrashSelection` in Compose state and delegates to the `:core` classes; Delete and Restore run as jobs.
 - Settings is a screen on both platforms, opened from a cog (sidebar bottom on desktop, drawer on Android); it is the first screen until an output folder is set, and the actions read the output as the library.
 - Dates on Android shows its limit in the UI: Apply is disabled with an inline explanation.
+- A photo that cannot be decoded (ffmpeg missing, a damaged file) shows "Preview unavailable" in its card and in the viewer on both platforms (`FrameState`); a video whose frame cannot be read keeps its play button and no placeholder.
 
 ## CI
 
