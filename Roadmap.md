@@ -50,3 +50,4 @@ The follow-ups found along the way.
 - On a Samsung, One UI stacks the running job with the finished ones, so the Stop button of the notification is one tap further inside the stack.
 - Copying through the Storage Access Framework slows as a folder grows (about 1 s to 7 s per file at a few hundred files on the emulator).
 - Nothing but the Trash screen ever deletes.
+- A headless Compose test in `:desktop` that waits for a state that never arrives hangs the test run instead of failing (seen while writing `CloseGuardTest`); the module sets no test timeout.
