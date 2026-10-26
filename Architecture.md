@@ -92,6 +92,8 @@ One mechanism for every long run, with no Android or Desktop import in `:core`. 
 
 Wired to the org's shared Condor Gradle pipelines (`push-ci.yml`, `pr-ci.yml`, `cd.yml`), the same pattern as Otter and Anglerfish: validation and lint (detekt, ktlint, Android Lint, dependency scan, secret scan), then unit, integration-mock and integration-real test tiers, then the APK build and a merged Kover coverage gate (line coverage of `:core`, `:desktop` and `:app` without the Compose screens, threshold 75). `:core` is held at 100% line and branch by `:core:koverVerify`, which the coverage report task depends on: see [[Development Conventions]]. `:core` and `:desktop` carry `test`, `integrationMock` and `integrationReal` suites. The Android instrumented job is intentionally skipped.
 
+PR-CI runs on the pull request itself (`pull_request`: opened, reopened, synchronize, edited), not after Push-CI (#53). Its checks sit on the PR's head commit, a title edit re-runs them, and a PR opened after its last push is checked. It checks the title format and scans the change for secrets. The context check is switched off (`context-check: false`, Condor#21): Osprey keeps its context in this wiki, not in a `contexts/` folder. Push-CI validates every commit message with the same format.
+
 Dependency verification metadata regenerated on Windows misses Linux-only artifacts that only CI resolves (`aapt2`, Compose Desktop and skiko runtimes); when that happens the Linux hashes are added explicitly.
 
 ## Origin

@@ -28,14 +28,14 @@ Tracked as [GitHub Issues](https://github.com/TomasGC/Osprey/issues) and the [pr
 - #46 Testing: `:core` at 100% line and branch with a build rule that keeps it there, unreachable branches removed rather than excluded, the Android settings rules moved into a JVM-testable `SettingsCodec`, `:desktop` measured and merged into the coverage report, and the merged threshold raised from 0 to 65. Checked on the Android emulator.
 - #49 Visual Dupes no longer runs out of memory on Android: photos are decoded at a bounded size (128 px for the hash, 512 px for cards, 2048 px for the Android preview).
 - #50 Jobs: every scan and apply is a job in one queue with progress and Stop between two files; a job strip on both platforms; the taskbar shows progress and flashes on desktop; on Android a foreground service keeps a run alive in the background with a progress notification, a Stop button and a result notification, and ends cleanly at Android's time limit. The Android controllers are now under test. Checked on the desktop with screenshots, on an emulator and on a Galaxy S23 Ultra (One UI 8.5).
+- #53 PR-CI trigger: PR-CI runs on the pull request instead of after Push-CI, so its title and secret checks run again on every pull request (they ended in `startup_failure` since #40). The context check is off for Osprey, through a new `context-check` switch in Condor (Condor#21). Checked on its own pull request: a bad title fails, the corrected one passes.
 
 ## Next
 
 The follow-ups found along the way.
 
 1. **#51 Zoom and rotate.** In the shared preview, view-only first, then an optional saved rotation.
-2. **#53 PR-CI trigger.** PR-CI runs on `workflow_run` and ends in `startup_failure` on every pull request, so the title, secret and context checks never run; move it to `pull_request`, as Condor#19 did.
-3. **#56 Closing the window during a job.** Warn before the desktop window closes while a job runs, and find why the desktop app state was rebuilt when a job ended (stopped by `remember` in #50, trigger unknown).
+2. **#56 Closing the window during a job.** Warn before the desktop window closes while a job runs, and find why the desktop app state was rebuilt when a job ended (stopped by `remember` in #50, trigger unknown).
 
 ## Open, deferred
 

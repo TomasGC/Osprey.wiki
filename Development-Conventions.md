@@ -96,7 +96,9 @@ Android changes are checked on the API 34 emulator with a real folder grant, dri
 
 ## CI
 
-Push-CI, PR-CI and CD are Condor's shared Kotlin pipelines: see [[Architecture]]. PR-CI checks the title format and scans for secrets.
+Push-CI, PR-CI and CD are Condor's shared Kotlin pipelines: see [[Architecture]]. PR-CI runs on the pull request and checks the title format and scans for secrets; there is no context check, since the context lives in this wiki.
+
+The title (and every commit message) is `#N: type: description`, with a type from `feat`, `fix`, `refactor`, `test`, `docs`, `chore`, `style`, `perf`. `ci` is not one of them: a CI change is `chore`. Editing a title re-runs the title check.
 
 ## Project tracking
 
