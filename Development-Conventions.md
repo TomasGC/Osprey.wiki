@@ -37,17 +37,17 @@ Kover measures line and branch coverage. Two numbers matter, and they are enforc
 
 | Module | Measured | Enforced by |
 |--------|----------|-------------|
-| `:core` | 100% lines (873/873), 100% branches (497/497) | `:core:koverVerify`: two rules at 100, no exclusions. A new decision in `:core` needs the test that asserts it, or the build fails. |
-| `:desktop` | 82% of lines outside its Compose screens (416/505) | The merged threshold below. No rule of its own. |
-| `:app` | 4% of lines outside its Compose screens (21/487) | The merged threshold below. The Android controllers and app state are deliberately not covered yet (#50 rewrites them). |
-| Merged | 70% locally (1310/1865), 68% on the CI runner (1280/1865) | `coverage-threshold: 65` in `push-ci.yml`, line coverage only. The runner skips the ffmpeg-based reader tests, hence the gap. Raise the threshold as glue gets tests. |
+| `:core` | 100% lines (1041/1041), 100% branches | `:core:koverVerify`: two rules at 100, no exclusions. A new decision in `:core` needs the test that asserts it, or the build fails. |
+| `:desktop` | 84% of lines outside its Compose screens (482/574) | The merged threshold below. No rule of its own. |
+| `:app` | 49% of lines outside its Compose screens (320/656) | The merged threshold below. The controllers, the app state and the settings codec are tested on the JVM; what is left is device-only (see below). |
+| Merged | 81% locally (1843/2271), 79% on the CI runner (1813/2271) | `coverage-threshold: 75` in `push-ci.yml`, line coverage only. The runner skips the ffmpeg-based reader tests, hence the gap. Raise the threshold as glue gets tests. |
 
 How it is wired: Condor's coverage job runs the three test tiers and then `koverXmlReportDebug`, so `:app:koverXmlReportDebug` depends on `:core:koverVerify`. That enforces the `:core` rule in CI without a change to Condor (`pre-test-command` is not an option: it is also passed to every tier job). The merged report is the one Condor reads: `:app` plus `:core` and `:desktop`.
 
 Deliberately outside the merged report, and why:
 
 - **Compose screens** (`android.ui`, `desktop.ui`, `ComposableSingletons*`, `MainActivity*`, `MainKt*`): checked by hand on the emulator and the desktop; a UI-test setup is out of scope.
-- **Device-only Android code** is still in the report but cannot be reached by JVM tests: `AndroidFileSystemRepository`, `AndroidFileTransfer`, the metadata readers and `AndroidSettingsStore`'s thin shell over preferences. The instrumented tests cover them but Kover does not count them.
+- **Device-only Android code** is still in the report but cannot be reached by JVM tests: `AndroidFileSystemRepository`, `AndroidFileTransfer`, the metadata readers, `AndroidSettingsStore`'s thin shell over preferences, and the job service (`JobService`, `JobNotifications`, `OspreyApplication`). The instrumented tests cover the first ones but Kover does not count them; the service was checked on the emulator and on a real phone.
 - **Paths that need a race or a missing tool**: `DesktopFileTransfer`'s lost-race catch and the `ffmpeg`/`ffprobe` failure paths.
 
 Rules that keep `:core` at 100%:
@@ -57,6 +57,14 @@ Rules that keep `:core` at 100%:
 - A test for a file system failure uses `FaultyFileSystemRepository`, a delegating test double whose `copyTo`, `move` and `deleteEmptyFolder` can be made to throw.
 - A test over an enum asserts a result for every value, so adding a value without handling it fails.
 - Android logic that has to be tested on the JVM lives in a class with no Android type in it (`SettingsCodec`), with the platform call passed in. The `:app` unit tests get a real `org.json` through `testImplementation(libs.json)`.
+
+Rules for jobs (#50):
+
+- Every `plan()` and `apply()` takes a `JobControl` (default `NoJobControl`) and loops through `forEachUntilStopped`; a new action does not keep a progress or stop flag of its own.
+- A stop is asked for between two items, never inside one, and a test per planner pins that a stopped run leaves the rest untouched and that a new scan finds exactly the remainder.
+- Test doubles shared by several modules (`FakeFileSystemRepository`, `FakeMediaMetadataReader`, `FaultyFileSystemRepository`) live in `:core`'s test fixtures (`java-test-fixtures`), excluded from its Kover report. A controller test that needs a job runs on a queue whose scope is `Dispatchers.Unconfined`, so the job has run when `enqueue` returns.
+- Text and numbers shown by a notification or the taskbar are decided in `:core` and tested there; the platform code only draws them.
+- A UI change is checked on the real window or device with screenshots (cropped to the app, synthetic files only): a unit test could not see that the desktop state was rebuilt at the end of a job.
 
 The emulator job of Condor's pipeline was tried and is not used: it runs a Gradle Managed Device task (`pixel4api30Setup`, an API 30 image, two shards) that `:app` does not define, and fails at setup. Using it needs a managed device in `:app` first; runtime and flakiness are unmeasured.
 

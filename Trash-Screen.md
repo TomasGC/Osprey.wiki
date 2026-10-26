@@ -20,7 +20,7 @@ One **Delete** and one **Restore** at the top act on everything ticked, across t
 
 > Permanently delete 34 files (212 MB) from Trash/2019/Dedupe? This cannot be undone.
 
-The scope reads `Trash/<year>/<action>`, `Trash/<year>` or "the Trash, across N years", depending on what is ticked. A progress bar shows the file being handled, **Stop** ends the run between two files, and a file that cannot be deleted is listed with its reason while the rest carry on. A folder left empty is removed with its last file (the action folder, then the year folder); `Trash` itself always stays.
+The scope reads `Trash/<year>/<action>`, `Trash/<year>` or "the Trash, across N years", depending on what is ticked. Delete and Restore run as [[Jobs]]: the job strip shows the file being handled, **Stop** ends the run between two files, and a file that cannot be deleted is listed with its reason while the rest carry on. A folder left empty is removed with its last file (the action folder, then the year folder); `Trash` itself always stays.
 
 **Restore** moves the ticked files back into `<output>/<year>/`, recreating the year folder if it is gone. It never overwrites. When a file of the same name is already there, a dialog shows both files side by side (thumbnail, name, size) and asks:
 
@@ -43,6 +43,6 @@ On a copy of the real test set, on the desktop file system: clearing a year, the
 ## Known limits
 
 - Two ticked files with the same name from different actions cannot both be restored to one year: the second is reported and stays in the Trash.
-- Rotate and zoom: #51. Running long jobs in the background with notifications: #50.
+- Rotate and zoom: #51.
 
 _Screenshots will be added once the app is finished._

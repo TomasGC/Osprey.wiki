@@ -27,14 +27,15 @@ Tracked as [GitHub Issues](https://github.com/TomasGC/Osprey/issues) and the [pr
 - #41 Trash screen: review the Trash by year and action with thumbnails, select across tabs, Delete (after a confirmation) and Restore (with a Windows-style conflict dialog), and a `Replaced` action folder so a swapped library file is never lost. Shared `MediaCard` and `MediaPreview` extracted from Visual Dupes. Checked on the Android emulator and on a copy of the real test set.
 - #46 Testing: `:core` at 100% line and branch with a build rule that keeps it there, unreachable branches removed rather than excluded, the Android settings rules moved into a JVM-testable `SettingsCodec`, `:desktop` measured and merged into the coverage report, and the merged threshold raised from 0 to 65. Checked on the Android emulator.
 - #49 Visual Dupes no longer runs out of memory on Android: photos are decoded at a bounded size (128 px for the hash, 512 px for cards, 2048 px for the Android preview).
+- #50 Jobs: every scan and apply is a job in one queue with progress and Stop between two files; a job strip on both platforms; the taskbar shows progress and flashes on desktop; on Android a foreground service keeps a run alive in the background with a progress notification, a Stop button and a result notification, and ends cleanly at Android's time limit. The Android controllers are now under test. Checked on the desktop with screenshots, on an emulator and on a Galaxy S23 Ultra (One UI 8.5).
 
 ## Next
 
 The follow-ups found along the way.
 
-1. **#50 Background jobs and notifications.** A foreground service on Android, a toast on desktop, and one shared job type replacing the per-action progress code. It reworks the Android and desktop controllers, so it brings them under test and raises the merged coverage threshold (65 today).
-2. **#51 Zoom and rotate.** In the shared preview, view-only first, then an optional saved rotation.
-3. **#53 PR-CI trigger.** PR-CI runs on `workflow_run` and ends in `startup_failure` on every pull request, so the title, secret and context checks never run; move it to `pull_request`, as Condor#19 did.
+1. **#51 Zoom and rotate.** In the shared preview, view-only first, then an optional saved rotation.
+2. **#53 PR-CI trigger.** PR-CI runs on `workflow_run` and ends in `startup_failure` on every pull request, so the title, secret and context checks never run; move it to `pull_request`, as Condor#19 did.
+3. **#56 Closing the window during a job.** Warn before the desktop window closes while a job runs, and find why the desktop app state was rebuilt when a job ended (stopped by `remember` in #50, trigger unknown).
 
 ## Open, deferred
 
@@ -46,4 +47,6 @@ The follow-ups found along the way.
 - Remove the `TODELETE*` skip rules from the other actions once a migrated library is the norm.
 - In Move mode, an input file already in the output (for example after an interrupted Move) is skipped and stays; deleting a verified-identical original would clean these up.
 - Two selected Trash files with the same name from different actions cannot both be restored to one year; the second is reported and stays in the Trash.
+- On a Samsung, One UI stacks the running job with the finished ones, so the Stop button of the notification is one tap further inside the stack.
+- Copying through the Storage Access Framework slows as a folder grows (about 1 s to 7 s per file at a few hundred files on the emulator).
 - Nothing but the Trash screen ever deletes.

@@ -1,0 +1,23 @@
+# Jobs
+
+Every scan and every apply runs as a job. A long run no longer depends on the screen that started it.
+
+## What the user sees
+
+- **A job strip** under the window (desktop) or the content (Android) lists the jobs that are waiting, running or just over: its name, the file it is on, a progress bar, **Stop** while it can still stop and **Dismiss** once it is over. The last five finished jobs stay until dismissed.
+- **One at a time.** Starting a job while another runs queues it ("Waiting for the jobs before it"). Stop on a waiting job removes it before it starts; on a running job it ends after the file it is on. The buttons of an action are off while one of its own jobs is queued or running.
+- **Every action behaves the same.** Reorg, the Trash delete and restore, Flatten, Rename, Dedupe, Dates, Standardize, Trash migration and Visual Dupes (its scan, and Move unchecked) all report per file and stop between two files. A stopped apply leaves the rest untouched and the next scan finds exactly what is left; a stopped scan plans nothing.
+- **Desktop:** the taskbar button shows the progress while jobs run, turns red when the latest job had failures, and flashes when a job ends while the window is not focused (`java.awt.Taskbar`; nothing happens on a platform without one). The flash stops when the window is activated. There is no toast and no tray icon, by choice: it is modelled on how Explorer shows a copy (not compared side by side).
+- **Android:** see [[Android Platform]]. A notification shows the job with a progress bar and a Stop button while it runs, and a result notification when it ends and the app is not on screen.
+
+A result reads like `Reorg: 375 done, 0 failed (stopped)`.
+
+## What it guarantees
+
+- A file is finished or untouched, never half-handled by a stop: the stop is checked between two files.
+- A job that fails (an unexpected error) ends as a failed result with its message; the queue goes on.
+- Closing the desktop window or killing the Android process ends the run at once. Nothing is lost (a Move copies, verifies, then deletes the source), and a new scan finds what is left. Closing the desktop window has no warning yet (#56).
+
+## Where it lives
+
+See [[Architecture]]: `JobQueue` and `JobControl` in `:core`, the controllers of each platform, and the Android `JobService`. How the numbers behind it are tested: [[Development Conventions]].

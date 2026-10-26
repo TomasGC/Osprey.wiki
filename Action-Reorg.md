@@ -22,8 +22,9 @@ The copy is written under a temporary `.osprey-part` name and renamed when compl
 
 ## Progress and failures
 
-- A progress bar shows the file being handled; scanning shows an indeterminate bar.
-- **Stop** ends the run between two files.
+- The scan and the apply are [[Jobs]]: the job strip shows the file being handled with a progress bar, and on Android a notification does the same while the app is in the background.
+- **Stop** (in the job strip or the notification) ends the run between two files. A stopped scan plans nothing; after a stopped apply, scanning again finds exactly the files left.
+- A second job started while one runs waits its turn.
 - A file that fails is listed with its reason (`FAILED name: reason (source kept)`) and the run carries on.
 - An input that is not reachable (grant revoked, drive gone) is listed as `UNREACHABLE` and skipped; the rest still runs.
 

@@ -14,9 +14,19 @@ Measured on an API 34 emulator with 120 files: listing 133 ms cold and 46 ms war
 - **Only primary storage for the raw-path trick.** It is an unofficial fast path, never something the design relies on.
 - **One grant per folder.** Each folder Osprey reads from or writes to needs its own persisted grant; the [[Settings]] page manages several, releasing a grant when its folder is refused or removed.
 
-- **Cross-provider copy is a stream copy.** `DocumentsContract.moveDocument` only works inside one provider, so [[Reorg|Action Reorg]] copies by stream to a temporary name, renames, verifies and only then deletes. It is slower than a move; it was measured on the emulator with 100+ files and took about 40 seconds.
+- **Cross-provider copy is a stream copy.** `DocumentsContract.moveDocument` only works inside one provider, so [[Reorg|Action Reorg]] copies by stream to a temporary name, renames, verifies and only then deletes. It is slower than a move; it was measured on the emulator with 100+ files and took about 40 seconds. It also slows as the destination folder grows: about 1 s per file at first and about 7 s per file once the folder held a few hundred files (#50, emulator).
 
 - **Photos are decoded at a bounded size.** The app heap is small (192 MB on the emulator), so a full-resolution decode of a 40 MP photo cannot be held. Hashing uses about 128 px, grid cards 512 px and the lightbox 2048 px (#49); zoom into the full image is #51.
+
+## Background runs (#50)
+
+A run keeps going with the app in the background and the screen off. See [[Jobs]] for the behaviour; what is Android-specific:
+
+- **A foreground service of type `dataSync`** keeps the process alive and shows an ongoing notification with a progress bar and a **Stop** button, then a result notification per finished job when no screen of the app is showing. `OspreyApplication` owns the queue and the state, so rotating the device or closing the activity does not lose a run.
+- **Notification permission** (Android 13 and later): asked when the first job starts. A refusal changes nothing about the run; there is just no notification.
+- **Time limit.** From Android 15 the system ends a data-sync service after about six hours of background work in a day, gives it a few seconds to stop, and kills the app if it does not. `JobService.onTimeout` stops the jobs, ends the service and posts "Osprey stopped. Android limits how long a job can run in the background. Open Osprey and scan again to continue." Measured on a Galaxy S23 Ultra (Android 16) with the limit shortened to 60 s (`device_config put activity_manager data_sync_fgs_timeout_duration 60000`): without the handler the process was killed about 75 s in; with it the service ended at 60 s and the process stayed.
+- **Samsung (One UI 8.5, Galaxy S23 Ultra, Android 16), over wireless debugging with synthetic files:** a 775-file copy ran for 15+ minutes with the screen off and was not touched by One UI (standby bucket active, no battery exemption); Stop from the notification ended it after the current file. One UI stacks the running job with the finished ones: collapsed it shows the icon, the title and the bar, and the Stop button is one tap inside the stack.
+- **Not verified:** runs of hours, and One UI's longer-term rules (such as putting unused apps to sleep after days).
 
 ## Decisions
 

@@ -8,15 +8,15 @@ One Kotlin codebase: a platform-independent `:core` (all the planning logic) wit
 
 ## Status
 
-Shipped on desktop and Android: Reorg (gathering media from several folders), Flatten, Rename, Dedupe, Visual Dupes, Dates, Standardize, the Trash layout and the Trash screen (review, restore, delete), the one-time migration of old `TODELETE` folders, and Settings (an output folder and input folders, remembered between launches). Dates is scan-only on Android (platform limit, see [[Product Requirements]]).
+Shipped on desktop and Android: Reorg (gathering media from several folders), Flatten, Rename, Dedupe, Visual Dupes, Dates, Standardize, the Trash layout and the Trash screen (review, restore, delete), the one-time migration of old `TODELETE` folders, Settings (an output folder and input folders, remembered between launches), and background [[Jobs]] with progress, Stop and notifications. Dates is scan-only on Android (platform limit, see [[Product Requirements]]).
 
-Next: background jobs and notifications, zoom and rotate, and the follow-ups listed in [[Roadmap]].
+Next: zoom and rotate, the pull-request checks, and the follow-ups listed in [[Roadmap]].
 
 ## Pages
 
 - [[Product Requirements]]: the problem, principles, library layout, the action table, platforms
 - Actions: [[Reorg|Action Reorg]], [[Flatten|Action Flatten]], [[Rename|Action Rename]], [[Dedupe|Action Dedupe]], [[Visual Dupes|Action Visual Dupes]], [[Dates|Action Dates]], [[Standardize|Action Standardize]], [[Migrate old trash|Action Migrate Old Trash]]
-- Concepts: [[Settings]], [[Trash]], [[Trash screen|Trash Screen]], [[Date Resolution]], [[Android Platform]]
+- Concepts: [[Settings]], [[Trash]], [[Trash screen|Trash Screen]], [[Jobs]], [[Date Resolution]], [[Android Platform]]
 - [[Architecture]]: modules, the two platform interfaces, how each platform implements them, UI structure, CI
 - [[Roadmap]]: what is done, what is next and why, issue by issue
 - [[Development Conventions]]: commits, branches, tests, the local gate, the per-issue workflow
