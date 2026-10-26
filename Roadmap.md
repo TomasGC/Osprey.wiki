@@ -29,13 +29,13 @@ Tracked as [GitHub Issues](https://github.com/TomasGC/Osprey/issues) and the [pr
 - #49 Visual Dupes no longer runs out of memory on Android: photos are decoded at a bounded size (128 px for the hash, 512 px for cards, 2048 px for the Android preview).
 - #50 Jobs: every scan and apply is a job in one queue with progress and Stop between two files; a job strip on both platforms; the taskbar shows progress and flashes on desktop; on Android a foreground service keeps a run alive in the background with a progress notification, a Stop button and a result notification, and ends cleanly at Android's time limit. The Android controllers are now under test. Checked on the desktop with screenshots, on an emulator and on a Galaxy S23 Ultra (One UI 8.5).
 - #53 PR-CI trigger: PR-CI runs on the pull request instead of after Push-CI, so its title and secret checks run again on every pull request (they ended in `startup_failure` since #40). The context check is off for Osprey, through a new `context-check` switch in Condor (Condor#21). Checked on its own pull request: a bad title fails, the corrected one passes.
+- #56 Closing the window during a job: the desktop asks before closing while a job that changes files runs (Keep running, Stop and quit, Quit now), and the desktop state is no longer rebuilt when a job ends. It was built inside `application { }`, where reading Compose state subscribed that scope to the year list, so the end of a job recomposed it. Checked on the real window with screenshots; the close dialog and the state start have tests.
 
 ## Next
 
 The follow-ups found along the way.
 
 1. **#51 Zoom and rotate.** In the shared preview, view-only first, then an optional saved rotation.
-2. **#56 Closing the window during a job.** Warn before the desktop window closes while a job runs, and find why the desktop app state was rebuilt when a job ended (stopped by `remember` in #50, trigger unknown).
 
 ## Open, deferred
 

@@ -46,7 +46,7 @@ How it is wired: Condor's coverage job runs the three test tiers and then `kover
 
 Deliberately outside the merged report, and why:
 
-- **Compose screens** (`android.ui`, `desktop.ui`, `ComposableSingletons*`, `MainActivity*`, `MainKt*`): checked by hand on the emulator and the desktop; a UI-test setup is out of scope.
+- **Compose screens** (`android.ui`, `desktop.ui`, `ComposableSingletons*`, `MainActivity*`, `MainKt*`): checked by hand on the emulator and the desktop. A desktop dialog with logic of its own (`CloseGuard`) is also tested headless with `compose.desktop.uiTestJUnit4` (`runComposeUiTest`, no real window); there is no such setup for Android.
 - **Device-only Android code** is still in the report but cannot be reached by JVM tests: `AndroidFileSystemRepository`, `AndroidFileTransfer`, the metadata readers, `AndroidSettingsStore`'s thin shell over preferences, and the job service (`JobService`, `JobNotifications`, `OspreyApplication`). The instrumented tests cover the first ones but Kover does not count them; the service was checked on the emulator and on a real phone.
 - **Paths that need a race or a missing tool**: `DesktopFileTransfer`'s lost-race catch and the `ffmpeg`/`ffprobe` failure paths.
 
@@ -64,7 +64,7 @@ Rules for jobs (#50):
 - A stop is asked for between two items, never inside one, and a test per planner pins that a stopped run leaves the rest untouched and that a new scan finds exactly the remainder.
 - Test doubles shared by several modules (`FakeFileSystemRepository`, `FakeMediaMetadataReader`, `FaultyFileSystemRepository`) live in `:core`'s test fixtures (`java-test-fixtures`), excluded from its Kover report. A controller test that needs a job runs on a queue whose scope is `Dispatchers.Unconfined`, so the job has run when `enqueue` returns.
 - Text and numbers shown by a notification or the taskbar are decided in `:core` and tested there; the platform code only draws them.
-- A UI change is checked on the real window or device with screenshots (cropped to the app, synthetic files only): a unit test could not see that the desktop state was rebuilt at the end of a job.
+- A UI change is checked on the real window or device with screenshots (cropped to the app, synthetic files only): the desktop state was rebuilt at the end of a job and nothing but the window showed it. Since #56 a test also reads the Compose state touched while the state starts, but the screenshots stay the check for the rest.
 
 The emulator job of Condor's pipeline was tried and is not used: it runs a Gradle Managed Device task (`pixel4api30Setup`, an API 30 image, two shards) that `:app` does not define, and fails at setup. Using it needs a managed device in `:app` first; runtime and flakiness are unmeasured.
 

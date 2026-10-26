@@ -8,6 +8,7 @@ Every scan and every apply runs as a job. A long run no longer depends on the sc
 - **One at a time.** Starting a job while another runs queues it ("Waiting for the jobs before it"). Stop on a waiting job removes it before it starts; on a running job it ends after the file it is on. The buttons of an action are off while one of its own jobs is queued or running.
 - **Every action behaves the same.** Reorg, the Trash delete and restore, Flatten, Rename, Dedupe, Dates, Standardize, Trash migration and Visual Dupes (its scan, and Move unchecked) all report per file and stop between two files. A stopped apply leaves the rest untouched and the next scan finds exactly what is left; a stopped scan plans nothing.
 - **Desktop:** the taskbar button shows the progress while jobs run, turns red when the latest job had failures, and flashes when a job ends while the window is not focused (`java.awt.Taskbar`; nothing happens on a platform without one). The flash stops when the window is activated. There is no toast and no tray icon, by choice: it is modelled on how Explorer shows a copy (not compared side by side).
+- **Desktop, closing the window:** while a job that changes files is queued or running, closing asks first: **Keep running**, **Stop and quit** (stops every job after the file it is on, then quits) or **Quit now**. A scan only reads, so closing during one quits at once, and a finished job never counts. If the job ends by itself while the question is open, the question goes away and the app stays open. Jobs end with the app: there is no tray icon, by choice.
 - **Android:** see [[Android Platform]]. A notification shows the job with a progress bar and a Stop button while it runs, and a result notification when it ends and the app is not on screen.
 
 A result reads like `Reorg: 375 done, 0 failed (stopped)`.
@@ -16,7 +17,7 @@ A result reads like `Reorg: 375 done, 0 failed (stopped)`.
 
 - A file is finished or untouched, never half-handled by a stop: the stop is checked between two files.
 - A job that fails (an unexpected error) ends as a failed result with its message; the queue goes on.
-- Closing the desktop window or killing the Android process ends the run at once. Nothing is lost (a Move copies, verifies, then deletes the source), and a new scan finds what is left. Closing the desktop window has no warning yet (#56).
+- Quit now on the desktop, or killing the Android process, ends the run at once. Nothing is lost (a Move copies, verifies, then deletes the source), and a new scan finds what is left. A cut copy can leave a `<name>.osprey-part` file; it is left alone, and a later run overwrites the same name.
 
 ## Where it lives
 
