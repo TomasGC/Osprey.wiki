@@ -32,12 +32,13 @@ Tracked as [GitHub Issues](https://github.com/TomasGC/Osprey/issues) and the [pr
 - #56 Closing the window during a job: the desktop asks before closing while a job that changes files runs (Keep running, Stop and quit, Quit now), and the desktop state is no longer rebuilt when a job ends. It was built inside `application { }`, where reading Compose state subscribed that scope to the year list, so the end of a job recomposed it. Checked on the real window with screenshots; the close dialog and the state start have tests.
 - #59 HEIC on desktop: HEIC photos decode through ffmpeg (cards, viewer, Visual Dupes hash), and any photo that cannot be decoded now says "Preview unavailable". Checked on 44 real HEIC photos on the desktop and on a Galaxy S23.
 - #51 Upright photos, zoom and turn: photos show upright everywhere (cards, viewer and the Visual Dupes hash), read from EXIF or from the HEIC rotation property, so the Samsung HEIC and its JPEG now match. The viewer zooms, pans and turns on both platforms, in memory only. The Android instrumented tests moved to `:app-instrumented`, and the desktop got an end-to-end test of the real app. Checked on the desktop, on a Galaxy S23 and in push CI: both emulator shards and `:desktop:e2e` on the Linux runner.
+- #60 Full-detail zoom on Android: zoomed in, the Android viewer draws tiles of the part in view at the photo's real pixels over the 2048 px picture, planned by pure `:core` code (region mapping through the 8 orientations, tile grid, memory budget) and decoded with `BitmapRegionDecoder`. Desktop is unchanged. Checked on a Galaxy S23 Ultra and on the API 34 emulator with generated photos, and in push CI.
 
 ## Next
 
 The follow-ups found along the way.
 
-1. **#60 Full-detail zoom on Android**, then **#61 Save a rotation with a history and a revert** (JPEG first; PNG and HEIC after).
+1. **#61 Save a rotation with a history and a revert** (JPEG first; PNG and HEIC after).
 2. **Condor#23 and #64: `app-environments`.** One pipeline description for Android, Windows and Linux, with an end-to-end step per environment; Osprey then runs `:desktop:e2e` on Windows and Linux in parallel with the Android emulator job.
 
 ## Open, deferred
@@ -56,3 +57,4 @@ The follow-ups found along the way.
 - Nothing but the Trash screen ever deletes.
 - A headless Compose test in `:desktop` that waits for a state that never arrives hangs the test run instead of failing (seen while writing `CloseGuardTest`); the module sets no test timeout.
 - Visual Dupes on a large HEIC library is slow (about 0.5 s of decoding per photo); decoding several photos at once would be its own issue.
+- The base picture of a sideways 50 MP photo on Android takes about 1.3 s and peaks about 117 MB (the pixel turn of #51); a region decoder could be kept open for the viewer's lifetime (#60); a large HEIC with tiles was not measured (about 190 ms per tile on a 12 MP sample).
