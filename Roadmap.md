@@ -45,6 +45,7 @@ The follow-ups found along the way.
 
 - **#29 Android all-files access.** The one real way to write modified times on Android. Deliberately deferred: it is heavyweight, Play-Store-gated, and the real library no longer has files with a wrong modified time, so it matters less for now.
 - **#62 Recognise more image types** (`.heif`, `.webp`, `.avif`, `.tiff`), unscheduled.
+- **#67 Android viewer follow-ups from #60**: the slow base picture of a large sideways photo, a region decoder kept open for the viewer, and tile speed for large HEIC photos. Do if needed.
 
 ## Known follow-ups, not yet issues
 
@@ -57,4 +58,3 @@ The follow-ups found along the way.
 - Nothing but the Trash screen ever deletes.
 - A headless Compose test in `:desktop` that waits for a state that never arrives hangs the test run instead of failing (seen while writing `CloseGuardTest`); the module sets no test timeout.
 - Visual Dupes on a large HEIC library is slow (about 0.5 s of decoding per photo); decoding several photos at once would be its own issue.
-- The base picture of a sideways 50 MP photo on Android takes about 1.3 s and peaks about 117 MB (the pixel turn of #51); a region decoder could be kept open for the viewer's lifetime (#60); a large HEIC with tiles was not measured (about 190 ms per tile on a 12 MP sample).
