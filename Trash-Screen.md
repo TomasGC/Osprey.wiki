@@ -10,6 +10,7 @@ A bin icon next to the Settings cog: at the bottom of the desktop sidebar, and b
 
 - One tab per year, one sub-tab per action: `Dedupe`, `VisualDupes`, and `Replaced` (see Restore below). Each tab shows its file count.
 - The files of the open tab as cards: a thumbnail (a video shows its frame and opens in the system player), the name and the size. A card opens a large preview.
+- A card turns with the viewer: **Rotate left/right** in the preview turn the photo in memory for the session, nothing is written, and the card follows. The preview zooms (mouse wheel at the cursor, double-click and drag on desktop; pinch, double-tap and drag on Android; from 100% to 800%, a double-tap goes to 300%), and a click or tap on the dark area around the photo closes it (#51).
 - A tick on each card. The ticks are kept while moving between tabs. **Select all in this tab** ticks or unticks a whole year-and-action in one go, which is how a year or an action is cleared.
 
 ## Delete and Restore
@@ -43,6 +44,6 @@ On a copy of the real test set, on the desktop file system: clearing a year, the
 ## Known limits
 
 - Two ticked files with the same name from different actions cannot both be restored to one year: the second is reported and stays in the Trash.
-- Rotate and zoom: #51.
+- Zoom on Android shows no more than the 2048 px decode (#60); a turn is not saved to the file (#61).
 
 _Screenshots will be added once the app is finished._

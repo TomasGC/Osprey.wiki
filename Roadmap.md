@@ -31,13 +31,14 @@ Tracked as [GitHub Issues](https://github.com/TomasGC/Osprey/issues) and the [pr
 - #53 PR-CI trigger: PR-CI runs on the pull request instead of after Push-CI, so its title and secret checks run again on every pull request (they ended in `startup_failure` since #40). The context check is off for Osprey, through a new `context-check` switch in Condor (Condor#21). Checked on its own pull request: a bad title fails, the corrected one passes.
 - #56 Closing the window during a job: the desktop asks before closing while a job that changes files runs (Keep running, Stop and quit, Quit now), and the desktop state is no longer rebuilt when a job ends. It was built inside `application { }`, where reading Compose state subscribed that scope to the year list, so the end of a job recomposed it. Checked on the real window with screenshots; the close dialog and the state start have tests.
 - #59 HEIC on desktop: HEIC photos decode through ffmpeg (cards, viewer, Visual Dupes hash), and any photo that cannot be decoded now says "Preview unavailable". Checked on 44 real HEIC photos on the desktop and on a Galaxy S23.
+- #51 Upright photos, zoom and turn: photos show upright everywhere (cards, viewer and the Visual Dupes hash), read from EXIF or from the HEIC rotation property, so the Samsung HEIC and its JPEG now match. The viewer zooms, pans and turns on both platforms, in memory only. The Android instrumented tests moved to `:app-instrumented`, and the desktop got an end-to-end test of the real app. Checked on the desktop, on a Galaxy S23, and by tests on both platforms.
 
 ## Next
 
 The follow-ups found along the way.
 
-1. **#51 Upright photos, zoom and pan, view-only turn.** Orientation applied everywhere, including the HEIC that shows sideways on Android today.
-2. **#60 Full-detail zoom on Android**, then **#61 Save a rotation with a history and a revert** (JPEG first; PNG and HEIC after).
+1. **#60 Full-detail zoom on Android**, then **#61 Save a rotation with a history and a revert** (JPEG first; PNG and HEIC after).
+2. **Condor#23 and #64: `app-environments`.** One pipeline description for Android, Windows and Linux, with an end-to-end step per environment; Osprey then runs `:desktop:e2e` on Windows and Linux in parallel with the Android emulator job.
 
 ## Open, deferred
 

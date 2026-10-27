@@ -22,7 +22,7 @@
 
 ## Testing
 
-- `:core` has `test`, `integrationMock` and `integrationReal` suites; `:desktop` has the same three; `:app` has `testDebugUnitTest`. Android instrumented tests are skipped in CI.
+- `:core` has `test`, `integrationMock` and `integrationReal` suites; `:desktop` has the same three; `:app` has `testDebugUnitTest`. `:app-instrumented` holds the Android instrumented tests (Compose test rule and real touch input, pinch included), and `:desktop:e2e` runs the real desktop app headless on a temp library; end-to-end runs are never part of the coverage figure.
 - Every `:core` planner is tested against the in-memory fakes, never the real implementations.
 - Real file-system and media behavior is covered by `:desktop`'s own real tier and by manual checks on the Android emulator.
 - **Tests first.** A new behavior starts with failing tests, shown failing for the right reason, then the implementation.
@@ -46,7 +46,7 @@ How it is wired: Condor's coverage job runs the three test tiers and then `kover
 
 Deliberately outside the merged report, and why:
 
-- **Compose screens** (`android.ui`, `desktop.ui`, `ComposableSingletons*`, `MainActivity*`, `MainKt*`): checked by hand on the emulator and the desktop. A desktop dialog with logic of its own (`CloseGuard`) is also tested headless with `compose.desktop.uiTestJUnit4` (`runComposeUiTest`, no real window); there is no such setup for Android.
+- **Compose screens** (`android.ui`, `desktop.ui`, `ComposableSingletons*`, `MainActivity*`, `MainKt*`): checked by hand on the emulator and the desktop. A desktop dialog with logic of its own (`CloseGuard`) is also tested headless with `compose.desktop.uiTestJUnit4` (`runComposeUiTest`, no real window); the Android viewer's gestures are tested on a device by `:app-instrumented`.
 - **Device-only Android code** is still in the report but cannot be reached by JVM tests: `AndroidFileSystemRepository`, `AndroidFileTransfer`, the metadata readers, `AndroidSettingsStore`'s thin shell over preferences, and the job service (`JobService`, `JobNotifications`, `OspreyApplication`). The instrumented tests cover the first ones but Kover does not count them; the service was checked on the emulator and on a real phone.
 - **Paths that need a race or a missing tool**: `DesktopFileTransfer`'s lost-race catch and the `ffmpeg`/`ffprobe` failure paths.
 
@@ -74,8 +74,8 @@ Run before every commit, and it must be fully green:
 
 ```
 ./gradlew build detekt :core:test :core:integrationMock :core:integrationReal \
-  :app:testDebugUnitTest :desktop:test :desktop:integrationMock :desktop:integrationReal \
-  :core:koverVerify koverXmlReportDebug
+  :app:testDebugUnitTest :desktop:test :desktop:integrationMock :desktop:integrationReal :desktop:e2e \
+  :core:koverVerify koverXmlReportDebug :app-instrumented:assembleDebug
 ```
 
 On Windows, if it runs in the background, redirect its output to a file rather than piping it, or a detached Gradle daemon can hold the pipe open.
