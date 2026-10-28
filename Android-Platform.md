@@ -33,6 +33,7 @@ A run keeps going with the app in the background and the screen off. See [[Jobs]
 - `ffmpeg-kit-android` was dropped before any code used it (archived, unmaintained). Video dates and frames come from `MediaMetadataRetriever`, with no third-party dependency.
 - Navigation is a drawer, not a bottom bar: there are too many destinations for a bottom bar, and the drawer maps one to one onto the desktop sidebar.
 - The app is dark-only by design.
+- A saved turn (#61) is written in place with `openFileDescriptor("rw")`: one byte of the original document, so the handle is unchanged. Proven on a real SAF tree on a Galaxy S23 Ultra and the emulator (about 120 ms from tap to written file); cloud providers and SD cards were not tried, and a provider that refuses the write makes the save fail with a message and leaves the file untouched.
 
 ## Possible later
 

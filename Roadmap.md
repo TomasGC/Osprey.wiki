@@ -33,13 +33,14 @@ Tracked as [GitHub Issues](https://github.com/TomasGC/Osprey/issues) and the [pr
 - #59 HEIC on desktop: HEIC photos decode through ffmpeg (cards, viewer, Visual Dupes hash), and any photo that cannot be decoded now says "Preview unavailable". Checked on 44 real HEIC photos on the desktop and on a Galaxy S23.
 - #51 Upright photos, zoom and turn: photos show upright everywhere (cards, viewer and the Visual Dupes hash), read from EXIF or from the HEIC rotation property, so the Samsung HEIC and its JPEG now match. The viewer zooms, pans and turns on both platforms, in memory only. The Android instrumented tests moved to `:app-instrumented`, and the desktop got an end-to-end test of the real app. Checked on the desktop, on a Galaxy S23 and in push CI: both emulator shards and `:desktop:e2e` on the Linux runner.
 - #60 Full-detail zoom on Android: zoomed in, the Android viewer draws tiles of the part in view at the photo's real pixels over the 2048 px picture, planned by pure `:core` code (region mapping through the 8 orientations, tile grid, memory budget) and decoded with `BitmapRegionDecoder`. Desktop is unchanged. Checked on a Galaxy S23 Ultra and on the API 34 emulator with generated photos, and in push CI.
+- #61 Save a turn: a **Save turn** button in the viewer writes the turn into a JPEG by changing its EXIF orientation value in place, one byte, with no pixel, metadata or trailer change (checked on real Samsung Gallery files). Written and verified on desktop and on Android through SAF; undo is turning the other way, with no history. PNG and HEIC show the button off with the reason. Checked on the real desktop window, a Galaxy S23 Ultra and the emulator.
 
 ## Next
 
 The follow-ups found along the way.
 
-1. **#61 Save a rotation with a history and a revert** (JPEG first; PNG and HEIC after).
-2. **Condor#23 and #64: `app-environments`.** One pipeline description for Android, Windows and Linux, with an end-to-end step per environment; Osprey then runs `:desktop:e2e` on Windows and Linux in parallel with the Android emulator job.
+1. **Condor#23 and #64: `app-environments`.** One pipeline description for Android, Windows and Linux, with an end-to-end step per environment; Osprey then runs `:desktop:e2e` on Windows and Linux in parallel with the Android emulator job.
+2. **Save a turn for PNG and HEIC**, one issue each (not filed yet): PNG by turning the pixels and keeping the turn in a text chunk, HEIC through the container's rotation property.
 
 ## Open, deferred
 
@@ -58,3 +59,5 @@ The follow-ups found along the way.
 - Nothing but the Trash screen ever deletes.
 - A headless Compose test in `:desktop` that waits for a state that never arrives hangs the test run instead of failing (seen while writing `CloseGuardTest`); the module sets no test timeout.
 - Visual Dupes on a large HEIC library is slow (about 0.5 s of decoding per photo); decoding several photos at once would be its own issue.
+- The Guava advisory GHSA-xxph-c9ww-hj94 is ignored for `32.0.1-jre` in `.osv-scanner.toml` (it comes from the Android Gradle plugin's build tools and the desktop test pin); raise the pin and drop the ignore once AGP ships Guava 33.7.2 or later.
+- Samsung Gallery's Revert reaction to a photo Osprey turned, and saving on cloud or SD-card folders, were not tested.

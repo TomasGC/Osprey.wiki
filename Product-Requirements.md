@@ -53,7 +53,7 @@ How a capture date is decided, shared by Dates, Standardize and Reorg: [[Date Re
 
 Tracked in [[Roadmap]].
 
-- Zoom and rotate when comparing photos (#51), and long actions running in the background with notifications (#50).
+- Zoom and rotate when comparing photos (#51), saving a turn into a JPEG's file (#61), and long actions running in the background with notifications (#50).
 
 ## Out of scope
 
