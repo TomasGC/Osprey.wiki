@@ -22,7 +22,7 @@
 
 ## Testing
 
-- `:core` has `test`, `integrationMock` and `integrationReal` suites; `:desktop` has the same three; `:app` has `testDebugUnitTest`. `:app-instrumented` holds the Android instrumented tests (Compose test rule and real touch input, pinch included), and `:desktop:e2e` runs the real desktop app headless on a temp library; end-to-end runs are never part of the coverage figure.
+- `:core` has `test`, `integrationMock` and `integrationReal` suites; `:desktop` has the same three; `:app` has `testDebugUnitTest`. `:app-instrumented` holds the Android instrumented tests (Compose test rule and real touch input, pinch included), and `:desktop:e2e` runs the real desktop app headless on a temp library; end-to-end runs are never part of the coverage figure. In CI each environment is its own check, declared in `push-ci.yml` as `app-environments` (Condor#23, #64): `E2E (android)` runs `:app-instrumented:connectedDebugAndroidTest` on the emulator in two shards, `E2E (windows)` and `E2E (linux)` run `:desktop:e2e`; each shows its passed, failed and skipped tests.
 - Every `:core` planner is tested against the in-memory fakes, never the real implementations.
 - Real file-system and media behavior is covered by `:desktop`'s own real tier and by manual checks on the Android emulator.
 - **Tests first.** A new behavior starts with failing tests, shown failing for the right reason, then the implementation.
@@ -66,7 +66,7 @@ Rules for jobs (#50):
 - Text and numbers shown by a notification or the taskbar are decided in `:core` and tested there; the platform code only draws them.
 - A UI change is checked on the real window or device with screenshots (cropped to the app, synthetic files only): the desktop state was rebuilt at the end of a job and nothing but the window showed it. Since #56 a test also reads the Compose state touched while the state starts, but the screenshots stay the check for the rest.
 
-The emulator job of Condor's pipeline was tried and is not used: it runs a Gradle Managed Device task (`pixel4api30Setup`, an API 30 image, two shards) that `:app` does not define, and fails at setup. Using it needs a managed device in `:app` first; runtime and flakiness are unmeasured.
+On the CI emulator, `E2E (android)` runs the instrumented tests in two shards. The tests that need a persisted folder grant skip there (10 of 33 at #64); they run on the phone and on a prepared emulator with `adb shell am instrument`, and the summary shows skipped on purpose so the gap stays visible.
 
 ## The local gate
 
@@ -96,7 +96,7 @@ Android changes are checked on the API 34 emulator with a real folder grant, dri
 
 ## CI
 
-Push-CI, PR-CI and CD are Condor's shared Kotlin pipelines: see [[Architecture]]. PR-CI runs on the pull request and checks the title format and scans for secrets; there is no context check, since the context lives in this wiki.
+Push-CI, PR-CI and CD are Condor's shared Kotlin pipelines: see [[Architecture]]. PR-CI runs on the pull request and checks the title format and scans for secrets; there is no context check, since the context lives in this wiki. The end-to-end checks are listed per environment in `push-ci.yml`.
 
 The title (and every commit message) is `#N: type: description`, with a type from `feat`, `fix`, `refactor`, `test`, `docs`, `chore`, `style`, `perf`. `ci` is not one of them: a CI change is `chore`. Editing a title re-runs the title check.
 

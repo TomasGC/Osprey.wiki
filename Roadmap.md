@@ -34,13 +34,13 @@ Tracked as [GitHub Issues](https://github.com/TomasGC/Osprey/issues) and the [pr
 - #51 Upright photos, zoom and turn: photos show upright everywhere (cards, viewer and the Visual Dupes hash), read from EXIF or from the HEIC rotation property, so the Samsung HEIC and its JPEG now match. The viewer zooms, pans and turns on both platforms, in memory only. The Android instrumented tests moved to `:app-instrumented`, and the desktop got an end-to-end test of the real app. Checked on the desktop, on a Galaxy S23 and in push CI: both emulator shards and `:desktop:e2e` on the Linux runner.
 - #60 Full-detail zoom on Android: zoomed in, the Android viewer draws tiles of the part in view at the photo's real pixels over the 2048 px picture, planned by pure `:core` code (region mapping through the 8 orientations, tile grid, memory budget) and decoded with `BitmapRegionDecoder`. Desktop is unchanged. Checked on a Galaxy S23 Ultra and on the API 34 emulator with generated photos, and in push CI.
 - #61 Save a turn: a **Save turn** button in the viewer writes the turn into a JPEG by changing its EXIF orientation value in place, one byte, with no pixel, metadata or trailer change (checked on real Samsung Gallery files). Written and verified on desktop and on Android through SAF; undo is turning the other way, with no history. PNG and HEIC show the button off with the reason. Checked on the real desktop window, a Galaxy S23 Ultra and the emulator.
+- #64 End-to-end checks per environment: Push-CI declares `app-environments` (Condor#23) and shows three parallel checks, `E2E (android)`, `E2E (windows)` and `E2E (linux)`, each with its passed, failed and skipped counts; `:desktop:e2e` left the integration-real tier and now also runs on Windows.
 
 ## Next
 
 The follow-ups found along the way.
 
-1. **Condor#23 and #64: `app-environments`.** One pipeline description for Android, Windows and Linux, with an end-to-end step per environment; Osprey then runs `:desktop:e2e` on Windows and Linux in parallel with the Android emulator job.
-2. **Save a turn for PNG and HEIC**, one issue each (not filed yet): PNG by turning the pixels and keeping the turn in a text chunk, HEIC through the container's rotation property.
+1. **Save a turn for PNG and HEIC**, one issue each (not filed yet): PNG by turning the pixels and keeping the turn in a text chunk, HEIC through the container's rotation property.
 
 ## Open, deferred
 
@@ -61,3 +61,4 @@ The follow-ups found along the way.
 - Visual Dupes on a large HEIC library is slow (about 0.5 s of decoding per photo); decoding several photos at once would be its own issue.
 - The Guava advisory GHSA-xxph-c9ww-hj94 is ignored for `32.0.1-jre` in `.osv-scanner.toml` (it comes from the Android Gradle plugin's build tools and the desktop test pin); raise the pin and drop the ignore once AGP ships Guava 33.7.2 or later.
 - Samsung Gallery's Revert reaction to a photo Osprey turned, and saving on cloud or SD-card folders, were not tested.
+- 10 of the 33 Android tests are skipped on the CI emulator because they need a persisted folder grant; they only run on the phone and a prepared emulator.
