@@ -40,7 +40,8 @@ Tracked as [GitHub Issues](https://github.com/TomasGC/Osprey/issues) and the [pr
 
 The follow-ups found along the way.
 
-1. **Save a turn for PNG and HEIC**, one issue each (not filed yet): PNG by turning the pixels and keeping the turn in a text chunk, HEIC through the container's rotation property.
+1. **#70 Save a turn into a PNG** (a lossless pixel turn, other chunks kept, through a safe replace) and **#71 into a HEIC** (the container's `irot` byte patched in place, a photo without it refused).
+2. **#72 Run the folder-grant Android tests on the CI emulator**: 10 of 33 are skipped there today.
 
 ## Open, deferred
 
@@ -61,4 +62,3 @@ The follow-ups found along the way.
 - Visual Dupes on a large HEIC library is slow (about 0.5 s of decoding per photo); decoding several photos at once would be its own issue.
 - The Guava advisory GHSA-xxph-c9ww-hj94 is ignored for `32.0.1-jre` in `.osv-scanner.toml` (it comes from the Android Gradle plugin's build tools and the desktop test pin); raise the pin and drop the ignore once AGP ships Guava 33.7.2 or later.
 - Samsung Gallery's Revert reaction to a photo Osprey turned, and saving on cloud or SD-card folders, were not tested.
-- 10 of the 33 Android tests are skipped on the CI emulator because they need a persisted folder grant; they only run on the phone and a prepared emulator.
