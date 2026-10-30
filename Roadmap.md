@@ -35,19 +35,22 @@ Tracked as [GitHub Issues](https://github.com/TomasGC/Osprey/issues) and the [pr
 - #60 Full-detail zoom on Android: zoomed in, the Android viewer draws tiles of the part in view at the photo's real pixels over the 2048 px picture, planned by pure `:core` code (region mapping through the 8 orientations, tile grid, memory budget) and decoded with `BitmapRegionDecoder`. Desktop is unchanged. Checked on a Galaxy S23 Ultra and on the API 34 emulator with generated photos, and in push CI.
 - #61 Save a turn: a **Save turn** button in the viewer writes the turn into a JPEG by changing its EXIF orientation value in place, one byte, with no pixel, metadata or trailer change (checked on real Samsung Gallery files). Written and verified on desktop and on Android through SAF; undo is turning the other way, with no history. PNG and HEIC show the button off with the reason. Checked on the real desktop window, a Galaxy S23 Ultra and the emulator.
 - #70 Save a turn into a PNG: the same **Save turn** button writes the turn into a PNG's pixels, losslessly (every colour type and bit depth, every other chunk kept, an EXIF orientation baked in and reset), through a safe replace that keeps the handle valid. Measured on four real 12 MP photos: about 1.5 s on the desktop, 3 s on the emulator and 8 s on a Galaxy S23 Ultra, with the output within a few percent of the original size. An interlaced, animated or damaged PNG, or one too big for the free memory, is refused with a message and left untouched. Checked on the real desktop window, the emulator and a Galaxy S23 Ultra.
+- #71 Save a turn into a HEIC: **Save turn** works on `.heic` and `.heif`. Most phone HEICs are turned in place, three bytes (the `irot` rotation property and the Exif orientation, written together because Samsung Gallery follows the Exif and Osprey follows `irot`), written, read back and put back on a mismatch. A HEIC with no `irot` (41% of 44 real photos) gets one inserted and the file replaced, only when no data has to move and after the new file is re-read and checked item by item; other layouts, mirrored and damaged files are refused and left untouched. An Exif block with no orientation entry is saved with a note that apps reading it may still show the photo unturned. Checked on 44 real photos (132 saves, every one decoded identical to the original turned the same way), the real desktop window, the emulator, a Galaxy S23 Ultra and Samsung Gallery. Not checked: Windows Photos, Google Photos.
 - #64 End-to-end checks per environment: Push-CI declares `app-environments` (Condor#23) and shows three parallel checks, `E2E (android)`, `E2E (windows)` and `E2E (linux)`, each with its passed, failed and skipped counts; `:desktop:e2e` left the integration-real tier and now also runs on Windows.
 
 ## Next
 
 The follow-ups found along the way.
 
-1. **#71 Save a turn into a HEIC** (the container's `irot` byte patched in place, a photo without it refused).
-2. **#72 Run the folder-grant Android tests on the CI emulator**: 10 of 33 are skipped there today.
+1. **#72 Run the folder-grant Android tests on the CI emulator**: 10 of 33 are skipped there today.
+2. **#76 Real-photo fixtures from a private repository**: real photos in a private `Osprey-fixtures` repository for the tests that need a decodable HEIC (desktop end-to-end, the Android orientation reader) and for Visual Dupes and Dedupe on real bursts. Needs an optional fixtures step in the Condor pipelines (Condor#25).
+3. **#74 Show progress while a big PNG is saved.**
+4. **#75 Make the Android detail-layer instrumented tests reliable** on CI and on the phone.
 
 ## Open, deferred
 
 - **#29 Android all-files access.** The one real way to write modified times on Android. Deliberately deferred: it is heavyweight, Play-Store-gated, and the real library no longer has files with a wrong modified time, so it matters less for now.
-- **#62 Recognise more image types** (`.heif`, `.webp`, `.avif`, `.tiff`), unscheduled.
+- **#62 Recognise more image types** (`.webp`, `.avif`, `.tiff`; `.heif` came with #71), unscheduled.
 - **#67 Android viewer follow-ups from #60**: the slow base picture of a large sideways photo, a region decoder kept open for the viewer, and tile speed for large HEIC photos. Do if needed.
 
 ## Known follow-ups, not yet issues
