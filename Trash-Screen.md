@@ -10,7 +10,7 @@ A bin icon next to the Settings cog: at the bottom of the desktop sidebar, and b
 
 - One tab per year, one sub-tab per action: `Dedupe`, `VisualDupes`, and `Replaced` (see Restore below). Each tab shows its file count.
 - The files of the open tab as cards: a thumbnail (a video shows its frame and opens in the system player), the name and the size. A card opens a large preview.
-- A card turns with the viewer: **Rotate left/right** in the preview turn the photo in memory for the session and the card follows. **Save turn** writes the turn into a JPEG's file (#61): it changes the EXIF orientation value only, so the picture and every other byte stay as they were, and the photo is upright in every app. The button is off until the photo is turned; a PNG or HEIC says why it cannot be saved yet, and a JPEG with no orientation tag is refused and left untouched. The preview zooms (mouse wheel at the cursor, double-click and drag on desktop; pinch, double-tap and drag on Android; from 100% to 800%, a double-tap goes to 300%), and a click or tap on the dark area around the photo closes it (#51). On Android the part in view is shown at the photo's real pixels once the zoom needs them (#60).
+- A card turns with the viewer: **Rotate left/right** in the preview turn the photo in memory for the session and the card follows. **Save turn** writes the turn into a JPEG's or PNG's file (#61, #70): a JPEG changes its EXIF orientation value only, so every other byte stays as it was; a PNG has its pixels turned and every other part of the file kept (text, colour profile, physical size). Either way the photo is upright in every app. The button is off until the photo is turned; a HEIC says why it cannot be saved yet, and a JPEG with no orientation tag, an interlaced, animated or damaged PNG, and a PNG too big for the free memory are refused and left untouched. The preview zooms (mouse wheel at the cursor, double-click and drag on desktop; pinch, double-tap and drag on Android; from 100% to 800%, a double-tap goes to 300%), and a click or tap on the dark area around the photo closes it (#51). On Android the part in view is shown at the photo's real pixels once the zoom needs them (#60).
 - A tick on each card. The ticks are kept while moving between tabs. **Select all in this tab** ticks or unticks a whole year-and-action in one go, which is how a year or an action is cleared.
 
 ## Delete and Restore
@@ -44,7 +44,7 @@ On a copy of the real test set, on the desktop file system: clearing a year, the
 ## Known limits
 
 - Two ticked files with the same name from different actions cannot both be restored to one year: the second is reported and stays in the Trash.
-- A turn can only be saved into a JPEG. PNG and HEIC keep it in memory for now.
+- A turn can only be saved into a JPEG or a PNG. HEIC keeps it in memory for now. Saving a big PNG takes seconds (about 1.5 s for 12 MP on a computer, 8 s on a phone) and shows no progress, only a disabled button.
 - On Android a saved photo's modified time becomes the time of the save (#29); desktop keeps it.
 - A saved photo is no longer byte-identical to an unturned copy of it.
 
