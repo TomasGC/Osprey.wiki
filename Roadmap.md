@@ -37,15 +37,14 @@ Tracked as [GitHub Issues](https://github.com/TomasGC/Osprey/issues) and the [pr
 - #70 Save a turn into a PNG: the same **Save turn** button writes the turn into a PNG's pixels, losslessly (every colour type and bit depth, every other chunk kept, an EXIF orientation baked in and reset), through a safe replace that keeps the handle valid. Measured on four real 12 MP photos: about 1.5 s on the desktop, 3 s on the emulator and 8 s on a Galaxy S23 Ultra, with the output within a few percent of the original size. An interlaced, animated or damaged PNG, or one too big for the free memory, is refused with a message and left untouched. Checked on the real desktop window, the emulator and a Galaxy S23 Ultra.
 - #71 Save a turn into a HEIC: **Save turn** works on `.heic` and `.heif`. Most phone HEICs are turned in place, three bytes (the `irot` rotation property and the Exif orientation, written together because Samsung Gallery follows the Exif and Osprey follows `irot`), written, read back and put back on a mismatch. A HEIC with no `irot` (41% of 44 real photos) gets one inserted and the file replaced, only when no data has to move and after the new file is re-read and checked item by item; other layouts, mirrored and damaged files are refused and left untouched. An Exif block with no orientation entry is saved with a note that apps reading it may still show the photo unturned. Checked on 44 real photos (132 saves, every one decoded identical to the original turned the same way), the real desktop window, the emulator, a Galaxy S23 Ultra and Samsung Gallery. Not checked: Windows Photos, Google Photos.
 - #64 End-to-end checks per environment: Push-CI declares `app-environments` (Condor#23) and shows three parallel checks, `E2E (android)`, `E2E (windows)` and `E2E (linux)`, each with its passed, failed and skipped counts; `:desktop:e2e` left the integration-real tier and now also runs on Windows.
+- #76 Real photos in the tests, with #72: the tests that need photos a phone really produced read a private `Osprey-fixtures` repository, found through `FIXTURES_DIR` and read by Push-CI with a read-only deploy key (Condor#25). They cover saving a turn into real HEICs, Dedupe and Visual Dupes on real bursts and re-encodes, and the Android reading of a HEIC's rotation, and a guard fails the build if a fixture keeps metadata. The photos found a bug, fixed: a HEIC stored as a grid of tiles showed as one 512 px tile when ffmpeg decodes only the first tile (ffmpeg 8.0 on Ubuntu); the desktop renderer now composes the grid and the rotation itself, pixel-identical to ffmpeg 8.1. The 13 folder-grant Android tests, which skipped on CI, take their grant from the system picker (UI Automator) and run there: `E2E (android)` 25 + 19 tests, none skipped, for about 20 seconds more. Not checked: Windows Photos, Google Photos.
 
 ## Next
 
 The follow-ups found along the way.
 
-1. **#72 Run the folder-grant Android tests on the CI emulator**: 10 of 33 are skipped there today.
-2. **#76 Real-photo fixtures from a private repository**: real photos in a private `Osprey-fixtures` repository for the tests that need a decodable HEIC (desktop end-to-end, the Android orientation reader) and for Visual Dupes and Dedupe on real bursts. Needs an optional fixtures step in the Condor pipelines (Condor#25).
-3. **#74 Show progress while a big PNG is saved.**
-4. **#75 Make the Android detail-layer instrumented tests reliable** on CI and on the phone.
+1. **#74 Show progress while a big PNG is saved.**
+2. **#75 Make the Android detail-layer instrumented tests reliable** on CI and on the phone.
 
 ## Open, deferred
 

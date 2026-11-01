@@ -28,6 +28,7 @@
 - **Tests first.** A new behavior starts with failing tests, shown failing for the right reason, then the implementation.
 - Every planner is also checked for idempotence: applying a plan and planning again must find nothing.
 - Real-photo checks run on copies of a real library test set that is kept local and never committed or shared.
+- **Real photos from a private repository (#76).** Tests that need photos a phone really produced (HEIC tile grids, bursts for Visual Dupes and Dedupe, rotated copies) read the private `Osprey-fixtures` repository, never this one: pushed files would stay in its history and in forks. `Photos` finds the folder through `FIXTURES_DIR`, else a sibling `Osprey-fixtures` clone; without it the tests skip with a message, and `REQUIRE_FIXTURES=1` (set by Push-CI) makes a missing folder fail. A guard test fails if a fixture keeps metadata beyond the orientation, or has a camera-style name; a new photo is scrubbed first (`tools/scrub_heic.py` in that repository). On the Android emulator the files are pushed to `/data/local/tmp/osprey-fixtures`.
 - Throwaway validation code is reverted before committing.
 - A test that pins behaviour which already worked cannot be shown failing first; say so in the pull request instead of pretending.
 
@@ -37,10 +38,10 @@ Kover measures line and branch coverage. Two numbers matter, and they are enforc
 
 | Module | Measured | Enforced by |
 |--------|----------|-------------|
-| `:core` | 100% lines (1041/1041), 100% branches | `:core:koverVerify`: two rules at 100, no exclusions. A new decision in `:core` needs the test that asserts it, or the build fails. |
-| `:desktop` | 84% of lines outside its Compose screens (482/574) | The merged threshold below. No rule of its own. |
-| `:app` | 49% of lines outside its Compose screens (320/656) | The merged threshold below. The controllers, the app state and the settings codec are tested on the JVM; what is left is device-only (see below). |
-| Merged | 81% locally (1843/2271), 79% on the CI runner (1813/2271) | `coverage-threshold: 75` in `push-ci.yml`, line coverage only. The runner skips the ffmpeg-based reader tests, hence the gap. Raise the threshold as glue gets tests. |
+| `:core` | 100% lines (1813/1813), 100% branches | `:core:koverVerify`: two rules at 100, no exclusions. A new decision in `:core` needs the test that asserts it, or the build fails. |
+| `:desktop` | Counted in the merged figure only, outside its Compose screens (its classes share packages with `:core` there, so no exact figure of its own) | The merged threshold below. No rule of its own. |
+| `:app` | Counted in the merged figure only, outside its Compose screens | The merged threshold below. The controllers, the app state and the settings codec are tested on the JVM; what is left is device-only (see below). |
+| Merged | 84% (2741/3243), the same locally and on the CI runner | `coverage-threshold: 75` in `push-ci.yml`, line coverage only. The runner installs ffmpeg (`install-ffmpeg`), so the ffmpeg-based reader tests run there as they do locally. Raise the threshold as glue gets tests. |
 
 How it is wired: Condor's coverage job runs the three test tiers and then `koverXmlReportDebug`, so `:app:koverXmlReportDebug` depends on `:core:koverVerify`. That enforces the `:core` rule in CI without a change to Condor (`pre-test-command` is not an option: it is also passed to every tier job). The merged report is the one Condor reads: `:app` plus `:core` and `:desktop`.
 
@@ -66,7 +67,7 @@ Rules for jobs (#50):
 - Text and numbers shown by a notification or the taskbar are decided in `:core` and tested there; the platform code only draws them.
 - A UI change is checked on the real window or device with screenshots (cropped to the app, synthetic files only): the desktop state was rebuilt at the end of a job and nothing but the window showed it. Since #56 a test also reads the Compose state touched while the state starts, but the screenshots stay the check for the rest.
 
-On the CI emulator, `E2E (android)` runs the instrumented tests in two shards. The tests that need a persisted folder grant skip there (10 of 33 at #64); they run on the phone and on a prepared emulator with `adb shell am instrument`, and the summary shows skipped on purpose so the gap stays visible.
+On the CI emulator, `E2E (android)` runs the instrumented tests in two shards, with none skipped (25 + 19 at #76). The tests that need a folder grant take it from the system picker (`SafGrant`, driven with UI Automator through the app's own Add folder button) when the run passes `grantViaPicker=1`, which Push-CI sets through `android-instrumentation-arguments` (#72); on a phone they reuse the grant already given to the app, and with neither they skip. On an emulator, `adb shell am instrument -w -e grantViaPicker 1 ...` does the same. The picker's labels are English, and the CI image is the plain AOSP one, whose picker is another app than the Google one: reproduce a CI failure on the `dev30_default_x86_64_Pixel_4` device Gradle creates, with the same `numShards` and `shardIndex` arguments.
 
 ## The local gate
 
@@ -99,6 +100,12 @@ Android changes are checked on the API 34 emulator with a real folder grant, dri
 Push-CI, PR-CI and CD are Condor's shared Kotlin pipelines: see [[Architecture]]. PR-CI runs on the pull request and checks the title format and scans for secrets; there is no context check, since the context lives in this wiki. The end-to-end checks are listed per environment in `push-ci.yml`.
 
 The title (and every commit message) is `#N: type: description`, with a type from `feat`, `fix`, `refactor`, `test`, `docs`, `chore`, `style`, `perf`. `ci` is not one of them: a CI change is `chore`. Editing a title re-runs the title check.
+
+## Forks and the real photos
+
+A fork has no access to `Osprey-fixtures`, so the tests that read it skip and everything else runs. To run them anyway, make your own private repository with `heic/`, `jpg/` and `png/` folders of photos scrubbed of everything but the orientation (the guard test says what is left), and point `FIXTURES_DIR` at a clone of it.
+
+Push-CI in a fork cannot read the original repository, and with `require-fixtures: true` it fails at the fixtures step on purpose. Either drop `fixtures-repo`, `require-fixtures`, `fixtures-environment` and `android-fixtures-device-path` from `push-ci.yml`, or point `fixtures-repo` at your own private repository: add a read-only deploy key to it, store the private half as a repository secret named `FIXTURES_DEPLOY_KEY`, and create a `fixtures` Environment whose branch rules allow your branches. Condor's README, section Private fixtures, has the steps.
 
 ## Project tracking
 
