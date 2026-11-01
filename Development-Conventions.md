@@ -38,10 +38,10 @@ Kover measures line and branch coverage. Two numbers matter, and they are enforc
 
 | Module | Measured | Enforced by |
 |--------|----------|-------------|
-| `:core` | 100% lines (1813/1813), 100% branches | `:core:koverVerify`: two rules at 100, no exclusions. A new decision in `:core` needs the test that asserts it, or the build fails. |
+| `:core` | 100% lines (1865/1865), 100% branches | `:core:koverVerify`: two rules at 100, no exclusions. A new decision in `:core` needs the test that asserts it, or the build fails. |
 | `:desktop` | Counted in the merged figure only, outside its Compose screens (its classes share packages with `:core` there, so no exact figure of its own) | The merged threshold below. No rule of its own. |
 | `:app` | Counted in the merged figure only, outside its Compose screens | The merged threshold below. The controllers, the app state and the settings codec are tested on the JVM; what is left is device-only (see below). |
-| Merged | 84% (2741/3243), the same locally and on the CI runner | `coverage-threshold: 75` in `push-ci.yml`, line coverage only. The runner installs ffmpeg (`install-ffmpeg`), so the ffmpeg-based reader tests run there as they do locally. Raise the threshold as glue gets tests. |
+| Merged | 84% (2756/3258), the same locally and on the CI runner | `coverage-threshold: 75` in `push-ci.yml`, line coverage only. The runner installs ffmpeg (`install-ffmpeg`), so the ffmpeg-based reader tests run there as they do locally. Raise the threshold as glue gets tests. |
 
 How it is wired: Condor's coverage job runs the three test tiers and then `koverXmlReportDebug`, so `:app:koverXmlReportDebug` depends on `:core:koverVerify`. That enforces the `:core` rule in CI without a change to Condor (`pre-test-command` is not an option: it is also passed to every tier job). The merged report is the one Condor reads: `:app` plus `:core` and `:desktop`.
 

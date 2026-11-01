@@ -18,6 +18,7 @@ A result reads like `Reorg: 375 done, 0 failed (stopped)`.
 - A file is finished or untouched, never half-handled by a stop: the stop is checked between two files.
 - A job that fails (an unexpected error) ends as a failed result with its message; the queue goes on.
 - Quit now on the desktop, or killing the Android process, ends the run at once. Nothing is lost (a Move copies, verifies, then deletes the source), and a new scan finds what is left. A cut copy can leave a `<name>.osprey-part` file; it is left alone, and a later run overwrites the same name.
+- Only the last five finished jobs are kept, and a failure leaves no history behind. A history of runs with their logs and files is #79.
 
 ## Where it lives
 
