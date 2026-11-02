@@ -69,6 +69,8 @@ Rules for jobs (#50):
 
 On the CI emulator, `E2E (android)` runs the instrumented tests in two shards, with none skipped (25 + 19 at #76). The tests that need a folder grant take it from the system picker (`SafGrant`, driven with UI Automator through the app's own Add folder button) when the run passes `grantViaPicker=1`, which Push-CI sets through `android-instrumentation-arguments` (#72); on a phone they reuse the grant already given to the app, and with neither they skip. On an emulator, `adb shell am instrument -w -e grantViaPicker 1 ...` does the same. The picker's labels are English, and the CI image is the plain AOSP one, whose picker is another app than the Google one: reproduce a CI failure on the `dev30_default_x86_64_Pixel_4` device Gradle creates, with the same `numShards` and `shardIndex` arguments.
 
+Instrumented Compose tests wait for the photo node (its content description), never for the zoom readout: "100%" is shown before the photo exists, and a gesture sent then is lost (#75). `ViewerGesturesInstrumentedTest`'s fake reader sleeps 1 s in `decodeFrame`, so a test that does not wait fails every time. A pixel wait that times out reports the last colour read. `espresso-core` is pinned in `app-instrumented` (3.7.0): the version from the Compose BOM breaks on Android 17. On a phone, wake the screen before each run (`input keyevent KEYCODE_WAKEUP`): on battery it times out mid-run and the activity does not launch ("No compose hierarchies found").
+
 ## The local gate
 
 Run before every commit, and it must be fully green:
