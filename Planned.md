@@ -111,6 +111,5 @@ One pull request per step, each with the full gate; the last one is checked on t
 - #86 Android: copying through the Storage Access Framework stays fast as a folder grows.
 - #87 Desktop: Visual Dupes on a large HEIC library decodes several photos at once.
 - #88 Check Samsung Gallery's Revert and saving on cloud and SD-card folders.
-- #89 A timeout for the headless Compose tests of `:desktop`.
 - #90 Measure the history store and the Save turn hash on a phone.
 - #92 Remove the old folders system and the Migrate old trash action for good.
