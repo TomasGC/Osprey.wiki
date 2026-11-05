@@ -13,7 +13,7 @@ Gathers every photo and video from the input folders saved in [[Settings]] into 
 - **Per input, Move or Copy:**
   - **Copy** keeps the original.
   - **Move** copies, verifies (size, then a SHA-256 of both read in chunks, so videos are never loaded whole), then deletes the original. A failed verification discards the copy, keeps the original and is reported.
-- A file whose content is already in the output is skipped (size first, hash only when a size matches), so a Copy rerun plans nothing and never adds duplicates, even after Rename or Standardize changed names. The same content in two inputs is taken once. In Move mode a skipped file's original stays and is listed as `SKIP`.
+- A file whose content is already in the output is skipped (size first, hash only when a size matches), so a Copy rerun plans nothing and never adds duplicates, even after Rename or Standardize changed names. The same content in two inputs is taken once. In Move mode a skipped file's original stays and is listed as `SKIP`. Planned (#91): a dialog will let the user choose which of the two identical files goes to the Trash, see [[Planned]].
 - Remaining name collisions get a `__yearN` suffix; nothing is overwritten.
 
 ## Safe against interruption

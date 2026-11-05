@@ -48,21 +48,27 @@ Tracked as [GitHub Issues](https://github.com/TomasGC/Osprey/issues) and the [pr
 - **#62 Recognise more image types** (`.webp`, `.avif`, `.tiff`; `.heif` came with #71), unscheduled.
 - **#67 Android viewer follow-ups from #60**: the slow base picture of a large sideways photo, a region decoder kept open for the viewer, and tile speed for large HEIC photos. Do if needed.
 
+## Planned, in the backlog
+
+Each of these has an issue and, where it changes what the user sees, a drawing on [[Planned]].
+
+- #83 Retry the failed files of a run from its page.
+- #84 Standardize: use the file name's local time for videos shot in another timezone.
+- #85 Trash: restore two same-name files to one year by suffixing the second with its action.
+- #86 Android: keep copying through the Storage Access Framework fast as a folder grows (about 1 s to 7 s per file at a few hundred files on the emulator today).
+- #87 Desktop: speed up Visual Dupes on a large HEIC library (about 0.5 s of decoding per photo).
+- #88 Check Samsung Gallery's Revert and saving on cloud and SD-card folders.
+- #89 Give the headless Compose tests of `:desktop` a timeout.
+- #90 Measure the cost of the history store and of the Save turn hash on a phone.
+- #91 Reorg: settle a Move input already in the library with a side-by-side dialog and the Trash.
+- #92 Cleanup: remove every trace of the old folders system and the Migrate old trash action.
+- #93 Build: bring every library and tool up to date, major versions included (this also drops the ignored Guava advisory GHSA-xxph-c9ww-hj94).
+- #94 Android: keep the Stop button of the running job visible on One UI.
+
 ## Known follow-ups, not yet issues
 
-- Standardize for videos shot in another timezone: prefer the file name's local time when it matches the container instant within two minutes at a whole-timezone offset.
-- Remove the `TODELETE*` skip rules from the other actions once a migrated library is the norm.
-- In Move mode, an input file already in the output (for example after an interrupted Move) is skipped and stays; deleting a verified-identical original would clean these up.
-- Two selected Trash files with the same name from different actions cannot both be restored to one year; the second is reported and stays in the Trash.
-- On a Samsung, One UI stacks the running job with the finished ones, so the Stop button of the notification is one tap further inside the stack.
-- Copying through the Storage Access Framework slows as a folder grows (about 1 s to 7 s per file at a few hundred files on the emulator).
 - Nothing but the Trash screen ever deletes.
-- A headless Compose test in `:desktop` that waits for a state that never arrives hangs the test run instead of failing (seen while writing `CloseGuardTest`); the module sets no test timeout. Write such a test as `waitForIdle()` then assert, and wait for async work on plain state (a `StateFlow`) instead of polling the screen (`SaveProgressTest`, #74).
-- Visual Dupes on a large HEIC library is slow (about 0.5 s of decoding per photo); decoding several photos at once would be its own issue.
-- The Guava advisory GHSA-xxph-c9ww-hj94 is ignored for `32.0.1-jre` in `.osv-scanner.toml` (it comes from the Android Gradle plugin's build tools and the desktop test pin); raise the pin and drop the ignore once AGP ships Guava 33.7.2 or later.
-- Samsung Gallery's Revert reaction to a photo Osprey turned, and saving on cloud or SD-card folders, were not tested.
+- A headless Compose test in `:desktop` that waits for a state that never arrives hangs the test run instead of failing (seen while writing `CloseGuardTest`; #89 adds a timeout). Write such a test as `waitForIdle()` then assert, and wait for async work on plain state (a `StateFlow`) instead of polling the screen (`SaveProgressTest`, #74).
 - A turn that fails to save after the viewer was closed, on a photo the user never opens again, is listed in the History as a failed Save turn (#79), besides the message kept per photo and shown when that photo is opened (#74).
-- Retry the failed files of a run from its page (#79): the run lists them, but only a new scan and apply processes them again.
-- Save turn reads the file twice to hash it (#79); the cost on a large photo was not measured.
 - Run ids start again at 1 after Clear history and a restart (#79); a test pins it, and nothing clashes since the files are gone.
 - `DetailLayerInstrumentedTest.zoomingBackToFitDropsTheDetail` timed out once on the CI emulator (Android 11), in setup before any tap, and passed on a re-run; not reproduced in about 35 local runs (#75). A native crash in that emulator's runtime GC (`Runtime::ProcessWeakClass`) hit 1 of 10 full-suite runs once and none of the next 60.

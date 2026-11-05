@@ -43,8 +43,8 @@ On a copy of the real test set, on the desktop file system: clearing a year, the
 
 ## Known limits
 
-- Two ticked files with the same name from different actions cannot both be restored to one year: the second is reported and stays in the Trash.
-- A turn can only be saved into a JPEG, a PNG or a HEIC. A save that fails after the preview was closed, on a photo that is not opened again, is not shown anywhere else (#79).
+- Two ticked files with the same name from different actions cannot both be restored to one year: the second is reported and stays in the Trash. Planned (#85): the second is restored as `name_ActionName.ext`, see [[Planned]].
+- A turn can only be saved into a JPEG, a PNG or a HEIC. A save that fails after the preview was closed, on a photo that is not opened again, is listed in the History as a failed Save turn (#79), see [[Jobs]].
 - On Android a saved photo's modified time becomes the time of the save (#29); desktop keeps it.
 - A saved photo is no longer byte-identical to an unturned copy of it.
 - Windows Photos and Google Photos were not checked on a saved HEIC.

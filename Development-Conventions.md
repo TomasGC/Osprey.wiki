@@ -20,6 +20,10 @@
 - The contract of every `FileSystemRepository` and `MediaMetadataReader` method (what `list` returns for a missing folder, whether `move` overwrites) is documented with KDoc.
 - A planner has the shape plan, describe, apply, and never touches the disk while planning.
 
+## Dependencies
+
+Every library and tool stays on its latest stable version, major versions included: with one developer, a delay only makes the next upgrade bigger. A version is pinned only with a written reason and a date to look again, next to the pin. A dependency or tool that is new to the project is asked about first, and must be free and open source. The catch-up of the versions in use is #93, see [[Planned]].
+
 ## Testing
 
 - `:core` has `test`, `integrationMock` and `integrationReal` suites; `:desktop` has the same three; `:app` has `testDebugUnitTest`. `:app-instrumented` holds the Android instrumented tests (Compose test rule and real touch input, pinch included), and `:desktop:e2e` runs the real desktop app headless on a temp library; end-to-end runs are never part of the coverage figure. In CI each environment is its own check, declared in `push-ci.yml` as `app-environments` (Condor#23, #64): `E2E (android)` runs `:app-instrumented:connectedDebugAndroidTest` on the emulator in two shards, `E2E (windows)` and `E2E (linux)` run `:desktop:e2e`; each shows its passed, failed and skipped tests.
