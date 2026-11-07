@@ -96,15 +96,6 @@ flowchart LR
     end
 ```
 
-## #93 Everything up to date
-
-```mermaid
-flowchart LR
-    G["Gradle"] --> AGP["Android Gradle Plugin"] --> K["Kotlin"] --> C["coroutines, Kover, detekt"] --> UI["Compose and androidx"] --> TL["test libraries"] --> R["remaining libraries"] --> J["Java level"]
-```
-
-One pull request per step, each with the full gate; the last one is checked on the desktop, the emulator and the phone.
-
 ## Also planned
 
 - #84 Standardize: use the file name's local time for videos shot in another timezone.
@@ -113,3 +104,5 @@ One pull request per step, each with the full gate; the last one is checked on t
 - #88 Check Samsung Gallery's Revert and saving on cloud and SD-card folders.
 - #90 Measure the history store and the Save turn hash on a phone.
 - #92 Remove the old folders system and the Migrate old trash action for good.
+- #96 Update the dependencies automatically with Dependabot (after Condor#28).
+- #97 Make the folder-picker helper of the instrumented tests work on any phone.
