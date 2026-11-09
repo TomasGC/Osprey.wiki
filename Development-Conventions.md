@@ -10,7 +10,7 @@
 
 ## Module naming
 
-`:core`, `:desktop`, `:app`: not `:android`. Condor's shared APK-build and coverage workflows hardcode `app/` output paths, so the Android module has to be named `:app`.
+`:core`, `:desktop`, `:app`: not `:android`. Condor's shared APK-build workflow hardcodes `app/` output paths, so the Android module has to be named `:app`. The coverage report paths are inputs since Condor#27 (see below).
 
 ## Code style
 
@@ -59,7 +59,24 @@ Kover measures line and branch coverage. Two numbers matter, and they are enforc
 | `:app` | Counted in the merged figure only, outside its Compose screens | The merged threshold below. The controllers, the app state and the settings codec are tested on the JVM; what is left is device-only (see below). |
 | Merged | 88% (3319/3764) measured locally after #93 (3394/3873 after #79; the CI runner matches locally) | `coverage-threshold: 75` in `push-ci.yml`, line coverage only. The runner installs ffmpeg (`install-ffmpeg`), so the ffmpeg-based reader tests run there as they do locally. Raise the threshold as glue gets tests. |
 
-How it is wired: Condor's coverage job runs the three test tiers, then `./gradlew koverXmlReportDebug`, and reads `app/build/reports/kover/reportDebug.xml` (both fixed in the pipeline, Condor#27). Kover 0.9 keeps the name `debug` for the Android variant, which holds neither `:core` nor `:desktop`, so the three modules each declare a `merged` variant (`:core` and `:desktop` add their `jvm` variant, `:app` adds `debug` and the dependencies' `jvm`). `:app`'s `koverXmlReportDebug` is finalized by `koverXmlReportMerged`, which writes the merged report to `reportDebug.xml` (the Android-only one goes to `reportDebugOnly.xml`), and still depends on `:core:koverVerify`, so the `:core` rule is enforced in CI without a change to Condor (`pre-test-command` is not an option: it is also passed to every tier job). When Condor#27 lets a project name its report task and path, the bridge goes. The merged report is the one Condor reads: `:app` plus `:core` and `:desktop`. Read its line total after any Kover or Android Gradle Plugin update: a report that lost a module still builds and only the threshold notices (#93: 47% instead of 88%).
+How it is wired: Kover 0.9 keeps the name `debug` for the Android variant, which holds neither `:core` nor `:desktop`, so the three modules each declare a `merged` variant (`:core` and `:desktop` add their `jvm` variant, `:app` adds `debug` and the dependencies' `jvm`). `push-ci.yml` names that report to Condor's coverage job: `coverage-report-tasks: '["koverXmlReportMerged", "koverHtmlReportMerged"]'` and `coverage-xml-path: app/build/reports/kover/reportMerged.xml` (Condor#27, #99). Kover writes `reportMerged.xml` and `htmlMerged/` itself; the old bridge that disguised the merged report as `reportDebug.xml` is gone, and so is the Android-only `reportDebugOnly.xml`. `koverXmlReportMerged` depends on `:core:koverVerify` (`app/build.gradle.kts`), so the `:core` rule is enforced in CI without a change to Condor (`pre-test-command` is not an option: it is also passed to every tier job); a Gradle dry run lists it before the report task. A bad value stops the first job with the input and the rule, and a missing report names the path and the XML files found next to it. The merged report holds `:app` plus `:core` and `:desktop`. Read its line total after any Kover or Android Gradle Plugin update: a report that lost a module still builds and only the threshold notices (#93: 47% instead of 88%).
+
+```mermaid
+flowchart LR
+    subgraph M["Kover variant merged"]
+        C[":core jvm"]
+        D[":desktop jvm"]
+        A[":app debug + jvm"]
+    end
+    C --> R
+    D --> R
+    A --> R
+    R["koverXmlReportMerged"] -->|"runs first"| V[":core:koverVerify, 100% line and branch"]
+    R --> X["app/build/reports/kover/reportMerged.xml"]
+    H["koverHtmlReportMerged"] --> U["htmlMerged/, uploaded as artifact"]
+    X --> K["Condor check-coverage: line total against threshold 75"]
+    P["push-ci.yml: coverage-report-tasks, coverage-xml-path"] -.->|"names"| R
+```
 
 Deliberately outside the merged report, and why:
 
@@ -94,7 +111,7 @@ Run before every commit, and it must be fully green:
 ```
 ./gradlew build detekt :core:test :core:integrationMock :core:integrationReal \
   :app:testDebugUnitTest :desktop:test :desktop:integrationMock :desktop:integrationReal :desktop:e2e \
-  :core:koverVerify koverXmlReportDebug :app-instrumented:assembleDebug
+  :core:koverVerify koverXmlReportMerged :app-instrumented:assembleDebug
 ```
 
 On Windows, if it runs in the background, redirect its output to a file rather than piping it, or a detached Gradle daemon can hold the pipe open.
