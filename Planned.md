@@ -84,18 +84,6 @@ sequenceDiagram
 
 Open: which actions can be retried, and whether the new run is linked to the first.
 
-## #94 The Stop button on a Samsung phone
-
-```mermaid
-flowchart LR
-    subgraph Today["Today on One UI"]
-        T1["Running job + 2 results"] --> T2["One stack of 3"] --> T3["Stop is inside the stack: one more tap"]
-    end
-    subgraph Planned["Planned"]
-        P1["A job starts"] --> P2["Old results cleared, kept in the History"] --> P3["Running notification alone: Stop is visible"]
-    end
-```
-
 ## Also planned
 
 - #84 Standardize: use the file name's local time for videos shot in another timezone.
@@ -106,3 +94,15 @@ flowchart LR
 - #92 Remove the old folders system and the Migrate old trash action for good.
 - #96 Update the dependencies automatically with Dependabot (after Condor#28).
 - #107 Lint the instrumented-test module with detekt.
+- #108 Android: post the result of a job that ends before the service watches.
+- #109 History: keep runs for 24 hours after they end instead of the last 10.
+- #110 History: clear successful runs, select and remove runs.
+- #111 Android: a job that starts while the job service is stopping runs without a service.
+- #112 Android: pace the notification updates so the last one is never dropped.
+
+```mermaid
+flowchart LR
+    C["Queue changes: now"] --> D{"Last post under 0.5 s ago?"}
+    D -- "no" --> P["Post now"]
+    D -- "yes" --> W["Hold the latest state"] --> L["Post it when 0.5 s are up"]
+```

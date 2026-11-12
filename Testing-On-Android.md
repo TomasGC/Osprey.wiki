@@ -1,0 +1,132 @@
+# Testing on Android
+
+Why Osprey is tested on three Android environments, and how. The commands live in [[Development Conventions]]; this page is the reasoning and the phone setup.
+
+## Three environments
+
+| Environment | What it proves | When |
+|---|---|---|
+| JVM tests (`:core`, `:app:testDebugUnitTest`) | Decisions, texts, removal rules | Every change, in the local gate |
+| The CI-matching emulator (`dev30_default_x86_64_Pixel_4`, API 30, headless) | The instrumented suite as CI runs it | Before CI, in two shards |
+| A real phone, in a work profile | What the emulator cannot show: One UI's notification shade, the real picker, real storage | Last step before a pull request |
+
+CI comes last. Everything is made to pass locally first, in this order: gate, emulator, phone.
+
+```mermaid
+flowchart LR
+    G["Local gate<br/>JVM tests, detekt, Kover 100% on :core"] --> E["CI-matching emulator<br/>API 30, headless, 2 shards"]
+    E --> P["Phone, work profile<br/>Galaxy S23 Ultra, One UI"]
+    P --> C["CI on GitHub<br/>last"]
+    C --> M["You merge"]
+```
+
+## Why a work profile on the phone
+
+The instrumented tests copy photos, grant folders, post notifications and stop jobs. Run in the personal profile they would mix test files and test history with the real Osprey. A work profile is a second, isolated copy of the app: its own files, grants, history and notifications. The personal Osprey is never touched.
+
+```mermaid
+flowchart TB
+    subgraph Phone["Galaxy S23 Ultra"]
+        subgraph U0["User 0: personal"]
+            O0["Osprey (real use)<br/>own files, grants, history"]
+        end
+        subgraph U12["User 12: Test DPC work profile"]
+            O12["Osprey (debug) + test APK<br/>own files, grants, history"]
+            DPC["Test DPC = profile owner<br/>clears no_debugging_features"]
+        end
+        subgraph U150["User 150: Secure Folder"]
+            X["adb refused"]
+        end
+    end
+    ADB["adb --user 12"] --> U12
+    ADB -. "refused" .-> U150
+```
+
+Findings that led here (Galaxy S23 Ultra, One UI, Android 17):
+
+- Shelter (a work-profile app) and Samsung's Secure Folder both create a profile, but `adb` is refused inside them: "Shell does not have permission to access user N". The cause is the `no_debugging_features` user restriction, which only the profile's owner app can clear.
+- Test DPC (Google's sample device-policy app, Apache-2.0) can be the profile owner and clear that restriction. Shelter is GPL-3.0 and does not expose it.
+- Test DPC refuses to be set up while another work profile exists: delete Shelter's profile first.
+- Files could not be moved between the personal and the work profile with the file manager here (the cause was not found); fixtures are pushed straight into the work profile.
+
+## Setting up the work profile
+
+1. Delete any existing work profile (Settings, Accounts, Work profile).
+2. Install Test DPC and set it up as the profile owner (Set up profile).
+3. In Test DPC, under User restrictions, turn `no_debugging_features` off, and keep Install apps and Debugging features allowed.
+4. Enable wireless debugging; keep the phone unlocked and awake.
+5. Find the profile's user id with `adb shell pm list users` (here 12).
+
+## Running tests in the profile
+
+Every `adb` command takes `--user <id>`:
+
+```
+adb install --user 12 -r -t app-instrumented-debug.apk
+adb shell am instrument --user 12 -w -r -e numShards 2 -e shardIndex 0 \
+  -e requireFixtures 1 -e grantViaPicker 1 \
+  app.osprey.instrumented/app.osprey.android.OspreyInstrumentationRunner
+```
+
+Fixtures live in `/data/local/tmp/osprey-fixtures` (not on the sdcard). In Git Bash set `MSYS_NO_PATHCONV=1` for device paths. Never clear the app's data on the phone. The phone's serial is never pasted in logs or issues.
+
+## What the notification tests check, and how
+
+The system's own state is read, never the screen:
+
+- `NotificationManager.activeNotifications` for what is posted (id, channel, title, text).
+- `dumpsys activity services <package>`, run through UI Automator, for whether the job service is alive (the old `getRunningServices` is deprecated).
+- UI Automator opens the shade and taps Stop by its label, with no expanding first (#94).
+
+```mermaid
+sequenceDiagram
+    participant T as Test (instrumentation)
+    participant Q as App queue (HeldJob)
+    participant S as JobService
+    participant N as NotificationManager
+    participant UI as UI Automator
+    T->>Q: enqueue held job
+    Q->>S: service starts, posts first notification
+    T->>N: wait: title shown, then text has watched.jpg
+    T->>UI: open shade, find "Stop" on the job's card
+    UI->>S: tap Stop (collapsed, no expand)
+    S->>Q: stop the job
+    T->>Q: read: job Finished, stopped = true
+    T->>N: read: its result notification is posted
+```
+
+## Traps found
+
+- **A held job.** An instant job ends before the service watches it, so tests hold a job until the service shows it (`HeldJob`). A job that ends before the watcher starts never gets a result (#108).
+- **Capitals.** The text of a Material button reads as upper case ("STOP"): match it case-insensitively.
+- **Notification rate.** Android drops a package's notification updates above about 5 a second, so a test that ends a job and starts the next one back to back can find a stale notification (#112). Two tests wait for that fix.
+
+```mermaid
+sequenceDiagram
+    participant J as Jobs (first ends, second starts)
+    participant S as JobService
+    participant A as Android
+    J->>S: queue changes (first finished)
+    S->>A: post result of first
+    S->>A: update running card to the second job
+    Note over A: more than about 5 updates a second<br/>the last update is dropped
+    A-->>S: card still says "first (+1 waiting)"
+    Note over S: nothing posts after it: stale until the next change
+```
+
+- **A service that stops.** A job queued while the service stops can run without a service, and once crashed the app (`ForegroundServiceDidNotStartInTimeException`, #111). Tests wait for the previous service to be gone before they start.
+- **Method names.** Test method names use camelCase: dex at minSdk 26 rejects spaces.
+- **The process.** Instrumentation ends with the test and kills the app process.
+- **Picker.** A node can go stale while the picker scrolls; the helper retries the whole find and click.
+
+## Which tests run where
+
+```mermaid
+flowchart LR
+    T1["JobNotificationsInstrumentedTest<br/>3 tests"] --> OK["emulator + phone"]
+    T2["JobServiceInstrumentedTest<br/>2 run, 1 @Ignore (#112)"] --> OK
+    T3["StopFromNotificationInstrumentedTest<br/>1 runs, 1 @Ignore (#112)"] --> OK
+    T4["Rest of the suite<br/>picker, metadata, viewer"] --> OK
+```
+
+At #94 the full suite is 74 tests passing and 2 ignored, on the emulator and on the phone work profile.

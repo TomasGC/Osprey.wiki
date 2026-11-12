@@ -25,8 +25,19 @@ A run keeps going with the app in the background and the screen off. See [[Jobs]
 - **A foreground service of type `dataSync`** keeps the process alive and shows an ongoing notification with a progress bar and a **Stop** button, then a result notification per finished job when no screen of the app is showing. `OspreyApplication` owns the queue and the state, so rotating the device or closing the activity does not lose a run.
 - **Notification permission** (Android 13 and later): asked when the first job starts. A refusal changes nothing about the run; there is just no notification.
 - **Time limit.** From Android 15 the system ends a data-sync service after about six hours of background work in a day, gives it a few seconds to stop, and kills the app if it does not. `JobService.onTimeout` stops the jobs, ends the service and posts "Osprey stopped. Android limits how long a job can run in the background. Open Osprey and scan again to continue." Measured on a Galaxy S23 Ultra (Android 16) with the limit shortened to 60 s (`device_config put activity_manager data_sync_fgs_timeout_duration 60000`): without the handler the process was killed about 75 s in; with it the service ended at 60 s and the process stayed.
-- **Samsung (One UI 8.5, Galaxy S23 Ultra, Android 16), over wireless debugging with synthetic files:** a 775-file copy ran for 15+ minutes with the screen off and was not touched by One UI (standby bucket active, no battery exemption); Stop from the notification ended it after the current file. One UI stacks the running job with the finished ones: collapsed it shows the icon, the title and the bar, and the Stop button is one tap inside the stack.
+- **Samsung (One UI 8.5, Galaxy S23 Ultra, Android 16), over wireless debugging with synthetic files:** a 775-file copy ran for 15+ minutes with the screen off and was not touched by One UI (standby bucket active, no battery exemption); Stop from the notification ended it after the current file. On One UI a notification's actions show only when its card is expanded, and only the top card opens by itself. Osprey draws its own collapsed running card with Stop inside it (#94), and clears the result notifications when a new job starts (they stay in the History), so Stop is visible without a tap. A result stays when a job that was already waiting runs next.
 - **Not verified:** runs of hours, and One UI's longer-term rules (such as putting unused apps to sleep after days).
+
+```mermaid
+flowchart LR
+    subgraph Before["Before, One UI"]
+        B1["Running job + 2 results"] --> B2["One stack of 3"] --> B3["Stop inside the stack: one more tap"]
+    end
+    subgraph After["After (#94)"]
+        A1["A job starts"] --> A2["Earlier results cleared<br/>kept in the History"] --> A3["Running card alone,<br/>Stop drawn inside it"]
+        A4["A job already waiting runs next"] --> A5["Result stays, running card in front<br/>with Stop, stack badge"]
+    end
+```
 
 ## Decisions
 
