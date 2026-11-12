@@ -69,6 +69,7 @@ Each of these has an issue and, where it changes what the user sees, a drawing o
 - #92 Cleanup: remove every trace of the old folders system and the Migrate old trash action.
 - #96 Build: update the dependencies automatically with Dependabot (needs Condor#28).
 - #94 Android: keep the Stop button of the running job visible on One UI.
+- #107 Test: lint the instrumented-test module with detekt.
 
 ## Known follow-ups, not yet issues
 

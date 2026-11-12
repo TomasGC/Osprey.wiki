@@ -105,3 +105,4 @@ flowchart LR
 - #90 Measure the history store and the Save turn hash on a phone.
 - #92 Remove the old folders system and the Migrate old trash action for good.
 - #96 Update the dependencies automatically with Dependabot (after Condor#28).
+- #107 Lint the instrumented-test module with detekt.
