@@ -94,6 +94,5 @@ Open: which actions can be retried, and whether the new run is linked to the fir
 - #92 Remove the old folders system and the Migrate old trash action for good.
 - #96 Update the dependencies automatically with Dependabot (after Condor#28).
 - #107 Lint the instrumented-test module with detekt.
-- #109 History: keep runs for 24 hours after they end instead of the last 10.
 - #110 History: clear successful runs, select and remove runs.
 - #114 Android: keep the running job's card in front when a result is stacked with it.

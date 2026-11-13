@@ -18,7 +18,7 @@ A result reads like `Reorg: 375 done, 0 failed (stopped)`.
 - A file is finished or untouched, never half-handled by a stop: the stop is checked between two files.
 - A job that fails (an unexpected error) ends as a failed result with its message; the queue goes on.
 - Quit now on the desktop, or killing the Android process, ends the run at once. Nothing is lost (a Move copies, verifies, then deletes the source), and a new scan finds what is left. A cut copy can leave a `<name>.osprey-part` file; it is left alone, and a later run overwrites the same name.
-- The job strip keeps the last five finished jobs; the History (below) keeps the last 10 runs.
+- The job strip keeps the last five finished jobs; the History (below) keeps runs for 24 hours after they end.
 - A file that fails does not stop the run: it is recorded as failed and the other files are processed.
 
 ## The History (#79)
@@ -27,7 +27,7 @@ Every job, and every Save turn, is kept as a run: the action, when it was queued
 
 - A run page shows its summary, start time and duration, counts, log and files grouped by result: failed first, then skipped, then done. Dates, Standardize, Rename and Save turn show each file before and after (name, size, dates; Save turn also its SHA-256). The other actions show the path, the result and where the file went. Paths carry the year ("2021/sub/a.jpg").
 - A run the app died in is shown as Interrupted at the next start.
-- The last 10 runs are kept, on the device only (desktop: a `history` folder beside the config file; Android: the app's private files). Clear history asks first and leaves a waiting or running run alone. Dismissing a job on the strip never touches it.
+- A run is kept for 24 hours after it ends (the 3 newest ended runs always stay, and past 50,000 file records in all the oldest go first), on the device only (desktop: a `history` folder beside the config file; Android: the app's private files). Clear history asks first and leaves a waiting or running run alone. Dismissing a job on the strip never touches it.
 - Not built: retrying the failed files of a run, undoing a run.
 
 ## Where it lives
