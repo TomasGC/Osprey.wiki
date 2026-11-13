@@ -49,6 +49,7 @@ Tracked as [GitHub Issues](https://github.com/TomasGC/Osprey/issues) and the [pr
 - #97 The folder-picker instrumented helper works on any phone: the picker app is found through the shell (the app's own package manager does not see it on recent Android) and driven by resource ids, the same in Google's and AOSP's pickers, so the phone's language does not matter. The helper's folder and grant are removed before each picker flow and when the run ends, by `OspreyInstrumentationRunner`; a phone's own grant is never touched. 68 of 68 tests ran, none skipped (counted from the `am instrument -r` status codes), on the API 30 emulator, on a Galaxy S23 Ultra in French and on CI. Not covered: detekt does not run on `:app-instrumented`.
 - #94 The Stop button stays visible on One UI: the running notification draws its own collapsed card with Stop inside it, and a job that starts clears the earlier result notifications (`startedNewJob` in `:core`, tested); instrumented tests drive the real shade and tap Stop, and run on the phone inside a work profile (see [[Testing on Android]]). Follow-ups: #108, #111, #112.
 - #112 Android: the notification posts are paced so the last one is never dropped: `notificationDelayMs` (`:core`, tested with a fixed clock) says how long to wait, and `JobService` waits it before each post, on one process-wide clock. The pause in the instrumented tests is gone and the two `@Ignore`d chain tests run again (one is ignored again for #114). On the API 30 emulator the jobs package ran 20 of 20 times, and the full suite 76 of 76 before the #114 ignore. On the phone work profile 17 of 20; the 3 failures are the #114 test. Not covered: no full-suite phone run at #112. Follow-up: #114.
+- #111 A job that starts while the job service stops gets a service: every new job sends a start command (`startedNewJob`) and the "service started" flag is gone; a command that reaches an instance that left the foreground puts it back, and the service ends with `stopSelf(lastStartId)`, which Android ignores when a newer start arrived. `aJobQueuedWhileTheServiceStopsGetsAService` queues the next job at every delay from 0 to 700 ms: written first, it failed at 430 ms on the old code, and passes on the new. API 30 emulator: the other jobs tests 20 of 20, full suite 76 passed and 1 ignored (#114). Not covered: the phone, and a Stop tap after the final `stopSelf` with an empty queue (argued impossible, not tested).
 
 ## Open, deferred
 
@@ -74,7 +75,6 @@ Each of these has an issue and, where it changes what the user sees, a drawing o
 - #108 Android: post the result of a job that ends before the service watches.
 - #109 History: keep runs for 24 hours after they end instead of the last 10.
 - #110 History: clear successful runs, select and remove runs.
-- #111 Android: a job that starts while the job service is stopping runs without a service.
 - #114 Android: keep the running job's card in front when a result is stacked with it.
 
 ## Known follow-ups, not yet issues

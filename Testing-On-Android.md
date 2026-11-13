@@ -115,7 +115,7 @@ sequenceDiagram
 
 - **One UI stacking.** On the phone, in about 15% of runs the result card is the front card of a stack and hides the running card's Stop (#114).
 
-- **A service that stops.** A job queued while the service stops can run without a service, and once crashed the app (`ForegroundServiceDidNotStartInTimeException`, #111). Tests wait for the previous service to be gone before they start.
+- **A service that stops.** A job queued while the service stops used to run without a service (no notification, no result) and once crashed the app (`ForegroundServiceDidNotStartInTimeException`). Fixed in #111: every new job sends a start command, every command puts the service in the foreground again if it left it, and the service ends with `stopSelf(lastStartId)`, which Android ignores when a newer start arrived. The window is a few milliseconds wide, so `aJobQueuedWhileTheServiceStopsGetsAService` queues the next job at every delay from 0 to 700 ms in 10 ms steps (about 3 minutes); before the fix it failed at 430 ms. Tests still wait for the previous service to be gone before they start, so each one starts from a known state.
 - **Method names.** Test method names use camelCase: dex at minSdk 26 rejects spaces.
 - **The process.** Instrumentation ends with the test and kills the app process.
 - **Picker.** A node can go stale while the picker scrolls; the helper retries the whole find and click.
@@ -125,11 +125,11 @@ sequenceDiagram
 ```mermaid
 flowchart LR
     T1["JobNotificationsInstrumentedTest<br/>3 tests"] --> OK["emulator + phone"]
-    T2["JobServiceInstrumentedTest<br/>3 tests"] --> OK
+    T2["JobServiceInstrumentedTest<br/>4 tests"] --> OK
     T3["StopFromNotificationInstrumentedTest<br/>1 runs, 1 @Ignore (#114)"] --> OK
     T4["Rest of the suite<br/>picker, metadata, viewer"] --> OK
 ```
 
-At #112 the full suite is 75 tests passing and 1 ignored (#114), on the emulator. The phone work profile was last run in full at #94 (74 passing, 2 ignored); at #112 only the jobs package was run on it (17 of 20: the 3 failures are the stacked-result Stop test, now #114).
+At #111 the full suite is 76 tests passing and 1 ignored (#114), on the emulator. The phone work profile was last run in full at #94 (74 passing, 2 ignored); at #112 only the jobs package was run on it (17 of 20: the 3 failures are the stacked-result Stop test, now #114); it was not run at #111.
 
 One more trap: `:app-instrumented:assembleDebug` does not rebuild `:app`, so build both (`:app:assembleDebug :app-instrumented:assembleDebug`) or you test the old app.

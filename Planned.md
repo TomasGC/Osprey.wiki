@@ -97,5 +97,4 @@ Open: which actions can be retried, and whether the new run is linked to the fir
 - #108 Android: post the result of a job that ends before the service watches.
 - #109 History: keep runs for 24 hours after they end instead of the last 10.
 - #110 History: clear successful runs, select and remove runs.
-- #111 Android: a job that starts while the job service is stopping runs without a service.
 - #114 Android: keep the running job's card in front when a result is stacked with it.
