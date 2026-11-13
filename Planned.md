@@ -98,11 +98,4 @@ Open: which actions can be retried, and whether the new run is linked to the fir
 - #109 History: keep runs for 24 hours after they end instead of the last 10.
 - #110 History: clear successful runs, select and remove runs.
 - #111 Android: a job that starts while the job service is stopping runs without a service.
-- #112 Android: pace the notification updates so the last one is never dropped.
-
-```mermaid
-flowchart LR
-    C["Queue changes: now"] --> D{"Last post under 0.5 s ago?"}
-    D -- "no" --> P["Post now"]
-    D -- "yes" --> W["Hold the latest state"] --> L["Post it when 0.5 s are up"]
-```
+- #114 Android: keep the running job's card in front when a result is stacked with it.

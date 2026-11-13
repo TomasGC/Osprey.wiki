@@ -99,7 +99,7 @@ sequenceDiagram
 
 - **A held job.** An instant job ends before the service watches it, so tests hold a job until the service shows it (`HeldJob`). A job that ends before the watcher starts never gets a result (#108).
 - **Capitals.** The text of a Material button reads as upper case ("STOP"): match it case-insensitively.
-- **Notification rate.** Android drops a package's notification updates above about 5 a second, so a test that ends a job and starts the next one back to back can find a stale notification (#112). Two tests wait for that fix.
+- **Notification rate.** Android sheds a package's posts that come too soon after another: logcat says `Package enqueue rate is 9.5. Shedding ...`. The service starts a foreground notification with two posts about 9 ms apart, so even a first update can be shed. Fixed in #112: every post waits until 0.5 s after the last one (`notificationDelayMs` in `:core`, one clock for the whole process). The proof is a job that ends and another that starts back to back, 20 runs in a row on the emulator, with no pause in the test.
 
 ```mermaid
 sequenceDiagram
@@ -107,12 +107,13 @@ sequenceDiagram
     participant S as JobService
     participant A as Android
     J->>S: queue changes (first finished)
-    S->>A: post result of first
-    S->>A: update running card to the second job
-    Note over A: more than about 5 updates a second<br/>the last update is dropped
-    A-->>S: card still says "first (+1 waiting)"
-    Note over S: nothing posts after it: stale until the next change
+    S->>A: post result of first (now, or after the wait)
+    Note over S: wait until 0.5 s after the last post
+    S->>A: post running card of the second job
+    Note over A: posts are 0.5 s apart: none is shed
 ```
+
+- **One UI stacking.** On the phone, in about 15% of runs the result card is the front card of a stack and hides the running card's Stop (#114).
 
 - **A service that stops.** A job queued while the service stops can run without a service, and once crashed the app (`ForegroundServiceDidNotStartInTimeException`, #111). Tests wait for the previous service to be gone before they start.
 - **Method names.** Test method names use camelCase: dex at minSdk 26 rejects spaces.
@@ -124,9 +125,11 @@ sequenceDiagram
 ```mermaid
 flowchart LR
     T1["JobNotificationsInstrumentedTest<br/>3 tests"] --> OK["emulator + phone"]
-    T2["JobServiceInstrumentedTest<br/>2 run, 1 @Ignore (#112)"] --> OK
-    T3["StopFromNotificationInstrumentedTest<br/>1 runs, 1 @Ignore (#112)"] --> OK
+    T2["JobServiceInstrumentedTest<br/>3 tests"] --> OK
+    T3["StopFromNotificationInstrumentedTest<br/>1 runs, 1 @Ignore (#114)"] --> OK
     T4["Rest of the suite<br/>picker, metadata, viewer"] --> OK
 ```
 
-At #94 the full suite is 74 tests passing and 2 ignored, on the emulator and on the phone work profile.
+At #112 the full suite is 75 tests passing and 1 ignored (#114), on the emulator. The phone work profile was last run in full at #94 (74 passing, 2 ignored); at #112 only the jobs package was run on it (17 of 20: the 3 failures are the stacked-result Stop test, now #114).
+
+One more trap: `:app-instrumented:assembleDebug` does not rebuild `:app`, so build both (`:app:assembleDebug :app-instrumented:assembleDebug`) or you test the old app.

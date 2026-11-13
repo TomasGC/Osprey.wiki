@@ -48,6 +48,7 @@ Tracked as [GitHub Issues](https://github.com/TomasGC/Osprey/issues) and the [pr
 - #103 Gradle 9.9.1 and a sturdier wrapper: the wrapper is on Gradle 9.9.1 (checksum pinned) with `retries=3`, `retryBackOffMs=1000` and `networkTimeout=60000`; the eight dependency scan entries are scoped to the exact versions the scanner flags, each with its source and advisory (the scanner with no config flags exactly those eight; both pins, Guava 33.8.0-jre and espresso 3.7.0, are still needed). The whole version catalog was already the latest stable. JDK 25 was tried and deferred: everything passes on it except `detekt`, whose latest stable accepts an analysis target of 22 at most (follow-up #104). Checked locally before CI: the full gate on Windows, both CI shards on the API 30 emulator (67 tests), the real desktop window (a Rename scan and apply on a throwaway library) and the instrumented suite on a Galaxy S23 Ultra on Android 17 (66 of 67; the one failure is the open #97). Not checked: the Linux desktop environment outside CI.
 - #97 The folder-picker instrumented helper works on any phone: the picker app is found through the shell (the app's own package manager does not see it on recent Android) and driven by resource ids, the same in Google's and AOSP's pickers, so the phone's language does not matter. The helper's folder and grant are removed before each picker flow and when the run ends, by `OspreyInstrumentationRunner`; a phone's own grant is never touched. 68 of 68 tests ran, none skipped (counted from the `am instrument -r` status codes), on the API 30 emulator, on a Galaxy S23 Ultra in French and on CI. Not covered: detekt does not run on `:app-instrumented`.
 - #94 The Stop button stays visible on One UI: the running notification draws its own collapsed card with Stop inside it, and a job that starts clears the earlier result notifications (`startedNewJob` in `:core`, tested); instrumented tests drive the real shade and tap Stop, and run on the phone inside a work profile (see [[Testing on Android]]). Follow-ups: #108, #111, #112.
+- #112 Android: the notification posts are paced so the last one is never dropped: `notificationDelayMs` (`:core`, tested with a fixed clock) says how long to wait, and `JobService` waits it before each post, on one process-wide clock. The pause in the instrumented tests is gone and the two `@Ignore`d chain tests run again (one is ignored again for #114). On the API 30 emulator the jobs package ran 20 of 20 times, and the full suite 76 of 76 before the #114 ignore. On the phone work profile 17 of 20; the 3 failures are the #114 test. Not covered: no full-suite phone run at #112. Follow-up: #114.
 
 ## Open, deferred
 
@@ -74,7 +75,7 @@ Each of these has an issue and, where it changes what the user sees, a drawing o
 - #109 History: keep runs for 24 hours after they end instead of the last 10.
 - #110 History: clear successful runs, select and remove runs.
 - #111 Android: a job that starts while the job service is stopping runs without a service.
-- #112 Android: pace the notification updates so the last one is never dropped.
+- #114 Android: keep the running job's card in front when a result is stacked with it.
 
 ## Known follow-ups, not yet issues
 
