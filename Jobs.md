@@ -23,11 +23,11 @@ A result reads like `Reorg: 375 done, 0 failed (stopped)`.
 
 ## The History (#79)
 
-Every job, and every Save turn, is kept as a run: the action, when it was queued, started and ended, how it ended, its log and the files it touched. The History screen (the clock under the sidebar on desktop, the History item in the drawer on Android) lists the runs by state (Running, Waiting, Failed, Stopped, Interrupted, Done) and opens a page for each.
+Every job, and every Save turn, is kept as a run: the action, when it was queued, started and ended, how it ended, its log and the files it touched. The History screen (the clock under the sidebar on desktop, the History item in the drawer on Android) lists the runs by state (Running, Waiting, Failed, Stopped, Interrupted, Done) and opens a page for each. A long press on a run checks it and shows checkboxes (desktop: a checkbox column); the button then reads Clear selected, and otherwise Clear successful, which removes the runs that went well (no failure, not stopped) and keeps Failed, Stopped and Interrupted ones. On Android, swiping a run to the right removes it; on desktop the Delete key removes the checked runs. A waiting or running run can be neither checked nor removed.
 
 - A run page shows its summary, start time and duration, counts, log and files grouped by result: failed first, then skipped, then done. Dates, Standardize, Rename and Save turn show each file before and after (name, size, dates; Save turn also its SHA-256). The other actions show the path, the result and where the file went. Paths carry the year ("2021/sub/a.jpg").
 - A run the app died in is shown as Interrupted at the next start.
-- A run is kept for 24 hours after it ends (the 3 newest ended runs always stay, and past 50,000 file records in all the oldest go first), on the device only (desktop: a `history` folder beside the config file; Android: the app's private files). Clear history asks first and leaves a waiting or running run alone. Dismissing a job on the strip never touches it.
+- A run is kept for 24 hours after it ends (the 3 newest ended runs always stay, and past 50,000 file records in all the oldest go first), on the device only (desktop: a `history` folder beside the config file; Android: the app's private files). A removal shows "N runs removed" with an Undo for 8 seconds (swipe the notice away on Android, or use its close button on desktop, to make it final at once), and the runs go for good only then. Dismissing a job on the strip never touches it.
 - Not built: retrying the failed files of a run, undoing a run.
 
 ## Where it lives

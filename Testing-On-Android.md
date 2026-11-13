@@ -130,6 +130,6 @@ flowchart LR
     T4["Rest of the suite<br/>picker, metadata, viewer"] --> OK
 ```
 
-At #108 the full suite is 78 tests passing and 1 ignored (#114), on the emulator. The phone work profile was last run in full at #94 (74 passing, 2 ignored); at #112 only the jobs package was run on it (17 of 20: the 3 failures are the stacked-result Stop test, now #114); it was not run at #111 or #108.
+At #110 the full suite is 87 tests passing and 1 ignored (#114), on the emulator. The phone work profile was last run in full at #94 (74 passing, 2 ignored); at #112 only the jobs package was run on it (17 of 20: the 3 failures are the stacked-result Stop test, now #114); it was not run at #111, #108, #109 or #110.
 
 One more trap: `:app-instrumented:assembleDebug` does not rebuild `:app`, so build both (`:app:assembleDebug :app-instrumented:assembleDebug`) or you test the old app.
