@@ -97,7 +97,7 @@ sequenceDiagram
 
 ## Traps found
 
-- **A held job.** An instant job ends before the service watches it, so tests hold a job until the service shows it (`HeldJob`). A job that ends before the watcher starts never gets a result (#108).
+- **A held job.** An instant job ends before the service watches it, so tests hold a job until the service shows it (`HeldJob`). Since #108 such a job does get its result (`aJobThatEndsAtOnceStillLeavesItsResult`), so `HeldJob` is only for tests that need to see the running state.
 - **Capitals.** The text of a Material button reads as upper case ("STOP"): match it case-insensitively.
 - **Notification rate.** Android sheds a package's posts that come too soon after another: logcat says `Package enqueue rate is 9.5. Shedding ...`. The service starts a foreground notification with two posts about 9 ms apart, so even a first update can be shed. Fixed in #112: every post waits until 0.5 s after the last one (`notificationDelayMs` in `:core`, one clock for the whole process). The proof is a job that ends and another that starts back to back, 20 runs in a row on the emulator, with no pause in the test.
 
@@ -125,11 +125,11 @@ sequenceDiagram
 ```mermaid
 flowchart LR
     T1["JobNotificationsInstrumentedTest<br/>3 tests"] --> OK["emulator + phone"]
-    T2["JobServiceInstrumentedTest<br/>4 tests"] --> OK
+    T2["JobServiceInstrumentedTest<br/>6 tests"] --> OK
     T3["StopFromNotificationInstrumentedTest<br/>1 runs, 1 @Ignore (#114)"] --> OK
     T4["Rest of the suite<br/>picker, metadata, viewer"] --> OK
 ```
 
-At #111 the full suite is 76 tests passing and 1 ignored (#114), on the emulator. The phone work profile was last run in full at #94 (74 passing, 2 ignored); at #112 only the jobs package was run on it (17 of 20: the 3 failures are the stacked-result Stop test, now #114); it was not run at #111.
+At #108 the full suite is 78 tests passing and 1 ignored (#114), on the emulator. The phone work profile was last run in full at #94 (74 passing, 2 ignored); at #112 only the jobs package was run on it (17 of 20: the 3 failures are the stacked-result Stop test, now #114); it was not run at #111 or #108.
 
 One more trap: `:app-instrumented:assembleDebug` does not rebuild `:app`, so build both (`:app:assembleDebug :app-instrumented:assembleDebug`) or you test the old app.
