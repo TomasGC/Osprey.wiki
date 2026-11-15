@@ -128,8 +128,10 @@ flowchart LR
     T2["JobServiceInstrumentedTest<br/>6 tests"] --> OK
     T3["StopFromNotificationInstrumentedTest<br/>1 runs, 1 @Ignore (#114)"] --> OK
     T4["Rest of the suite<br/>picker, metadata, viewer"] --> OK
+    T5["DuplicateReviewInstrumentedTest<br/>12 tests"] --> EM["emulator"]
+    T6["ReorgDuplicateSafInstrumentedTest<br/>5 tests, real SAF tree"] --> EM
 ```
 
-At #110 the full suite is 87 tests passing and 1 ignored (#114), on the emulator. The phone work profile was last run in full at #94 (74 passing, 2 ignored); at #112 only the jobs package was run on it (17 of 20: the 3 failures are the stacked-result Stop test, now #114); it was not run at #111, #108, #109 or #110.
+At #91 the full suite is 104 tests passing and 1 ignored (#114), on the emulator. The phone work profile was last run in full at #94 (74 passing, 2 ignored); at #112 only the jobs package was run on it (17 of 20: the 3 failures are the stacked-result Stop test, now #114); it was not run at #111, #108, #109, #110 or #91.
 
 One more trap: `:app-instrumented:assembleDebug` does not rebuild `:app`, so build both (`:app:assembleDebug :app-instrumented:assembleDebug`) or you test the old app.

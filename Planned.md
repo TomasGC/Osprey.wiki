@@ -2,59 +2,6 @@
 
 What is decided and waiting in the backlog. Each section says what will change for the user, with a drawing, and what is still open. When an issue is done, its section moves into the product pages and the [[Roadmap]].
 
-## #91 A Move input that is already in the library
-
-Two situations look the same to the app: the content of an input file is already in the library.
-
-```mermaid
-flowchart LR
-    subgraph A["A. A Move was interrupted"]
-        A1["Copy checked: identical"] --> A2["App stops before the delete"]
-        A2 --> A3["Original still in the input folder"]
-    end
-    subgraph B["B. The same photo came from elsewhere"]
-        B1["Another input, or copied by hand"] --> B2["Library already holds the photo"]
-        B2 --> B3["Input folder also holds it"]
-    end
-    A3 --> D{"Content already in the library?"}
-    B3 --> D
-    D -->|"Move input"| M["Dialog: which files do you want to keep?"]
-    D -->|"Copy input"| S["Skipped, as today"]
-    M --> T["Unticked files go to the Trash"]
-```
-
-Today the file is skipped and stays in the input folder. Planned: one dialog, laid out like the Windows file conflict dialog, **ticked means keep**, an unticked file goes to the **Trash**.
-
-```
-┌─ Which files do you want to keep? ──────────────────────────────────┐
-│  View: (•) Miniatures  ( ) Details                                   │
-│  [ ] Files from WhatsApp/Media        [ ] Files already in 2019      │
-│                                                                      │
-│  a.jpg                                                               │
-│  [x] [thumb] 22 Oct 2026 11:21        [x] [thumb] 22 Oct 2026 11:21  │
-│              784 KB                               784 KB             │
-│  b.jpg                                                               │
-│  [ ] [thumb] 03 Mar 2019 09:02        [x] [thumb] 03 Mar 2019 09:02  │
-│              1.2 MB                               1.2 MB             │
-│  ... the list scrolls ...                                            │
-│                                                                      │
-│  1 file will go to the Trash                    [Continue] [Cancel]  │
-└──────────────────────────────────────────────────────────────────────┘
-```
-
-| Left box | Right box | What happens to that pair |
-|---|---|---|
-| ticked | ticked | nothing |
-| unticked | ticked | the input file goes to the Trash (the Move is finished) |
-| ticked | unticked | the library file goes to the Trash |
-| unticked | unticked | both go to the Trash |
-
-- The header checkbox of a column ticks or unticks the whole column. A click on a miniature opens the zoomable preview.
-- **Details** view: no pictures, a compact list; each file name is a link that opens the same preview.
-- Only files whose content is identical are listed (same size, then same SHA-256). A half copy is never in the list and its original is never touched.
-- Only inputs set to **Move** get this dialog; **Copy** inputs keep skipping what is already copied.
-- Open: which boxes start ticked, where a trashed input file goes in the Trash, the cost on Android (another provider).
-
 ## #85 Restoring two files with the same name
 
 ```mermaid

@@ -13,12 +13,29 @@ Gathers every photo and video from the input folders saved in [[Settings]] into 
 - **Per input, Move or Copy:**
   - **Copy** keeps the original.
   - **Move** copies, verifies (size, then a SHA-256 of both read in chunks, so videos are never loaded whole), then deletes the original. A failed verification discards the copy, keeps the original and is reported.
-- A file whose content is already in the output is skipped (size first, hash only when a size matches), so a Copy rerun plans nothing and never adds duplicates, even after Rename or Standardize changed names. The same content in two inputs is taken once. In Move mode a skipped file's original stays and is listed as `SKIP`. Planned (#91): a dialog will let the user choose which of the two identical files goes to the Trash, see [[Planned]].
+- A file whose content is already in the output is skipped (size first, hash only when a size matches), so a Copy rerun plans nothing and never adds duplicates, even after Rename or Standardize changed names. The same content in two inputs is taken once. A Copy input's file is skipped (`SKIP`). A Move input's file that is already in the output is a pair, see "Identical files in a Move input" below; one already planned from an earlier input is still a `SKIP`.
 - Remaining name collisions get a `__yearN` suffix; nothing is overwritten.
+
+## Identical files in a Move input (#91)
+
+Apply opens **Which files do you want to keep?** when a Move input holds a file whose content (same size, then same SHA-256) is already in the output. Each pair shows the input file on the left and the library file on the right, **ticked means keep**; both start ticked.
+
+| Left box | Right box | What happens to that pair |
+|---|---|---|
+| ticked | ticked | nothing |
+| unticked | ticked | the input file goes to the Trash (the Move is finished) |
+| ticked | unticked | the library file goes to the Trash |
+| unticked | unticked | both go to the Trash |
+
+- **Miniatures** or **Details** view (a compact list); the choice is kept for the session. A header box ticks or unticks a whole column. A click on a miniature or a name opens the zoomable preview, which has its own Keep box.
+- The footer says how many files will go to the Trash. **Continue** moves them to `Trash/<year>/Reorg`, each under its own year (a side with no year folder uses the other side's year). **Cancel** changes nothing.
+- A file the dialog trashes can be put back from the Reorg tab of the [[Trash screen|Trash Screen]].
+- A refile planned for a library file that is trashed in the same run is dropped, and the History says so.
+- A half copy is never listed and its original is never touched. After an interruption between the verified copy and the delete, the next run lists the leftover original as a pair.
 
 ## Safe against interruption
 
-The copy is written under a temporary `.osprey-part` name and renamed when complete, so the real name only ever holds a whole file. An interruption can leave a file twice, never zero times. After one, the leftover original is skipped on the next run as "already in the output" and stays.
+The copy is written under a temporary `.osprey-part` name and renamed when complete, so the real name only ever holds a whole file. An interruption can leave a file twice, never zero times. After one, a Copy input skips the leftover original as "already in the output"; a Move input offers it as a pair.
 
 ## Progress and failures
 
@@ -30,7 +47,7 @@ The copy is written under a temporary `.osprey-part` name and renamed when compl
 
 ## Log lines
 
-`COPY`, `MOVE` or `REFILE` per file (`MOVE WhatsApp/Media/a.jpg -> 2019/a.jpg`), then `SKIP`, `UNDATED` and `UNREACHABLE` lines. After apply, a result line `APPLIED copied=.. moved=.. refiled=.. failed=..`.
+`COPY`, `MOVE` or `REFILE` per file (`MOVE WhatsApp/Media/a.jpg -> 2019/a.jpg`), then `DUPLICATE <input> == <library>` (a pair waiting for the dialog), `SKIP`, `UNDATED` and `UNREACHABLE` lines. After apply, a result line `APPLIED copied=.. moved=.. refiled=.. trashed=.. failed=..`.
 
 ## Checked
 

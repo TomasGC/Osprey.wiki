@@ -9,7 +9,7 @@ No action deletes anything. A file an action does not want is moved to the Trash
 ```
 
 - `<year>` is the year folder the file came from.
-- `<action>` is the action that set it aside: `Dedupe` or `VisualDupes` (or `Replaced`, for a library file a restore swapped out). It is always obvious what is waiting to be deleted, and why.
+- `<action>` is the action that set it aside: `Dedupe`, `VisualDupes` or `Reorg` (or `Replaced`, for a library file a restore swapped out). It is always obvious what is waiting to be deleted, and why.
 - `Trash` is not a four-digit folder, so it is never listed as a year and never reorganized.
 - Folders are created only when something is actually moved.
 - A name collision gets `__dupN`; a file in the Trash is never overwritten.
