@@ -15,22 +15,6 @@ flowchart TB
 
 Today the second file stays in the Trash and is reported as failed. The dialog for a clash with a file already in the library is unchanged.
 
-## #83 Retry the failed files of a run
-
-```mermaid
-sequenceDiagram
-    actor U as User
-    participant H as History run page
-    participant Q as Job queue
-    U->>H: opens a run with failed files
-    H-->>U: Failed (2), Done (2998), Retry failed
-    U->>H: presses Retry failed
-    H->>Q: new run of the same action on those 2 files
-    Q-->>H: each file Done, or Failed again with the new reason
-```
-
-Open: which actions can be retried, and whether the new run is linked to the first.
-
 ## Also planned
 
 - #84 Standardize: use the file name's local time for videos shot in another timezone.
