@@ -33,17 +33,30 @@ The scope reads `Trash/<year>/<action>`, `Trash/<year>` or "the Trash, across N 
 
 "Do this for all" applies the choice to every waiting conflict.
 
+### Two files with the same name (#85)
+
+Files ticked together that would get the same name in one year are all restored. The one whose action comes first in the tab order (Dedupe, Visual Dupes, Replaced, Reorg) keeps its name; each later one is restored as `<name>_<Action>.<ext>`, with the suffix before the extension. If that name is taken too, in the library or by another file of the restore, the next free `__dupN` name is used. A file that meets a file already in the library goes through the dialog above, unchanged. The History page shows "restored as IMG_001_VisualDupes.jpg".
+
+```mermaid
+flowchart TB
+    R["Restore: Dedupe/IMG_001.jpg and VisualDupes/IMG_001.jpg ticked together"] --> Q{"Same name in the same year?"}
+    Q -->|"No"| OK["Restored under its own name"]
+    Q -->|"Yes, the first file"| F["2021/IMG_001.jpg"]
+    Q -->|"Yes, the next ones"| N["2021/IMG_001_VisualDupes.jpg"]
+    L["A file with that name already in the library"] --> C["Existing dialog: keep library copy, replace, or keep both as name__dupN"]
+```
+
 ## Safety
 
 A delete only touches a file it finds again under `Trash/<year>/<known action>/` of the library, so nothing outside the Trash can be removed. Folders that are not a year, action folders Osprey does not know, loose files and subfolders are not listed at all.
 
 ## Checked
 
-On a copy of the real test set, on the desktop file system: clearing a year, then one action, then restoring a year, then clearing the rest each changed exactly their scope, and restored files were byte-identical. On the Android emulator: counts per tab, Cancel deleting nothing, Delete removing exactly the ticked files and pruning the emptied folder, and a restore with a name clash resolved with Keep both.
+On a copy of the real test set, on the desktop file system: clearing a year, then one action, then restoring a year, then clearing the rest each changed exactly their scope, and restored files were byte-identical. On the Android emulator: counts per tab, Cancel deleting nothing, Delete removing exactly the ticked files and pruning the emptied folder, and a restore with a name clash resolved with Keep both. #85: on two real photos trashed under one name by two actions, a restore gave back both, the second suffixed, byte for byte; through the real Trash screen on desktop and Android, and on a real Storage Access Framework tree on the emulator.
 
 ## Known limits
 
-- Two ticked files with the same name from different actions cannot both be restored to one year: the second is reported and stays in the Trash. Planned (#85): the second is restored as `name_ActionName.ext`, see [[Planned]].
+- Names are compared with exact case, and a suffixed name is not checked against the file-name length limit: neither case is handled or tested (#85).
 - A turn can only be saved into a JPEG, a PNG or a HEIC. A save that fails after the preview was closed, on a photo that is not opened again, is listed in the History as a failed Save turn (#79), see [[Jobs]].
 - On Android a saved photo's modified time becomes the time of the save (#29); desktop keeps it.
 - A saved photo is no longer byte-identical to an unturned copy of it.

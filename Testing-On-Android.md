@@ -130,8 +130,9 @@ flowchart LR
     T4["Rest of the suite<br/>picker, metadata, viewer"] --> OK
     T5["DuplicateReviewInstrumentedTest<br/>12 tests"] --> EM["emulator"]
     T6["ReorgDuplicateSafInstrumentedTest<br/>5 tests, real SAF tree"] --> EM
+    T7["TrashRestoreSafInstrumentedTest<br/>1 test, real SAF tree"] --> EM
 ```
 
-At #83 the full suite is 112 tests passing and 1 ignored (#114), on the emulator (54 and 58 in the two shards). The phone work profile was last run in full at #83 (110 passing, 1 ignored), before the last two tests were added: `HistoryEndToEndInstrumentedTest` retries a failed run from its page through the real app and checks the button is hidden once another year is selected (emulator only). At #112 only the jobs package was run on it (17 of 20: the 3 failures are the stacked-result Stop test, now #114); it was not run at #111, #108, #109, #110 or #91.
+At #85 the full suite is 114 tests passing and 1 ignored (#114), on the emulator (55 and 59 in the two shards). The phone work profile was last run in full at #83 (110 passing, 1 ignored), before the last two #83 tests were added: `HistoryEndToEndInstrumentedTest` retries a failed run from its page through the real app and checks the button is hidden once another year is selected (emulator only). #85's two new tests (`TrashRestoreSafInstrumentedTest`, and a restore through the Trash screen in `HistoryEndToEndInstrumentedTest`) ran on the emulator only. At #112 only the jobs package was run on it (17 of 20: the 3 failures are the stacked-result Stop test, now #114); it was not run at #111, #108, #109, #110, #91 or #85.
 
 One more trap: `:app-instrumented:assembleDebug` does not rebuild `:app`, so build both (`:app:assembleDebug :app-instrumented:assembleDebug`) or you test the old app.
