@@ -8,7 +8,7 @@ Gathers every photo and video from the input folders saved in [[Settings]] into 
 
 - Each input folder is scanned recursively. Every image or video goes to `<output>/<year>/`.
 - The output is always scanned too, for misfiled files (a 2016 photo in `2019`). It has no Move / Copy switch, files only move within it, and it is never in the input list. A file nested deeper than `<output>/<year>/` moves up to the year folder.
-- `Trash` and legacy `TODELETE*` folders are never read, in the inputs or the output.
+- The `Trash` folder is never read, in the inputs or the output.
 - The year comes from the shared [[date resolution|Date Resolution]] in local time. A file with no resolvable date stays where it is and is listed as `UNDATED`.
 - **Per input, Move or Copy:**
   - **Copy** keeps the original.
@@ -51,7 +51,7 @@ The copy is written under a temporary `.osprey-part` name and renamed when compl
 
 ## Checked
 
-A copy of the real test set was split over two inputs and an output holding 16 misfiled files, with a legacy `TODELETE` folder and a duplicate under another name. On desktop and on the Android emulator both gave 38 copied, 50 moved, 16 refiled, 0 failures. A content-hash comparison found no loss and no duplicate, every year matched the date evidence in the manifest, and a second run planned nothing.
+A copy of the real test set was split over two inputs and an output holding 16 misfiled files, with a duplicate under another name. On desktop and on the Android emulator both gave 38 copied, 50 moved, 16 refiled, 0 failures. A content-hash comparison found no loss and no duplicate, every year matched the date evidence in the manifest, and a second run planned nothing.
 
 ## Risks
 

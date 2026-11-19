@@ -9,7 +9,6 @@ Collapses nested date folders into the year folder, so every file sits directly 
 - Every file in every subfolder (`06/`, `06/15/`, ...) moves up into the year folder.
 - The now-empty subfolders are removed, deepest first. A folder that gained a file after the scan is left in place and logged.
 - A name collision (two subfolders producing the same file name, or a name already in the year folder) gets a `__flatN` suffix; nothing is overwritten.
-- Anything inside a `TODELETE` folder, at any depth, is skipped: files already parked there are never touched.
 
 ## Log lines
 

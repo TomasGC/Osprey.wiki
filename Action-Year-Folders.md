@@ -9,7 +9,7 @@ Sorts photos and videos into `<library root>/<year>/` by capture date, creating 
 - Considers images and videos directly in the library root, and directly in a four-digit year folder whose year differs from the file's capture year.
 - The year comes from the shared [[date resolution|Date Resolution]] in local time, so this action, Dates and Standardize cannot disagree, including around 31 December and 1 January.
 - A file with no resolvable date is never guessed: it stays where it is and is listed as `UNDATED`.
-- Other subfolders (`Trash`, `TODELETE`, `TODELETEDUPS`, any non-year folder) are never entered. Files that are not images or videos are ignored.
+- Other subfolders (`Trash`, any non-year folder) are never entered. Files that are not images or videos are ignored.
 - A name collision in the destination gets a `__yearN` suffix; nothing is overwritten.
 
 ## Log lines

@@ -44,7 +44,7 @@ The folder rules and the state of the Settings screen are `:core` logic; only re
 - **`SettingsStore`** is the persistence interface. `DesktopSettingsStore` shares the config JSON file (merging on write, reading an older library path as the output); `AndroidSettingsStore` keeps JSON in the preferences and drops any folder whose persisted grant is gone.
 - On Android each folder is its own SAF grant, released as soon as a pick is refused or an input removed.
 
-Planners that run on the library root (Migrate old trash) take the root handle; Reorg takes the output handle plus the input folders; the others take the selected year folder plus a `TrashLocation` where they park files.
+Reorg takes the output handle plus the input folders; the others take the selected year folder plus a `TrashLocation` where they park files.
 
 ## Desktop implementation
 
@@ -108,8 +108,8 @@ The package `app.osprey.history` in `:core`; see [[Jobs]] for what the user sees
 
 - **Desktop:** a collapsible sidebar (library and year picker, one button per action). **Android:** a navigation drawer with the same entries, chosen over a bottom bar because there are too many destinations.
 - Most actions share one generic `SimpleActionController<Plan>` and `ActionPane`: scan caches the plan, apply consumes that exact plan once, never re-scanning; each runs as a job. The planners themselves stay separate. A job strip under the content lists the jobs (see [[Jobs]]).
-- Migrate old trash uses a root-scoped path of the same controller. Both it and Reorg work without a selected year and refresh the year list after apply; the content pane treats them as one small `RootAction`.
-- Reorg has its own `ReorgController` per platform: it runs on the folders from Settings, runs as jobs (progress per file, Stop between files) and keeps going past a failed file. Migrate old trash is listed only while old folders exist.
+- Reorg works without a selected year and refreshes the year list after apply; the content pane shows it through a small `RootAction`.
+- Reorg has its own `ReorgController` per platform: it runs on the folders from Settings, runs as jobs (progress per file, Stop between files) and keeps going past a failed file.
 - `MediaCard` and `MediaPreview` are the one card and lightbox of Visual Dupes, the Trash and the restore-conflict dialog. Cards decode at 512 px (`CARD_DECODE_MAX_SIDE`); the Android lightbox at 2048 px plus full-detail tiles when zoomed (#49, #60), the desktop one at full resolution; `formatSize` and the destructive button colour are shared too.
 - Visual Dupes is its own screen (grid, stats, lightbox, burst badges); on Android the grid wraps to about two columns by itself.
 - The Trash screen (#41) is a screen on both platforms too, opened from a bin icon beside the cog; it is a flag on the app state, not an `ActionTab`, and works on the library root. A `TrashController` per platform holds the scanned `TrashContents` and a `TrashSelection` in Compose state and delegates to the `:core` classes; Delete and Restore run as jobs.

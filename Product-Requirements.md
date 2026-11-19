@@ -29,7 +29,7 @@ One output media folder and a list of input media folders, each input with a Mov
 
 ## Actions
 
-Most actions run on the selected year folder; Reorg runs on the folders from Settings and Migrate old trash on the library root. Suggested order: Reorg, Flatten, Rename, Dedupe, Visual Dupes, Dates, Standardize. None depends on another's output.
+Most actions run on the selected year folder; Reorg runs on the folders from Settings. Suggested order: Reorg, Flatten, Rename, Dedupe, Visual Dupes, Dates, Standardize. None depends on another's output.
 
 | Action | Runs on | In one line |
 |--------|---------|-------------|
@@ -40,7 +40,6 @@ Most actions run on the selected year folder; Reorg runs on the folders from Set
 | [[Visual Dupes\|Action Visual Dupes]] | year | Find same-picture-different-bytes duplicates, reviewed per group, burst-aware |
 | [[Dates\|Action Dates]] | year | Set timestamps from EXIF, video metadata or the file name |
 | [[Standardize\|Action Standardize]] | year | Rename to `IMG_YYYY-MM-DD_HH-MM-SS` / `VID_...` |
-| [[Migrate old trash\|Action Migrate Old Trash]] | library root | One-time move of old `TODELETE` folders into the Trash |
 
 How a capture date is decided, shared by Dates, Standardize and Reorg: [[Date Resolution]].
 

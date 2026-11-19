@@ -18,11 +18,10 @@ No action deletes anything. A file an action does not want is moved to the Trash
 
 - [[Dedupe|Action Dedupe]] to `Trash/<year>/Dedupe`.
 - [[Visual Dupes|Action Visual Dupes]] to `Trash/<year>/VisualDupes`.
-- [[Migrate old trash|Action Migrate Old Trash]] fills it from the earlier `TODELETE` layout.
 
-## History
+## Why one folder
 
-Before #38, each year folder held its own `TODELETE` and `TODELETEDUPS`. Moving them to one root-level folder keeps year folders to keepers only and makes the whole Trash reviewable in one place.
+Everything is parked in one root-level folder, which keeps year folders to keepers only and makes the whole Trash reviewable in one place.
 
 ## Reviewing and emptying it
 

@@ -2,7 +2,7 @@
 
 Finds byte-identical duplicates and sets all but one of each group aside in the [[Trash]]. The safest, highest-confidence action in the tool.
 
-**Runs on:** the selected year folder. **Status:** shipped on desktop and Android. Since #38 it parks files in `Trash/<year>/Dedupe` (it used to use `<year>/TODELETE`).
+**Runs on:** the selected year folder. **Status:** shipped on desktop and Android. Since #38 it parks files in `Trash/<year>/Dedupe`.
 
 ## What it does
 

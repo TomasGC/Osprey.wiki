@@ -17,7 +17,6 @@
 - [[Visual Dupes|Action Visual Dupes]]
 - [[Dates|Action Dates]]
 - [[Standardize|Action Standardize]]
-- [[Migrate old trash|Action Migrate Old Trash]]
 
 **Project**
 - [[Architecture]]
