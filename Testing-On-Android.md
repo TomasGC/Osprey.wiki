@@ -113,7 +113,7 @@ sequenceDiagram
     Note over A: posts are 0.5 s apart: none is shed
 ```
 
-- **One UI stacking.** On the phone, in about 15% of runs the result card is the front card of a stack and hides the running card's Stop (#114).
+- **One UI stacking (#114, fixed).** On the phone the result card was sometimes the front card of a stack and hid the running card's Stop (3 of 20 runs in the issue, 1 of 60 later). Android ranks by channel importance first and the running channel was LOW while the results' was DEFAULT; the running channel now has the same importance, silent, and sorts first by sort key. It is rare, so a clean run proves little: 100 clean runs on the phone were taken as strong evidence. A mutant that creates the real channel with another importance poisons the device (the importance stays): uninstall the app on the emulator before the next run.
 
 - **A service that stops.** A job queued while the service stops used to run without a service (no notification, no result) and once crashed the app (`ForegroundServiceDidNotStartInTimeException`). Fixed in #111: every new job sends a start command, every command puts the service in the foreground again if it left it, and the service ends with `stopSelf(lastStartId)`, which Android ignores when a newer start arrived. The window is a few milliseconds wide, so `aJobQueuedWhileTheServiceStopsGetsAService` queues the next job at every delay from 0 to 700 ms in 10 ms steps (about 3 minutes); before the fix it failed at 430 ms. Tests still wait for the previous service to be gone before they start, so each one starts from a known state.
 - **Method names.** Test method names use camelCase: dex at minSdk 26 rejects spaces.
@@ -124,15 +124,15 @@ sequenceDiagram
 
 ```mermaid
 flowchart LR
-    T1["JobNotificationsInstrumentedTest<br/>3 tests"] --> OK["emulator + phone"]
+    T1["JobNotificationsInstrumentedTest<br/>6 tests"] --> OK["emulator + phone"]
     T2["JobServiceInstrumentedTest<br/>6 tests"] --> OK
-    T3["StopFromNotificationInstrumentedTest<br/>1 runs, 1 @Ignore (#114)"] --> OK
+    T3["StopFromNotificationInstrumentedTest<br/>2 tests"] --> OK
     T4["Rest of the suite<br/>picker, metadata, viewer"] --> OK
     T5["DuplicateReviewInstrumentedTest<br/>12 tests"] --> EM["emulator"]
     T6["ReorgDuplicateSafInstrumentedTest<br/>5 tests, real SAF tree"] --> EM
     T7["TrashRestoreSafInstrumentedTest<br/>1 test, real SAF tree"] --> EM
 ```
 
-At #85 the full suite is 114 tests passing and 1 ignored (#114), on the emulator (55 and 59 in the two shards). The phone work profile was last run in full at #83 (110 passing, 1 ignored), before the last two #83 tests were added: `HistoryEndToEndInstrumentedTest` retries a failed run from its page through the real app and checks the button is hidden once another year is selected (emulator only). #85's two new tests (`TrashRestoreSafInstrumentedTest`, and a restore through the Trash screen in `HistoryEndToEndInstrumentedTest`) ran on the emulator only. At #112 only the jobs package was run on it (17 of 20: the 3 failures are the stacked-result Stop test, now #114); it was not run at #111, #108, #109, #110, #91 or #85.
+At #114 the full suite is 118 tests passing, none ignored, on the emulator (58 and 60 in the two shards). The phone work profile was last run in full at #83 (110 passing, 1 ignored), before the last two #83 tests were added: `HistoryEndToEndInstrumentedTest` retries a failed run from its page through the real app and checks the button is hidden once another year is selected (emulator only). #85's two new tests (`TrashRestoreSafInstrumentedTest`, and a restore through the Trash screen in `HistoryEndToEndInstrumentedTest`) ran on the emulator only. At #114 the jobs package ran on the phone 4 times with the first fix (3 clean, one with an empty shade in the stack test), then the notification class (6 of 6) and the stack test (20 of 20) with the final code. At #112 only the jobs package was run on it (17 of 20: the 3 failures are the stacked-result Stop test, then #114); it was not run in full at #111, #108, #109, #110, #91, #85 or #114.
 
 One more trap: `:app-instrumented:assembleDebug` does not rebuild `:app`, so build both (`:app:assembleDebug :app-instrumented:assembleDebug`) or you test the old app.

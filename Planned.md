@@ -12,4 +12,3 @@ What is decided and waiting in the backlog. Each section says what will change f
 - #92 Remove the old folders system and the Migrate old trash action for good.
 - #96 Update the dependencies automatically with Dependabot (after Condor#28).
 - #107 Lint the instrumented-test module with detekt.
-- #114 Android: keep the running job's card in front when a result is stacked with it.
