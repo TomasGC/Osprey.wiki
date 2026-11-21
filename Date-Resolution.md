@@ -5,7 +5,7 @@ One rule decides a file's capture date, shared by [[Dates|Action Dates]], [[Stan
 ## Priority order
 
 1. **EXIF** capture date, for images.
-2. **Video container** creation time, for videos. This is UTC, so it is converted to local time first.
+2. **Video container** creation time, for videos. This is UTC, so it is converted to local time first (one exception, below).
 3. A **date parsed from the file name** (for example `IMG_20160828_193034.jpg`).
 
 If none works, the file is undated: actions leave it where it is and list it, rather than guessing.
@@ -15,8 +15,22 @@ If none works, the file is undated: actions leave it where it is and list it, ra
 - A date before 1970 is treated as missing. An unset camera clock leaves an EXIF date with year 0, and an MP4 with no creation time reports its 1904 epoch; neither is a real capture date.
 - Dates carry no timezone, because EXIF and file names do not. Only the video container is converted (UTC to local) so it is comparable with the others. The year used by Reorg is the local one, so the machine's zone decides a 31 December night.
 
+## A video shot in another timezone
+
+The container time is UTC and shown in the machine's zone, while a camera writes the local time of the place of shooting in the file name. For a video shot in another timezone the two disagree, and the name is the better witness of what the clock showed there. So there is one exception to the order above, for videos only:
+
+- The name must hold a full date and time: a camera pattern (`VID_20200710_134500`, `Screenshot_20200710-110000`...) or the `IMG_`/`VID_` name Standardize writes (an optional `__dupN` may follow). A date-only name (WhatsApp) reads as midnight and an epoch-millis name is an instant in the machine's zone, so neither counts.
+- The name's time must equal the container's instant at a real UTC offset: a multiple of 15 minutes from -12:00 to +14:00 (whole hours, the half-hour zones and Nepal's 45 minutes, with no list of zones), within two minutes. Camera clocks drift by seconds, so an exact match would miss most of them; two minutes is far below the 15-minute grid, so two offsets never both match.
+- Then the name's time wins and the source is `FILENAME`.
+- A name that already agrees with the container within the same two minutes changes nothing: that is a video shot at home, and the container and `VIDEO-META` stay.
+- A name that is no offset of the container (a clock set wrong) keeps the container's time.
+
+Images are unchanged: EXIF is a wall-clock time already. The rule is in the shared function, so Dates, Standardize and Reorg agree on the same video: Dates sets such a video's modified time to the name's, and Reorg takes its year from the name.
+
+Standardize writes `IMG_YYYY-MM-DD_HH-MM-SS` and `VID_...` names and the name reader reads them back, so a second run reaches the first run's answer instead of renaming the video back to the container's time, and a renamed photo or clip with no metadata keeps its date.
+
 ## Validation
 
 - Compared against the original Python implementation on 117 real files: zero mismatches across the POC, desktop and Android once video UTC times are converted to local.
 - After conversion to local time, every camera-named 2020 and 2022 video landed within two minutes of its file-name time.
-- Videos shot in another timezone keep the right instant but show the local wall-clock of the machine; see the follow-up on [[Standardize|Action Standardize]].
+- Two phone videos shot at UTC+2 have names 17 s and 11 s off the container's instant; that is why the window above is two minutes.

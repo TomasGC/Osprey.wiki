@@ -9,7 +9,7 @@ Gathers every photo and video from the input folders saved in [[Settings]] into 
 - Each input folder is scanned recursively. Every image or video goes to `<output>/<year>/`.
 - The output is always scanned too, for misfiled files (a 2016 photo in `2019`). It has no Move / Copy switch, files only move within it, and it is never in the input list. A file nested deeper than `<output>/<year>/` moves up to the year folder.
 - The `Trash` folder is never read, in the inputs or the output.
-- The year comes from the shared [[date resolution|Date Resolution]] in local time. A file with no resolvable date stays where it is and is listed as `UNDATED`.
+- The year comes from the shared [[date resolution|Date Resolution]] in local time (for a video shot in another timezone, the time in its file name). A file with no resolvable date stays where it is and is listed as `UNDATED`.
 - **Per input, Move or Copy:**
   - **Copy** keeps the original.
   - **Move** copies, verifies (size, then a SHA-256 of both read in chunks, so videos are never loaded whole), then deletes the original. A failed verification discards the copy, keeps the original and is reported.

@@ -7,17 +7,14 @@ Renames every image and video to a uniform `IMG_YYYY-MM-DD_HH-MM-SS` or `VID_YYY
 ## What it does
 
 - Resolves each file's own date with the shared [[date resolution|Date Resolution]], independently of whether Dates has already run.
+- A video shot in another timezone is named after the time in its file name when that equals the container's instant at a real UTC offset (see [[date resolution|Date Resolution]]); the log says `FILENAME`.
 - Images get the `IMG_` prefix, videos `VID_`; the original extension is kept. Files that are neither are skipped silently.
-- A file that cannot be dated is listed as unfixable and left alone. An already-standardized name is a silent no-op.
-- A name collision gets a `__dupN` suffix, numbered from 2 (a quirk carried over from the original Python on purpose).
+- A file that cannot be dated is listed as unfixable and left alone. An already-standardized name is a silent no-op: Standardize reads back its own names, so a file with no metadata (or a WhatsApp clip) renamed once is not reported unfixable the next time.
+- A name collision gets a `__dupN` suffix, numbered from 2 (a quirk carried over from the original Python on purpose). A file that already carries its own `__dupN` is left alone, so a second run does not move it to the next number.
 - Subfolders, including `Trash`, are never touched.
-
-## Known follow-up
-
-A video shot in another timezone keeps the right instant but shows Paris wall-clock in its name. A later change will prefer the file name's local time when it matches the container instant within two minutes at a whole-timezone offset.
 
 ## Notes
 
-- Idempotent: once standardized, a second scan finds nothing.
+- Idempotent: once standardized, a second scan finds nothing, for videos shot in another timezone, collision names and files with no metadata too.
 
 _Screenshots and a short clip will be added once the app is finished._

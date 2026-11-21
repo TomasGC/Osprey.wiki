@@ -4,7 +4,6 @@ What is decided and waiting in the backlog. Each section says what will change f
 
 ## In the backlog
 
-- #84 Standardize: use the file name's local time for videos shot in another timezone.
 - #86 Android: copying through the Storage Access Framework stays fast as a folder grows.
 - #87 Desktop: Visual Dupes on a large HEIC library decodes several photos at once.
 - #88 Check Samsung Gallery's Revert and saving on cloud and SD-card folders.
