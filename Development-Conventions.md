@@ -45,11 +45,32 @@ Every library and tool stays on its latest stable version, major versions includ
 - **Compose UI tests use the v2 APIs (#93)**: `androidx.compose.ui.test.v2.runComposeUiTest` and `androidx.compose.ui.test.junit4.v2.createAndroidComposeRule`; the old ones are deprecated. They run coroutines on a queued `StandardTestDispatcher`, as production does.
 - **A gesture handler reads the transform when an event arrives, never a value copied at the last composition (#93).** A swipe delivered several pointer events between two compositions, each pan was added to the same stale transform and only the last step counted: `DetailLayerInstrumentedTest` failed in 16 of 20 runs on the CI emulator image (API 30) with the newer Compose and passes 20 of 20 now; the 67 instrumented tests pass three times in a row.
 - **A test that is flaky after an update is measured, not retried (#93).** Run the class many times on the old and the new stack, bisect the library version, print what the app sees at the failure (the requested tile regions, the real exception of a refused move), and fix the cause. Never raise a limit or skip the test to pass.
-- Every planner is also checked for idempotence: applying a plan and planning again must find nothing.
+- Every planner is also checked for idempotence: applying a plan and planning again must find nothing (see the generated mixes below, #129).
 - Real-photo checks run on copies of a real library test set that is kept local and never committed or shared.
 - **Real photos from a private repository (#76).** Tests that need photos a phone really produced (HEIC tile grids, bursts for Visual Dupes and Dedupe, rotated copies) read the private `Osprey-fixtures` repository, never this one: pushed files would stay in its history and in forks. `Photos` finds the folder through `FIXTURES_DIR`, else a sibling `Osprey-fixtures` clone; without it the tests skip with a message, and `REQUIRE_FIXTURES=1` (set by Push-CI) makes a missing folder fail. A guard test fails if a fixture keeps metadata beyond the orientation, or has a camera-style name; a new photo is scrubbed first (`tools/scrub_heic.py` in that repository). On the Android emulator the files are pushed to `/data/local/tmp/osprey-fixtures`. The videos in `mp4/` are the exception: they keep the camera's names and container times, since for a video those are what the tests compare (#84); the guard test reads only the photo folders.
 - **A test that depends on the machine's zone must hold in any zone (#84).** Take the expected branch from `ZoneId.systemDefault().rules.getOffset(instant)`, or build inputs that discriminate in every zone (two videos at the edges of a year for Reorg). A fixed `+5:45` name only fails to discriminate in Nepal.
 - **An invariant over random mixes (#85).** When a rule has many interacting cases (names colliding with the library, with each other, with `__dupN` forms), add one seeded random test that checks the property that must always hold (no two files share a name, none overwrites the library) next to the named cases; its seed is fixed so a failure repeats. A line no test can reach, because the case it guards cannot happen with today's values, stays only with a comment saying why, and the PR says so; a mutant that survives is explained, never ignored.
+- **An idempotence invariant over generated mixes (#129).** Every planner keeps one promise: apply a plan, plan again, and nothing is left to do, nothing new is unfixable, and no file is lost or overwritten (Standardize, Dates, Reorg). Two more hold between planners: Dates then Standardize and Standardize then Dates leave the same modified times, and Reorg gives a file the same year before and after Standardize. `PlannerIdempotenceTest` (`:core`, about 1 s) checks each over 300 mixes, and `GeneratedMixesIntegrationMockTest` (`:desktop:integrationMock`) checks it on real files for 5 seeds through the real controllers, job queue and history.
+
+  ```
+  seed -> MixGenerator -> mix (FileSpec: name + metadata)
+                              |
+            MixedFolder  <----+   fake file system + metadata reader
+                 |
+            property: plan, apply, plan, compare
+                 | fails
+                 v
+            shrink: drop one file, clear one file's metadata, repeat
+                 |
+                 v
+            seed=N: <what differs>, the smallest mix, a replay line
+  ```
+
+  A mix has 2 to 10 files. Names cover every convention the name reader knows plus standardized names, `__dupN` copies, WhatsApp, epoch, undated, impossible and non-media names. A video's metadata is none, EXIF, an unset container (1904) or a container shot at the machine's offset, a few minutes off it, or any quarter hour from -12:00 to +14:00. The machine's zone is never changed: the shooting offset varies instead, which covers every relation to the zone the test runs in.
+
+  **Reading a failing seed.** The first line names the seed and what differs (`renames planned again`, `contents`, `modified time of ...`). The list under it is the smallest mix that still fails, one `#id name  metadata` per file, and the metadata is what the reader would return (`Container(utc, offsetSeconds)` is a video shot where the clock was that many seconds ahead of UTC). Replay it with `GeneratedMixes.check(listOf(<seed>L)) { mix -> ... }` and the same body. Fix the planner or the name reader, never the seed or the generator. A seed that fails only on real files is usually a metadata registered on a path that was renamed or copied (the fake reader keys it by handle or path), or a file system that keeps names apart that another does not (#132).
+
+  What it proves: removing the standardized pattern from the name reader, or the collision check from Standardize (the two defects of #84), turns it red. What it does not: which date should win, since every property compares a run with the next, so a stably wrong date passes (the named tests of each rule cover that); names that differ only by case (#132); real clips through the real metadata reader.
 - Throwaway validation code is reverted before committing.
 - A test that pins behaviour which already worked cannot be shown failing first; say so in the pull request instead of pretending. Instead, check it by **breaking the code it covers** (a mutation: drop a line, change a constant, swap an argument) and seeing the test fail; a mutation that survives means the test is too weak, so strengthen it and run the mutations again. Done by script at each step of #79, on the emulator too for the Android tests.
 

@@ -10,7 +10,6 @@ What is decided and waiting in the backlog. Each section says what will change f
 - #90 Measure the history store and the Save turn hash on a phone.
 - #96 Update the dependencies automatically with Dependabot (after Condor#28).
 - #104 Move to JDK 25 once a stable detekt accepts it (look again on 2026-12-05).
-- #129 Check that every planner is idempotent over generated mixes of names, metadata and zones.
 - #130 Find out why the folder-grant cleanup leaves the grant held on the Google emulator image.
 - #131 Guard the video fixtures like the photo fixtures.
 - #132 Check what the actions do with names that differ only by case on a case-insensitive file system.
