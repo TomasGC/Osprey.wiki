@@ -37,6 +37,7 @@ Every library and tool stays on its latest stable version, major versions includ
 - Every `:core` planner is tested against the in-memory fakes, never the real implementations.
 - Real file-system and media behavior is covered by `:desktop`'s own real tier and by manual checks on the Android emulator.
 - **Every action over real files (#79).** `:desktop:integrationMock` runs each action through its real controller, a real job queue, real temp folders and a history on disk (`ActionHarness`), with only the media reader stubbed, and reads the history back as a new launch would; `:desktop:integrationReal` sees the same harness. `:desktop:e2e` can start the app's pieces as a process of its own (`KilledMidRun`, given the e2e classpath through the `osprey.e2e.classpath` property) and kill it, to prove what a crash leaves on disk.
+- **Tests that kill the app (#79, #91, #124).** A test starts a child JVM of `:desktop:e2e` (`KilledMidRun`, `KilledMidMove`) that works up to the point to be killed, says `READY` and blocks (`blockAfterSaying`). `startUntilReady` waits for that line and returns the running process; the test kills it (`destroyForcibly`) and checks what a new launch sees: the History shows the run as Interrupted, or Reorg offers the leftover as a pair. A child that never says READY, within the timeout or before it ends, is destroyed and the start fails with the stage, the timeout and what the child said, so it cannot outlive the test. `StubChild` and `ChildProcessEndToEndTest` test that path, including a reader slower than the timeout and a child whose output is buffered. A small hook such as `onLine` is how a path no real child reaches is made testable.
 - **Making a file fail, and testing a retry (#83).** A failure comes from a wrapper over the real file system (`FailsToMove`, `FailsToRemove`, `FailsToRename`, `FailsToStamp`, `FailsToCopy` in `ActionHarness`) or from `FaultyFileSystemRepository` in the `:core` test fixtures; a retry is tested by a second launch over the same history files, the way the History screen starts it, and by asserting that the retry run is linked to the first and that the files outside the failed run are untouched. The real-photo tests do the same on real jpg and heic fixtures.
 - **A test must not depend on the order files are processed in.** Directory order is alphabetical on Windows and unspecified on the Linux runner: compare maps keyed by name, or sort first. A list compared in processing order passed locally and failed in CI (#79).
 - **Tests first.** A new behavior starts with failing tests, shown failing for the right reason, then the implementation.
@@ -51,6 +52,26 @@ Every library and tool stays on its latest stable version, major versions includ
 - **An invariant over random mixes (#85).** When a rule has many interacting cases (names colliding with the library, with each other, with `__dupN` forms), add one seeded random test that checks the property that must always hold (no two files share a name, none overwrites the library) next to the named cases; its seed is fixed so a failure repeats. A line no test can reach, because the case it guards cannot happen with today's values, stays only with a comment saying why, and the PR says so; a mutant that survives is explained, never ignored.
 - Throwaway validation code is reverted before committing.
 - A test that pins behaviour which already worked cannot be shown failing first; say so in the pull request instead of pretending. Instead, check it by **breaking the code it covers** (a mutation: drop a line, change a constant, swap an argument) and seeing the test fail; a mutation that survives means the test is too weak, so strengthen it and run the mutations again. Done by script at each step of #79, on the emulator too for the Android tests.
+
+How a test that kills the app works (#79, #91, #124):
+
+```mermaid
+sequenceDiagram
+    participant T as Test (JVM 1)
+    participant C as Child app process (JVM 2)
+    participant H as Files and History on disk
+    T->>C: startUntilReady(command, stage, timeout)
+    C->>H: works (scan, copy, move) up to the point to kill it at
+    C-->>T: says READY, then blocks (blockAfterSaying)
+    alt READY on a line of its own within the timeout
+        T->>C: destroyForcibly()
+        T->>H: a new launch opens the History
+        H-->>T: the run is Interrupted, or Reorg offers the pair
+    else no READY (hung, or ended first)
+        T->>C: destroyForcibly(), wait, read what it said
+        T-->>T: AssertionError(stage, timeout, what it said)
+    end
+```
 
 ## Coverage (#46)
 

@@ -60,6 +60,7 @@ Tracked as [GitHub Issues](https://github.com/TomasGC/Osprey/issues) and the [pr
 - #107 Test: detekt reads every Kotlin file: all source sets of every module, the instrumented-test module and the Gradle scripts (502 files; `./gradlew detekt` runs five projects, and Condor's Kotlin Quality job runs the same task). 448 findings sat in the unread code, none in production: long lines wrapped, six real findings fixed, and the rules that do not fit test code switched off for the test folders in one list in `config/detekt/detekt.yml`. A deliberate violation added to all 502 files turned all 502 red. Not covered: the phone; the failure path of the kill tests' helper (#124).
 - #92 Cleanup: the Trash is the only system for files Osprey sets aside: the one-time migration action is gone from both apps, Flatten and Reorg have no rule for an old folder name any more, and nothing in the code or the wiki names the old system. Checked on the Android emulator (118 tests) and the phone (work profile, jobs and ui packages).
 - #84 Standardize, Dates and Reorg: a video shot in another timezone is named, dated and filed by the time its camera wrote in the file name, when that equals the container's instant at a real UTC offset (a multiple of 15 minutes from -12:00 to +14:00) within two minutes; a name that already agrees with the container, a date-only or epoch name and every image change nothing. Standardize also reads back the names it writes, so a second run changes nothing: a renamed file with no metadata is no longer reported unfixable, and a `__dupN` file is left alone. Checked on the desktop on two clocks, on the emulator on both clocks (123 tests) and on the phone (work profile), with seven real phone and WhatsApp clips of the private fixtures (`mp4/`).
+- #124 Test: the two kill tests share one start helper, `startUntilReady`, that destroys a child that never says READY and fails with the stage, the timeout and what the child said; a stub child tests its failure paths (a hang, an early exit, `READY now`, a late READY, a reader slower than the timeout, buffered output), 15 of 15 mutants killed. Two defects fixed on the way: the failure message was built before the child's output was read, so it was always empty, and a hung child failed with a bare timeout. The e2e tier is 18 tests.
 
 ## Open, deferred
 
@@ -77,7 +78,12 @@ Each of these has an issue and, where it changes what the user sees, a drawing o
 - #90 Measure the cost of the history store and of the Save turn hash on a phone.
 - #96 Build: update the dependencies automatically with Dependabot (needs Condor#28).
 - #104 Build: move to JDK 25 once a stable detekt accepts it (look again on 2026-12-05).
-- #124 Test: cover the failure path of the two kill tests' start helper.
+- #129 Test: check that every planner is idempotent over generated mixes of names, metadata and zones.
+- #130 Android: find out why the folder-grant cleanup leaves the grant held on the Google emulator image.
+- #131 Test: guard the video fixtures like the photo fixtures.
+- #132 Test: check what the actions do with names that differ only by case on a case-insensitive file system.
+- #133 Docs: write down how to run the emulator tests locally on Windows.
+- #134 Test: run the unit suites on a second timezone on CI (needs Condor#41, which reads the project's own settings from a file).
 
 ## Known follow-ups, not yet issues
 
