@@ -84,6 +84,7 @@ Each of these has an issue and, where it changes what the user sees, a drawing o
 - #132 Test: check what the actions do with names that differ only by case on a case-insensitive file system.
 - #133 Docs: write down how to run the emulator tests locally on Windows.
 - #134 Test: run the unit suites on a second timezone on CI (needs Condor#41, which reads the project's own settings from a file).
+- #136 Test: check that the generated mixes get the right date, not only a stable one (the cases with one clear answer; the rules that choose stay with the named tests).
 
 ## Known follow-ups, not yet issues
 
