@@ -13,5 +13,4 @@ What is decided and waiting in the backlog. Each section says what will change f
 - #130 Find out why the folder-grant cleanup leaves the grant held on the Google emulator image.
 - #131 Guard the video fixtures like the photo fixtures.
 - #132 Check what the actions do with names that differ only by case on a case-insensitive file system.
-- #133 Write down how to run the emulator tests locally on Windows.
 - #134 Run the unit suites on a second timezone on CI (after Condor#41).

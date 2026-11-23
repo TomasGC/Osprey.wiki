@@ -57,6 +57,24 @@ Findings that led here (Galaxy S23 Ultra, One UI, Android 17):
 4. Enable wireless debugging; keep the phone unlocked and awake.
 5. Find the profile's user id with `adb shell pm list users` (here 12).
 
+## Running the CI emulator on Windows
+
+CI runs the instrumented suite on a plain AOSP API 30 Pixel 4. The same device can be started by hand. These steps were followed from a clean shell on Windows (#133): PowerShell for the emulator, Git Bash for `adb`.
+
+1. Prepare the device once, from the repository root: `./gradlew pixel4api30Setup`. Gradle keeps it under `%USERPROFILE%\.android\avd\gradle-managed\` as `dev30_default_x86_64_Pixel_4`.
+2. Start it headless, from PowerShell or cmd:
+   ```
+   $env:ANDROID_AVD_HOME = "$env:USERPROFILE\.android\avd\gradle-managed"
+   & "$env:LOCALAPPDATA\Android\Sdk\emulator\emulator.exe" -avd dev30_default_x86_64_Pixel_4 -no-window -no-audio -no-snapshot
+   ```
+3. Wait for boot: `adb -s <serial> shell getprop sys.boot_completed` prints `1`. The serial is the `emulator-NNNN` of `adb devices`. Always pass `-s`: with a phone attached too, `adb -e` is refused ("more than one emulator"), and `-s` keeps every command off the phone.
+4. Push the fixtures: `adb -s <serial> push C:/dev/.../Osprey-fixtures/. /data/local/tmp/osprey-fixtures/` (the sibling clone of the private repository; about 140 MB, a few seconds).
+5. Build both APKs, because `:app-instrumented:assembleDebug` does not rebuild `:app`, and install them with `C:/` paths: `./gradlew :app:assembleDebug :app-instrumented:assembleDebug`, then `adb -s <serial> install -r -t C:/.../app/build/outputs/apk/debug/app-debug.apk` and the same for `app-instrumented/build/outputs/apk/debug/app-instrumented-debug.apk`.
+6. Run, as CI does in two shards: `adb -s <serial> shell am instrument -w -r -e numShards 2 -e shardIndex 0 -e requireFixtures 1 -e grantViaPicker 1 app.osprey.instrumented/app.osprey.android.OspreyInstrumentationRunner`, then `shardIndex 1`. One class: add `-e class app.osprey.android.media.AndroidRealVideoInstrumentedTest`.
+7. Stop it with `adb -s <serial> emu kill`.
+
+**On the phone.** Steps 3 to 6 work the same inside the Test DPC work profile (set up above): give `install` and `am instrument` `--user <id>`, keep `-s <serial>` and the `C:/` paths, and wake the screen first. The class above passes there in the phone's own zone (#133). The clock change below does not: `adb root` is refused on a production build, and the zone is device-wide, so changing it in Settings would change the personal profile too. The phone is run in the zone it is in; the zone checks run on the emulator and the desktop.
+
 ## Running tests in the profile
 
 Every `adb` command takes `--user <id>`:
@@ -97,6 +115,9 @@ sequenceDiagram
 
 ## Traps found
 
+- **The emulator list (#133).** `emulator -list-avds` reads `~/.android/avd`, so Gradle's device in `gradle-managed` is listed only when `ANDROID_AVD_HOME` points at that folder, and only as a Windows path: `/c/Users/...` lists nothing. In Git Bash the inline assignment was rewritten as well, so start the emulator from PowerShell or cmd.
+- **Paths for adb (#133).** `adb.exe` is a Windows program, so `install` and `push` need `C:/...`. With `/c/...` it fails with `failed to stat` and the OLD APK stays installed, on the emulator and on the phone: a script that does not stop on the error runs the old build, and the run can pass for the wrong reason (a test total equal to the previous run's is the giveaway). Check with `adb shell dumpsys package app.osprey | grep lastUpdateTime`, which must be after the build. Set `MSYS_NO_PATHCONV=1` in Git Bash so device paths such as `/data/local/tmp` are not rewritten.
+- **A clock change for a test (#133).** On the emulator: `adb root`, `adb shell setprop persist.sys.timezone Asia/Kolkata`, `adb shell service call alarm 3 s16 Asia/Kolkata`, `adb unroot`. adb restarts at each step: wait a few seconds and read the serial again; `adb shell date` shows the new zone. The real-video class passes in Europe/Paris and in Asia/Kolkata. A phone cannot do this (`adbd cannot run as root in production builds`).
 - **A held job.** An instant job ends before the service watches it, so tests hold a job until the service shows it (`HeldJob`). Since #108 such a job does get its result (`aJobThatEndsAtOnceStillLeavesItsResult`), so `HeldJob` is only for tests that need to see the running state.
 - **Capitals.** The text of a Material button reads as upper case ("STOP"): match it case-insensitively.
 - **Notification rate.** Android sheds a package's posts that come too soon after another: logcat says `Package enqueue rate is 9.5. Shedding ...`. The service starts a foreground notification with two posts about 9 ms apart, so even a first update can be shed. Fixed in #112: every post waits until 0.5 s after the last one (`notificationDelayMs` in `:core`, one clock for the whole process). The proof is a job that ends and another that starts back to back, 20 runs in a row on the emulator, with no pause in the test.
