@@ -58,6 +58,7 @@ Every library and tool stays on its latest stable version, major versions includ
             MixedFolder  <----+   fake file system + metadata reader
                  |
             property: plan, apply, plan, compare
+            and: FileSpec.expectedDate() -> candidates -> what the planner gave
                  | fails
                  v
             shrink: drop one file, clear one file's metadata, repeat
@@ -70,7 +71,9 @@ Every library and tool stays on its latest stable version, major versions includ
 
   **Reading a failing seed.** The first line names the seed and what differs (`renames planned again`, `contents`, `modified time of ...`). The list under it is the smallest mix that still fails, one `#id name  metadata` per file, and the metadata is what the reader would return (`Container(utc, offsetSeconds)` is a video shot where the clock was that many seconds ahead of UTC). Replay it with `GeneratedMixes.check(listOf(<seed>L)) { mix -> ... }` and the same body. Fix the planner or the name reader, never the seed or the generator. A seed that fails only on real files is usually a metadata registered on a path that was renamed or copied (the fake reader keys it by handle or path), or a file system that keeps names apart that another does not (#132).
 
-  What it proves: removing the standardized pattern from the name reader, or the collision check from Standardize (the two defects of #84), turns it red. What it does not: which date should win, since every property compares a run with the next, so a stably wrong date passes (the named tests of each rule cover that); names that differ only by case (#132); real clips through the real metadata reader.
+  **The date each file must get (#136).** Each generated file knows the date it stands for, and Dates, Reorg (the year) and Standardize (the time in the new name) are checked against it, before and after Standardize renamed the files, so a planner that gives every file the same wrong date, every run, fails. EXIF comes first, whatever the name says. A video container is shown on the machine, and wins when it is at the machine's own offset or the name holds no clock time. Without metadata, or with an unset container, the name's date is used (a date-only name reads as midnight, an epoch name as an instant on the machine), or the file is undated: Dates lists it unfixable and Reorg does not file it. A video at another offset under a name with a clock time must get the container's time or the name's time; which of the two is #84's rule and its named tests, and any third value fails. A date mismatch prints `Dates time X, expected one of [A, B]`: read the candidates first. Change `FileSpec.expectedDate()` only when it contradicts [[Date Resolution]], never to make a planner pass.
+
+  What it proves: removing the standardized pattern from the name reader, or the collision check from Standardize (the two defects of #84), turns it red, and so does a time written an hour late, or a source read in the wrong order. What it does not: which of the two dates is right for a video at another offset (the named tests of #84); names that differ only by case (#132); real clips through the real metadata reader.
 - Throwaway validation code is reverted before committing.
 - A test that pins behaviour which already worked cannot be shown failing first; say so in the pull request instead of pretending. Instead, check it by **breaking the code it covers** (a mutation: drop a line, change a constant, swap an argument) and seeing the test fail; a mutation that survives means the test is too weak, so strengthen it and run the mutations again. Done by script at each step of #79, on the emulator too for the Android tests.
 
