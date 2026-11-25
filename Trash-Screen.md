@@ -25,6 +25,8 @@ The scope reads `Trash/<year>/<action>`, `Trash/<year>` or "the Trash, across N 
 
 **Restore** moves the ticked files back into `<output>/<year>/`, recreating the year folder if it is gone. It never overwrites. When a file of the same name is already there, a dialog shows both files side by side (thumbnail, name, size) and asks:
 
+A library file whose name differs only by case is the same name: the dialog asks, and shows each side under its own name. A library file moved to `Replaced` keeps its own name (#132).
+
 | Choice | Result |
 |--------|--------|
 | Keep Trash copy | The Trash file takes the name; the library file is moved to `Trash/<year>/Replaced`, so nothing is lost |

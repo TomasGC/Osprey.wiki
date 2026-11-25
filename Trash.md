@@ -13,6 +13,7 @@ No action deletes anything. A file an action does not want is moved to the Trash
 - `Trash` is not a four-digit folder, so it is never listed as a year and never reorganized.
 - Folders are created only when something is actually moved.
 - A name collision gets `__dupN`; a file in the Trash is never overwritten.
+- Names that differ only by case are one name (#132). A folder you named `trash` is the Trash: it is used, and the Trash screen lists it.
 
 ## Who writes to it
 

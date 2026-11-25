@@ -9,6 +9,7 @@ Finds byte-identical duplicates and sets all but one of each group aside in the 
 - Groups the year folder's files by size first (cheap), then by content hash only within same-size groups (expensive).
 - In each group the file with the shortest name is kept; ties are broken alphabetically, case-insensitively. Every other file moves to `Trash/<year>/Dedupe`.
 - A name already taken in that Trash folder gets a `__dupN` suffix; nothing is overwritten.
+- A name in the Trash that differs only by case is taken too (#132). A `trash` folder in another case is used as the Trash.
 - Only files directly in the year folder are considered; subfolders are never touched.
 - The Trash folder is created only if there is something to move, so a run with no duplicates leaves no clutter.
 

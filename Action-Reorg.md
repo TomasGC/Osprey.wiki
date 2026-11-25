@@ -15,6 +15,7 @@ Gathers every photo and video from the input folders saved in [[Settings]] into 
   - **Move** copies, verifies (size, then a SHA-256 of both read in chunks, so videos are never loaded whole), then deletes the original. A failed verification discards the copy, keeps the original and is reported.
 - A file whose content is already in the output is skipped (size first, hash only when a size matches), so a Copy rerun plans nothing and never adds duplicates, even after Rename or Standardize changed names. The same content in two inputs is taken once. A Copy input's file is skipped (`SKIP`). A Move input's file that is already in the output is a pair, see "Identical files in a Move input" below; one already planned from an earlier input is still a `SKIP`.
 - Remaining name collisions get a `__yearN` suffix; nothing is overwritten.
+- Names are compared ignoring case: `x.jpg` next to `X.JPG` is a collision, in the year folder and in `Trash/<year>/Reorg` (#132).
 
 ## Identical files in a Move input (#91)
 

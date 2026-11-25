@@ -9,6 +9,7 @@ Strips the copy-suffix noise that sync tools and operating systems add to file n
 - Removes suffixes such as `(2)`, `_1`, `- Copy` and `copy 2` from a name when that is safe.
 - Multi-digit underscore suffixes (`_12`, `DSC_0067`) are left alone: those are real camera and sequence names, not copy markers.
 - It never renames onto a name that is already taken. A file whose clean name is already used is skipped and reported, not overwritten. Those leftovers are usually exact copies that [[Dedupe|Action Dedupe]] then handles.
+- A clean name used in another case is taken too (#132): `photo (1).jpg` next to `photo.JPG` is skipped and reported.
 
 ## Notes
 

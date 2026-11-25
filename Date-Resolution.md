@@ -8,6 +8,8 @@ One rule decides a file's capture date, shared by [[Dates|Action Dates]], [[Stan
 2. **Video container** creation time, for videos. This is UTC, so it is converted to local time first (one exception, below).
 3. A **date parsed from the file name** (for example `IMG_20160828_193034.jpg`).
 
+The letters of a naming convention are read in any case: `img_20160828_193034.jpg` dates like `IMG_...` (#132).
+
 If none works, the file is undated: actions leave it where it is and list it, rather than guessing.
 
 ## Guards

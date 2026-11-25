@@ -13,6 +13,7 @@ Finds the same picture saved as different bytes (recompression, re-export, a for
 - HEIC photos are compared too (#59). On desktop each is decoded whole through ffmpeg, about 0.5 s per photo, so a year of 3000 HEIC photos takes around 25 minutes to scan; the hash is never taken from the embedded thumbnail, because it can drift past the match threshold. A HEIC and the JPEG Samsung saves of the same moment now match: the hash is taken from the photo upright (#51), so the JPEG's stored rotation counts (distance 32 before, 0 now).
 - It is always **review before apply**, per group. The user checks the ones to keep; "Move unchecked" sends the rest to `Trash/<year>/VisualDupes`. At least one file must stay checked, and a group with nothing unchecked moves nothing.
 - A name collision in the Trash gets `__dupN`. A file that vanished since the scan is skipped, not an error.
+- A Trash name that differs only by case is a collision too (#132).
 
 ## The screen
 
