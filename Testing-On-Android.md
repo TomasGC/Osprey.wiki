@@ -150,6 +150,7 @@ sequenceDiagram
 - **Method names.** Test method names use camelCase: dex at minSdk 26 rejects spaces.
 - **The process.** Instrumentation ends with the test and kills the app process.
 - **Picker.** A node can go stale while the picker scrolls; the helper retries the whole find and click.
+- **Compose rule and the picker (#141).** A test holding a Compose test rule could not take a folder grant from the picker: the app drawer did not open. Without the rule the same flow passed; the likely cause is the rule holding the frame clock.
 
 ## Which tests run where
 
