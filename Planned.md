@@ -11,4 +11,3 @@ What is decided and waiting in the backlog. Each section says what will change f
 - #96 Update the dependencies automatically with Dependabot (after Condor#28).
 - #104 Move to JDK 25 once a stable detekt accepts it (look again on 2026-12-05).
 - #134 Run the unit suites on a second timezone on CI (after Condor#41).
-- #143 Rename: recognise copy suffixes written in other languages.
