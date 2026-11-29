@@ -71,6 +71,7 @@ Tracked as [GitHub Issues](https://github.com/TomasGC/Osprey/issues) and the [pr
 - #124 Test: the two kill tests share one start helper, `startUntilReady`, that destroys a child that never says READY and fails with the stage, the timeout and what the child said; a stub child tests its failure paths (a hang, an early exit, `READY now`, a late READY, a reader slower than the timeout, buffered output), 15 of 15 mutants killed. Two defects fixed on the way: the failure message was built before the child's output was read, so it was always empty, and a hung child failed with a bare timeout. The e2e tier is 18 tests.
 - #87 Visual Dupes on desktop scans several files at once and decodes HEIC without a PNG round trip (about six times faster); memory is bounded for very large photos; unreadable files are listed on both platforms; a hung or left-behind `ffmpeg`, very short videos, damaged files and out-of-memory jobs are fixed. Checked: CI on Linux and Windows, 164 tests on the API 30 emulator, a phone work profile (151 passed, 13 skipped by design). Not covered: real 50 or 200 MP or 10-bit HEIC, macOS.
 - #146 December 2026 dependency update: Gradle 9.9.3, the Android Gradle Plugin 9.5.3, lifecycle 2.11.1 and the Compose BOM 2026.11.01 (Compose 1.13), which needs `compileSdk` 37.2; `targetSdk` and `minSdk` are unchanged. The `espresso-core` pin is gone, the two Guava pins stay until the next look on 2027-01-05, and the monthly check now covers `compileSdk`. Fixed on the way: a folder grant whose folder was gone made the folder tests skip while the run reported OK; Back with the menu open left the app; History cards showed red at their corners and behind their checkbox.
+- #134 The unit suites run on a second time zone: the unit tier of CI runs on Asia/Kolkata and the coverage job runs the same tests on UTC. Osprey moved to Condor `v2` for it (Condor#41): `.github/condor.yml` names the tools and variables a job needs, and ffmpeg is installed by `.github/tools/ffmpeg.sh`, with a retry, no longer on the Android jobs.
 
 ## Open, unscheduled
 
@@ -90,7 +91,6 @@ Each of these has an issue and, where it changes what the user sees, a drawing o
 - #90 Measure the cost of the history store and of the Save turn hash on a phone.
 - #96 Build: update the dependencies automatically with Dependabot (needs Condor#28).
 - #104 Build: move to JDK 25 once a stable detekt accepts it (look again on 2027-01-05).
-- #134 Test: run the unit suites on a second timezone on CI (needs Condor#41, which reads the project's own settings from a file).
 
 ## Known follow-ups, not yet issues
 
