@@ -72,11 +72,14 @@ Tracked as [GitHub Issues](https://github.com/TomasGC/Osprey/issues) and the [pr
 - #87 Visual Dupes on desktop scans several files at once and decodes HEIC without a PNG round trip (about six times faster); memory is bounded for very large photos; unreadable files are listed on both platforms; a hung or left-behind `ffmpeg`, very short videos, damaged files and out-of-memory jobs are fixed. Checked: CI on Linux and Windows, 164 tests on the API 30 emulator, a phone work profile (151 passed, 13 skipped by design). Not covered: real 50 or 200 MP or 10-bit HEIC, macOS.
 - #146 December 2026 dependency update: Gradle 9.9.3, the Android Gradle Plugin 9.5.3, lifecycle 2.11.1 and the Compose BOM 2026.11.01 (Compose 1.13), which needs `compileSdk` 37.2; `targetSdk` and `minSdk` are unchanged. The `espresso-core` pin is gone, the two Guava pins stay until the next look on 2027-01-05, and the monthly check now covers `compileSdk`. Fixed on the way: a folder grant whose folder was gone made the folder tests skip while the run reported OK; Back with the menu open left the app; History cards showed red at their corners and behind their checkbox.
 
-## Open, deferred
+## Open, unscheduled
 
-- **#29 Android all-files access.** The one real way to write modified times on Android. Deliberately deferred: it is heavyweight, Play-Store-gated, and the real library no longer has files with a wrong modified time, so it matters less for now.
 - **#62 Recognise more image types** (`.webp`, `.avif`, `.tiff`; `.heif` came with #71), unscheduled.
-- **#67 Android viewer follow-ups from #60**: the slow base picture of a large sideways photo, a region decoder kept open for the viewer, and tile speed for large HEIC photos. Do if needed.
+
+## Closed, won't do
+
+- **#29 Android all-files access.** The one real way to write modified times on Android. Heavyweight and Play-Store-gated, and the real library no longer has files with a wrong modified time.
+- **#67 Android viewer follow-ups from #60**: the slow base picture of a large sideways photo, a region decoder kept open for the viewer, and tile speed for large HEIC photos.
 
 ## Planned, in the backlog
 

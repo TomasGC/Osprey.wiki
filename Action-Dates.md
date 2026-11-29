@@ -14,7 +14,7 @@ Sets each file's timestamps from its best known capture date, so gallery apps so
 
 ## On Android
 
-Scan works normally, but the framework allows no timestamp writes and Android has no API for a creation time. Apply is disabled and the screen says why. [#29](https://github.com/TomasGC/Osprey/issues/29) tracks the one remaining option, the "all files access" permission, deliberately deferred.
+Scan works normally, but the framework allows no timestamp writes and Android has no API for a creation time. Apply is disabled and the screen says why. The one other option, the "all files access" permission, was closed as won't do ([#29](https://github.com/TomasGC/Osprey/issues/29)).
 
 ## Notes
 
