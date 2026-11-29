@@ -85,7 +85,7 @@ Each of these has an issue and, where it changes what the user sees, a drawing o
 - #88 Check Samsung Gallery's Revert and saving on cloud and SD-card folders.
 - #90 Measure the cost of the history store and of the Save turn hash on a phone.
 - #96 Build: update the dependencies automatically with Dependabot (needs Condor#28).
-- #104 Build: move to JDK 25 once a stable detekt accepts it (look again on 2026-12-05).
+- #104 Build: move to JDK 25 once a stable detekt accepts it (look again on 2027-01-05).
 - #134 Test: run the unit suites on a second timezone on CI (needs Condor#41, which reads the project's own settings from a file).
 
 ## Known follow-ups, not yet issues
