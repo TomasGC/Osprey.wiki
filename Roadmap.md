@@ -69,6 +69,7 @@ Tracked as [GitHub Issues](https://github.com/TomasGC/Osprey/issues) and the [pr
 - #92 Cleanup: the Trash is the only system for files Osprey sets aside: the one-time migration action is gone from both apps, Flatten and Reorg have no rule for an old folder name any more, and nothing in the code or the wiki names the old system. Checked on the Android emulator (118 tests) and the phone (work profile, jobs and ui packages).
 - #84 Standardize, Dates and Reorg: a video shot in another timezone is named, dated and filed by the time its camera wrote in the file name, when that equals the container's instant at a real UTC offset (a multiple of 15 minutes from -12:00 to +14:00) within two minutes; a name that already agrees with the container, a date-only or epoch name and every image change nothing. Standardize also reads back the names it writes, so a second run changes nothing: a renamed file with no metadata is no longer reported unfixable, and a `__dupN` file is left alone. Checked on the desktop on two clocks, on the emulator on both clocks (123 tests) and on the phone (work profile), with seven real phone and WhatsApp clips of the private fixtures (`mp4/`).
 - #124 Test: the two kill tests share one start helper, `startUntilReady`, that destroys a child that never says READY and fails with the stage, the timeout and what the child said; a stub child tests its failure paths (a hang, an early exit, `READY now`, a late READY, a reader slower than the timeout, buffered output), 15 of 15 mutants killed. Two defects fixed on the way: the failure message was built before the child's output was read, so it was always empty, and a hung child failed with a bare timeout. The e2e tier is 18 tests.
+- #87 Visual Dupes on desktop scans several files at once and decodes HEIC without a PNG round trip (about six times faster); memory is bounded for very large photos; unreadable files are listed on both platforms; a hung or left-behind `ffmpeg`, very short videos, damaged files and out-of-memory jobs are fixed. Checked: CI on Linux and Windows, 164 tests on the API 30 emulator, a phone work profile (151 passed, 13 skipped by design). Not covered: real 50 or 200 MP or 10-bit HEIC, macOS.
 
 ## Open, deferred
 
@@ -81,7 +82,6 @@ Tracked as [GitHub Issues](https://github.com/TomasGC/Osprey/issues) and the [pr
 Each of these has an issue and, where it changes what the user sees, a drawing on [[Planned]].
 
 - #86 Android: keep copying through the Storage Access Framework fast as a folder grows (about 1 s to 7 s per file at a few hundred files on the emulator today).
-- #87 Desktop: speed up Visual Dupes on a large HEIC library (about 0.5 s of decoding per photo).
 - #88 Check Samsung Gallery's Revert and saving on cloud and SD-card folders.
 - #90 Measure the cost of the history store and of the Save turn hash on a phone.
 - #96 Build: update the dependencies automatically with Dependabot (needs Condor#28).
