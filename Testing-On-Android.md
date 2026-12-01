@@ -8,17 +8,22 @@ Why Osprey is tested on three Android environments, and how. The commands live i
 |---|---|---|
 | JVM tests (`:core`, `:app:testDebugUnitTest`) | Decisions, texts, removal rules | Every change, in the local gate |
 | The CI-matching emulator (`dev30_default_x86_64_Pixel_4`, API 30, headless) | The instrumented suite as CI runs it | Before CI, in two shards |
-| A real phone, in a work profile | What the emulator cannot show: One UI's notification shade, the real picker, real storage | Last step before a pull request |
+| A spare Galaxy S9+ (Android 10), normal profile | The suite on real Samsung hardware and its older folder picker | Last step before a pull request |
+| The Galaxy S23 Ultra, in a work profile | What the S9+ cannot show: a current One UI, its notification shade and picker | Only when a change calls for it |
 
 CI comes last. Everything is made to pass locally first, in this order: gate, emulator, phone.
 
 ```mermaid
 flowchart LR
     G["Local gate<br/>JVM tests, detekt, Kover 100% on :core"] --> E["CI-matching emulator<br/>API 30, headless, 2 shards"]
-    E --> P["Phone, work profile<br/>Galaxy S23 Ultra, One UI"]
+    E --> P["Spare phone<br/>Galaxy S9+, Android 10"]
     P --> C["CI on GitHub<br/>last"]
     C --> M["You merge"]
 ```
+
+## The spare phone
+
+The usual phone is a spare Galaxy S9+ (Android 10), used in its normal profile; the Galaxy S23 Ultra, in its work profile, only when a change calls for it. Over Wi-Fi: with the S9+ on a PC by USB run `adb tcpip 5555`, then `adb connect <phone-address>:5555`; this lasts until the phone restarts. Name it in every command (`adb -s <phone-address>:5555`), as another phone may be connected, and do not use Gradle's `connected` tasks. Keep its screen on for the run (`adb shell svc power stayon true`, restored after), and uninstall both apps afterwards. The private photos are not pushed to it. A memory card left in it gets a test folder, removed after.
 
 ## Why a work profile on the phone
 
