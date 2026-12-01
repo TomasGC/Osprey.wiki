@@ -114,7 +114,7 @@ The package `app.osprey.history` in `:core`; see [[Jobs]] for what the user sees
 - Visual Dupes is its own screen (grid, stats, lightbox, burst badges); on Android the grid wraps to about two columns by itself.
 - The Trash screen (#41) is a screen on both platforms too, opened from a bin icon beside the cog; it is a flag on the app state, not an `ActionTab`, and works on the library root. A `TrashController` per platform holds the scanned `TrashContents` and a `TrashSelection` in Compose state and delegates to the `:core` classes; Delete and Restore run as jobs.
 - The History (#79) is a screen on both platforms too, opened from a clock under the sidebar on desktop and a History item in the drawer on Android; like the Trash it is a flag on the app state, not an `ActionTab`. The Android drawer scrolls, since it is taller than a phone screen once a library and a year are chosen.
-- Settings is a screen on both platforms, opened from a cog (sidebar bottom on desktop, drawer on Android); it is the first screen until an output folder is set, and the actions read the output as the library.
+- Settings is a screen on both platforms, opened from a cog (sidebar bottom on desktop, drawer on Android); it is the first screen until an output folder is set, and the actions read the output as the library. Until then the sidebar (desktop) and the drawer (Android) show only Settings: the actions, History and Trash are not drawn (#159).
 - Dates on Android shows its limit in the UI: Apply is disabled with an inline explanation.
 - A photo that cannot be decoded (ffmpeg missing, a damaged file) shows "Preview unavailable" in its card and in the viewer on both platforms (`FrameState`); a video whose frame cannot be read keeps its play button and no placeholder.
 
