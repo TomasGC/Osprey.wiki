@@ -23,7 +23,7 @@ flowchart LR
 
 ## The spare phone
 
-The usual phone is a spare Galaxy S9+ (Android 10), used in its normal profile; the Galaxy S23 Ultra, in its work profile, only when a change calls for it. Over Wi-Fi: with the S9+ on a PC by USB run `adb tcpip 5555`, then `adb connect <phone-address>:5555`; this lasts until the phone restarts. Name it in every command (`adb -s <phone-address>:5555`), as another phone may be connected, and do not use Gradle's `connected` tasks. Keep its screen on for the run (`adb shell svc power stayon true`, restored after), and uninstall both apps afterwards. The private photos are not pushed to it. A memory card left in it gets a test folder, removed after.
+The usual phone is a spare Galaxy S9+ (Android 10), used in its normal profile; the Galaxy S23 Ultra, in its work profile, only when a change calls for it. Over Wi-Fi: with the S9+ on a PC by USB run `adb tcpip 5555`, then `adb connect <phone-address>:5555`; this lasts until the phone restarts. Name it in every command (`adb -s <phone-address>:5555`), as another phone may be connected, and do not use Gradle's `connected` tasks. Keep its screen on for the run (`adb shell svc power stayon true`, restored after), and uninstall both apps afterwards. The private photos are not pushed to it. A memory card left in it gets a test folder, removed after. Keep it on a charger: unplugged it falls asleep during a run.
 
 ## Why a work profile on the phone
 
@@ -97,7 +97,7 @@ Fixtures live in `/data/local/tmp/osprey-fixtures` (not on the sdcard). In Git B
 
 Use the CI-matching image (`dev30_default_x86_64_Pixel_4`, API 30, plain AOSP) for the run you trust before CI: it is what CI runs and it starts from a known state. Use a Google image (Google API 34) once more when a change touches the picker flow, because the phone's picker is Google's DocumentsUI and the AOSP one is not. Since #130 the picker classes pass on both, and a mutant that stops releasing the grant fails on both. A fresh image of either kind behaves the same.
 
-An image kept for months can carry stale state. The Google picker opens where it was last left; if that was inside a folder named `osprey_instrumented_<ms>`, every later flow created its folder inside it, and a cleanup that only looked at the storage root never released those grants or removed those folders, so the state kept itself going (#130). The cleanup now finds them at any depth. To look at a device: `adb shell find /sdcard/ -name 'osprey_instrumented_*'` and `adb shell dumpsys activity permissions | grep osprey_instrumented`. A run on the same device should leave both empty.
+An image kept for months can carry stale state. The Google picker opens where it was last left; if that was inside a folder named `osprey_instrumented_<ms>`, every later flow created its folder inside it, and a cleanup that only looked at the storage root never released those grants or removed those folders, so the state kept itself going (#130). The cleanup now finds them at any depth. Since #157 the picker flow works in one folder, `osprey_instrumented`, at the top of the shared storage or a card: it takes the folder when it is there, makes it otherwise, and empties it before use, and the runner tidies before and after the tests. To look at a device: `adb shell "find /sdcard/ -name 'osprey_instrumented*'"` and `adb shell dumpsys activity permissions | grep osprey_instrumented`. A run on the same device should leave the first empty and no access held.
 
 ## What the notification tests check, and how
 
