@@ -4,7 +4,6 @@ What is decided and waiting in the backlog. Each section says what will change f
 
 ## In the backlog
 
-- #86 Android: copying through the Storage Access Framework stays fast as a folder grows.
 - #88 Check Samsung Gallery's Revert and saving on cloud and SD-card folders.
 - #90 Measure the history store and the Save turn hash on a phone.
 - #104 Move to JDK 25 once a stable detekt accepts it (look again on 2026-12-05).

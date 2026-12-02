@@ -76,6 +76,7 @@ Tracked as [GitHub Issues](https://github.com/TomasGC/Osprey/issues) and the [pr
 - #155 The instrumented tests run on a spare Galaxy S9+ (Android 10): the folder-picker helper handles the older picker, which has no path bar and keeps New folder in its menu. 43 of 171 tests failed there before; none does now (164 passed, 7 skipped without the private photos), and the API 30 emulator and CI still pass. Not covered: Android 8 and 9. See [[Testing on Android]].
 - #157 The instrumented tests work in one folder, `osprey_instrumented`, instead of a new numbered one per picker flow: it is taken when it is there, made otherwise, emptied before use and removed at the end, and the runner tidies before the tests too. Never more than one test folder per storage. Checked on the Galaxy S9+ (168 passed, 7 skipped without the private photos) and the API 30 emulator (175 passed). Not covered: a run really killed halfway, and the old numbered folders already in the S23 Ultra work profile. See [[Testing on Android]].
 - #159 The menu shows only Settings until an output folder is set: the Android drawer and the desktop sidebar no longer draw the actions, History and Trash, which did nothing without a library. Tests written first on both platforms, the Android one on the Galaxy S9+.
+- #86 Android: copying through the Storage Access Framework no longer slows down as the destination folder grows: one query for all the names instead of one call per file, 74 / 104 / 149 ms per copy at 100 / 500 / 1,000 files on the Galaxy S9+ (677 / 2,673 / 5,163 ms before). It still grows a little, a cost of the provider. Tests written first and counted in provider calls.
 
 ## Open, unscheduled
 
@@ -90,7 +91,6 @@ Tracked as [GitHub Issues](https://github.com/TomasGC/Osprey/issues) and the [pr
 
 Each of these has an issue and, where it changes what the user sees, a drawing on [[Planned]].
 
-- #86 Android: keep copying through the Storage Access Framework fast as a folder grows (about 1 s to 7 s per file at a few hundred files on the emulator today).
 - #88 Check Samsung Gallery's Revert and saving on cloud and SD-card folders.
 - #90 Measure the cost of the history store and of the Save turn hash on a phone.
 - #104 Build: move to JDK 25 once a stable detekt accepts it (look again on 2027-01-05).
