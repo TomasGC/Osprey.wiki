@@ -33,7 +33,7 @@ A library file whose name differs only by case is the same name: the dialog asks
 | Keep library copy | The library file stays; the Trash file stays in the Trash |
 | Keep both | The Trash file is restored as `name__dup1` (next free `__dupN`) |
 
-"Do this for all" applies the choice to every waiting conflict.
+"Do this for all" applies the choice to every waiting conflict. A conflict that cannot be settled is listed and the others carry on. If swapping in the Trash copy fails, the library file is put back.
 
 ### Two files with the same name (#85)
 
