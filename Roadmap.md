@@ -99,6 +99,7 @@ Each of these has an issue and, where it changes what the user sees, a drawing o
 - #90 Measure the cost of the history store and of the Save turn hash on a phone.
 - #104 Build: move to JDK 25 once a stable detekt accepts it (look again on 2027-01-05).
 - #167 Trash: run "apply to all" for restore conflicts as a job.
+- #170 Android: check that a moved file is in the destination folder.
 
 ## Known follow-ups, not yet issues
 
