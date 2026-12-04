@@ -79,6 +79,8 @@ Tracked as [GitHub Issues](https://github.com/TomasGC/Osprey/issues) and the [pr
 - #86 Android: copying through the Storage Access Framework no longer slows down as the destination folder grows: one query for all the names instead of one call per file, 74 / 104 / 149 ms per copy at 100 / 500 / 1,000 files on the Galaxy S9+ (677 / 2,673 / 5,163 ms before). It still grows a little, a cost of the provider. Tests written first and counted in provider calls.
 - #162 Android: moving, renaming and creating a folder through the Storage Access Framework no longer slow down badly as the folder grows: one query for all the names, 111 / 213 / 357 ms per move at 100 / 500 / 1,000 files on the Galaxy S9+ (682 / 2,662 / 5,369 ms before). It still grows a little (#165). Tests written first and counted in provider queries.
 - #163 Sending duplicates to the Trash and restoring with "Do this for all" no longer re-read the Trash folder for every file: 0.30 / 0.77 / 1.4 s per input duplicate at 100 / 500 / 1,000 files already there on the Galaxy S9+ (3.1 / 11.7 / 22.6 s before). The first file of a run still reads the folder (#166). Tests written first and counted in folder reads and provider queries.
+- #166 Android: a folder is listed with one query instead of about four per file: 27 / 78 / 128 ms at 100 / 500 / 1,000 empty files on the Galaxy S9+ (1.0 / 4.8 / 9.7 s before). A folder that cannot be read is no longer deleted. Tests written first and counted in provider queries.
+- #165 Android: a moved file is no longer found by listing its new folder: 59 / 99 / 147 ms per move on the S9+ (95 / 217 / 399 ms before).
 
 ## Open, unscheduled
 
@@ -96,8 +98,6 @@ Each of these has an issue and, where it changes what the user sees, a drawing o
 - #88 Check Samsung Gallery's Revert and saving on cloud and SD-card folders.
 - #90 Measure the cost of the history store and of the Save turn hash on a phone.
 - #104 Build: move to JDK 25 once a stable detekt accepts it (look again on 2027-01-05).
-- #165 Android: pick up a moved file without listing its new folder.
-- #166 Android: list a folder with one provider query.
 - #167 Trash: run "apply to all" for restore conflicts as a job.
 
 ## Known follow-ups, not yet issues
