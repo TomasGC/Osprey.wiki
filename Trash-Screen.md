@@ -33,7 +33,7 @@ A library file whose name differs only by case is the same name: the dialog asks
 | Keep library copy | The library file stays; the Trash file stays in the Trash |
 | Keep both | The Trash file is restored as `name__dup1` (next free `__dupN`) |
 
-"Do this for all" applies the choice to every waiting conflict. A conflict that cannot be settled is listed and the others carry on. If swapping in the Trash copy fails, the library file is put back.
+"Do this for all" applies the choice to every waiting conflict as one job, **Trash restore conflicts** (#167): it shows progress, stops between two files, and is kept in the History with one line per file. After a Stop the dialog does not come back: the files not reached stay in the Trash, to be restored again. Conflicts are asked about only while the library they were found in is selected, and not while a Trash job runs. A conflict answered on its own is settled at once, outside Jobs. A conflict that cannot be settled is listed and the others carry on. If swapping in the Trash copy fails, the library file is put back.
 
 ### Two files with the same name (#85)
 

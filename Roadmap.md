@@ -81,6 +81,7 @@ Tracked as [GitHub Issues](https://github.com/TomasGC/Osprey/issues) and the [pr
 - #163 Sending duplicates to the Trash and restoring with "Do this for all" no longer re-read the Trash folder for every file: 0.30 / 0.77 / 1.4 s per input duplicate at 100 / 500 / 1,000 files already there on the Galaxy S9+ (3.1 / 11.7 / 22.6 s before). The first file of a run still reads the folder, with one query since #166, below. Tests written first and counted in folder reads and provider queries.
 - #166 Android: a folder is listed with one query instead of about four per file: 27 / 78 / 128 ms at 100 / 500 / 1,000 empty files on the Galaxy S9+ (1.0 / 4.8 / 9.7 s before). A folder that cannot be read is no longer deleted. Tests written first and counted in provider queries.
 - #165 Android: a moved file is no longer found by listing its new folder: 59 / 99 / 147 ms per move on the S9+ (95 / 217 / 399 ms before).
+- #167 "Do this for all" on restore conflicts runs as a job, with progress, Stop and a History run; before, it froze the screen (96 to 119 s for 500 conflicts on the Galaxy S9+). Tests on both platforms.
 
 ## Open, unscheduled
 
@@ -98,7 +99,6 @@ Each of these has an issue and, where it changes what the user sees, a drawing o
 - #88 Check Samsung Gallery's Revert and saving on cloud and SD-card folders.
 - #90 Measure the cost of the history store and of the Save turn hash on a phone.
 - #104 Build: move to JDK 25 once a stable detekt accepts it (look again on 2027-01-05).
-- #167 Trash: run "apply to all" for restore conflicts as a job.
 - #170 Android: check that a moved file is in the destination folder.
 
 ## Known follow-ups, not yet issues
