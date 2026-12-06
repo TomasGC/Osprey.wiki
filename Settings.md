@@ -13,6 +13,12 @@ Media is rarely in one place, especially on Android (Camera, WhatsApp, Pictures,
 - Until then it is also the only entry: the sidebar and the drawer do not show the actions, History or Trash, since none of them can run without a library (#159).
 - Someone who already had a library keeps it: that library becomes the output folder, and Settings opens once so inputs can be added. After **Done** it is not shown again.
 
+## While a job is waiting or running (#172)
+
+No setting can be changed while a job is waiting or running, scans included. The screen shows "Settings can't be changed: you've got jobs in progress or queued." and turns off **Change** (or **Choose folder**), **Add folder**, the Move / Copy switches and the remove buttons. **Done** still works. Settings open again when the job is over, or when a waiting job is stopped.
+
+Why: a job reads the output and input folders when it runs, so a change in between would send its files to another library. A job stuck on one file keeps Settings locked until it ends or is stopped, since Stop acts between two files.
+
 ## The two kinds of folder
 
 - **Output media folder:** the one root holding the year folders and the [[Trash]]. It is the library every action works on, so once it is set the action screens only ask for the year.
