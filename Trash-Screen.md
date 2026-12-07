@@ -4,7 +4,7 @@ Where the [[Trash]] is reviewed and emptied. Shipped in #41 on desktop and Andro
 
 ## Opening it
 
-A bin icon next to the Settings cog: at the bottom of the desktop sidebar, and beside **Settings** at the bottom of the Android drawer. It works on the library root, so it needs no selected year, and it reads the Trash again each time it opens. Opening it closes Settings, and choosing an action or Settings closes it.
+A bin icon beside the Settings cog, at the bottom of the desktop sidebar and of the Android drawer. It works on the library root, so it needs no selected year, and it reads the Trash again each time it opens. Opening it closes Settings, and choosing an action or Settings closes it.
 
 ## What it shows
 

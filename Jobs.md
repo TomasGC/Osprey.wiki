@@ -4,7 +4,7 @@ Every scan and every apply runs as a job. A long run no longer depends on the sc
 
 ## What the user sees
 
-- **A job strip** under the window (desktop) or the content (Android) lists the jobs that are waiting, running or just over: its name, the file it is on, a progress bar, **Stop** while it can still stop and **Dismiss** once it is over. The last five finished jobs stay until dismissed.
+- **A job strip** under the window (desktop) or the content (Android) lists the jobs that are waiting, running or just over: its name, the file it is on, a progress bar, **Stop** while it can still stop and **Dismiss** once it is over. The last five finished jobs stay until dismissed. It never takes more than a third of the window or screen and scrolls past that (with a scrollbar on desktop); a job that starts running is scrolled into view (#175).
 - **One at a time.** Starting a job while another runs queues it ("Waiting for the jobs before it"). Stop on a waiting job removes it before it starts; on a running job it ends after the files it is on (a Visual Dupes scan may have four). The buttons of an action are off while one of its own jobs is queued or running.
 - **Settings are locked** while any job is waiting or running (#172): no folder can be changed, so a job always ends on the library it started on. See [[Settings]].
 - **The year is locked too** (#174): it cannot be picked while a job is waiting or running, and its label says so. A scan belongs to the year and library it was made on: picking another year or library empties the Flatten, Rename, Dedupe, Dates and Standardize panes and Apply stays off until you scan again.

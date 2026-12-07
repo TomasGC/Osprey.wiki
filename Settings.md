@@ -8,7 +8,7 @@ Media is rarely in one place, especially on Android (Camera, WhatsApp, Pictures,
 
 ## Opening it
 
-- A cog: **Settings** at the bottom of the desktop sidebar, **⚙ Settings** at the bottom of the Android drawer. It replaces the old "Change library" button.
+- A cog at the bottom of the desktop sidebar and of the Android drawer, an icon with no word beside it (#175): a tooltip names it on desktop, and a screen reader says its name, not the icon, on both. It replaces the old "Change library" button.
 - It opens by itself on a fresh install, as the first screen, until an output folder is set.
 - Until then it is also the only entry: the sidebar and the drawer do not show the actions, History or Trash, since none of them can run without a library (#159).
 - Someone who already had a library keeps it: that library becomes the output folder, and Settings opens once so inputs can be added. After **Done** it is not shown again.

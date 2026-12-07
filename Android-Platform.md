@@ -50,7 +50,7 @@ flowchart LR
 ## Decisions
 
 - `ffmpeg-kit-android` was dropped before any code used it (archived, unmaintained). Video dates and frames come from `MediaMetadataRetriever`, with no third-party dependency.
-- Navigation is a drawer, not a bottom bar: there are too many destinations for a bottom bar, and the drawer maps one to one onto the desktop sidebar. It scrolls (#79): with a library and a year chosen it is taller than a phone screen, and its last items, History among them, were out of reach.
+- Navigation is a drawer, not a bottom bar: there are too many destinations for a bottom bar, and the drawer maps one to one onto the desktop sidebar. It scrolls (#79): with a library and a year chosen it is taller than a phone screen, and its last items, History among them, were out of reach. History, Settings and the Trash are icons on one row at its bottom (#175).
 - The run history (#79) is kept in the app's private files (`filesDir/history`), one file per run, and never leaves the device. A date write is ignored on Android (#29), so Dates shows the same "after" as "before" there.
 - The app is dark-only by design.
 - A saved JPEG turn (#61) is written in place with `openFileDescriptor("rw")`: one byte of the original document, so the handle is unchanged. Proven on a real SAF tree on a Galaxy S23 Ultra and the emulator (about 120 ms from tap to written file); cloud providers and SD cards were not tried, and a provider that refuses the write makes the save fail with a message and leaves the file untouched.
