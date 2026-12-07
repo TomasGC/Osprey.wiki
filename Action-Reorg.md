@@ -6,6 +6,7 @@ Gathers every photo and video from the input folders saved in [[Settings]] into 
 
 ## What it does
 
+- The scan belongs to the settings it was made from: choosing another output folder, adding or removing an input, or switching Move / Copy empties the pane and turns Apply off until you scan again (#174).
 - Each input folder is scanned recursively. Every image or video goes to `<output>/<year>/`.
 - The output is always scanned too, for misfiled files (a 2016 photo in `2019`). It has no Move / Copy switch, files only move within it, and it is never in the input list. A file nested deeper than `<output>/<year>/` moves up to the year folder.
 - The `Trash` folder is never read, in the inputs or the output.

@@ -17,6 +17,8 @@ Media is rarely in one place, especially on Android (Camera, WhatsApp, Pictures,
 
 No setting can be changed while a job is waiting or running, scans included. The screen shows "Settings can't be changed: you've got jobs in progress or queued." and turns off **Change** (or **Choose folder**), **Add folder**, the Move / Copy switches and the remove buttons. **Done** still works. Settings open again when the job is over, or when a waiting job is stopped.
 
+Changing the output folder, adding or removing an input, or switching Move / Copy also drops the Reorg scan, which was made from them.
+
 Why: a job reads the output and input folders when it runs, so a change in between would send its files to another library. A job stuck on one file keeps Settings locked until it ends or is stopped, since Stop acts between two files.
 
 ## The two kinds of folder
