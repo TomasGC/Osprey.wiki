@@ -84,6 +84,7 @@ Tracked as [GitHub Issues](https://github.com/TomasGC/Osprey/issues) and the [pr
 - #167 "Do this for all" on restore conflicts runs as a job, with progress, Stop and a History run; before, it froze the screen (96 to 119 s for 500 conflicts on the Galaxy S9+). Tests on both platforms.
 - #172 The output folder and the inputs cannot be changed while a job is waiting or running, and choosing another output folder clears the Trash screen's ticks, report and open tab; before, a Trash job could end on the wrong library and Delete could remove the wrong file. Tests on both platforms, with the real folder pickers.
 - #174 A scan is forgotten when the year, the output folder or the inputs change, and the year cannot be picked while a job is waiting or running; before, Apply could move files into the wrong year or library. Tests on both platforms, on real photos, on the emulator and the Galaxy S9+.
+- #175 History, Settings and the Trash stay on screen while jobs are shown: the job strip takes at most a third of the window or screen and scrolls, keeping the running job in view, and the desktop sidebar's upper part scrolls with the three pinned at its bottom as icons on one row, named for a screen reader. Tests on both platforms at the default 800x600 window, on the emulator and the Galaxy S9+.
 
 ## Open, unscheduled
 
@@ -102,7 +103,7 @@ Each of these has an issue and, where it changes what the user sees, a drawing o
 - #90 Measure the cost of the history store and of the Save turn hash on a phone.
 - #104 Build: move to JDK 25 once a stable detekt accepts it (look again on 2027-01-05).
 - #170 Android: check that a moved file is in the destination folder.
-- #175 Desktop: the job strip hides Settings and Trash in the sidebar.
+- #178 Desktop: History, Settings and Trash can be cut off in a window far below 800x600.
 - #176 Android: two title bars are shown.
 
 ## Known follow-ups, not yet issues
