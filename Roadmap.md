@@ -85,6 +85,7 @@ Tracked as [GitHub Issues](https://github.com/TomasGC/Osprey/issues) and the [pr
 - #172 The output folder and the inputs cannot be changed while a job is waiting or running, and choosing another output folder clears the Trash screen's ticks, report and open tab; before, a Trash job could end on the wrong library and Delete could remove the wrong file. Tests on both platforms, with the real folder pickers.
 - #174 A scan is forgotten when the year, the output folder or the inputs change, and the year cannot be picked while a job is waiting or running; before, Apply could move files into the wrong year or library. Tests on both platforms, on real photos, on the emulator and the Galaxy S9+.
 - #175 History, Settings and the Trash stay on screen while jobs are shown: the job strip takes at most a third of the window or screen and scrolls, keeping the running job in view, and the desktop sidebar's upper part scrolls with the three pinned at its bottom as icons on one row, named for a screen reader. Tests on both platforms at the default 800x600 window, on the emulator and the Galaxy S9+.
+- #176 Android shows one title bar: the manifest theme has no action bar, and both system bars take the app's background, drawn behind, so the dark app keeps dark bars on Samsung phones; the review dialog and the previews stay clear of the bars. Tests on the emulator and the Galaxy S9+, portrait and landscape.
 
 ## Open, unscheduled
 
@@ -104,7 +105,7 @@ Each of these has an issue and, where it changes what the user sees, a drawing o
 - #104 Build: move to JDK 25 once a stable detekt accepts it (look again on 2027-01-05).
 - #170 Android: check that a moved file is in the destination folder.
 - #178 Desktop: History, Settings and Trash can be cut off in a window far below 800x600.
-- #176 Android: two title bars are shown.
+- #181 Android: the Visual Dupes preview leaves too little room for the photo in landscape.
 
 ## Known follow-ups, not yet issues
 
