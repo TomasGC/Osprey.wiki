@@ -157,6 +157,7 @@ sequenceDiagram
 - **The process.** Instrumentation ends with the test and kills the app process.
 - **Picker.** A node can go stale while the picker scrolls; the helper retries the whole find and click.
 - **Compose rule and the picker (#141).** A test holding a Compose test rule could not take a folder grant from the picker: the app drawer did not open. Without the rule the same flow passed; the likely cause is the rule holding the frame clock.
+- **Back on the root activity (#182).** Back on a task's root activity finishes it only when the system calls back, so a test waits for `isFinishing` instead of reading it once. To reproduce a timing failure, repeat the test while `while :; do :; done` loops (three per core) load the emulator.
 
 ## Which tests run where
 
