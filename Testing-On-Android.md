@@ -158,6 +158,7 @@ sequenceDiagram
 - **Picker.** A node can go stale while the picker scrolls; the helper retries the whole find and click.
 - **Compose rule and the picker (#141).** A test holding a Compose test rule could not take a folder grant from the picker: the app drawer did not open. Without the rule the same flow passed; the likely cause is the rule holding the frame clock.
 - **Back on the root activity (#182).** Back on a task's root activity finishes it only when the system calls back, so a test waits for `isFinishing` instead of reading it once. To reproduce a timing failure, repeat the test while `while :; do :; done` loops (three per core) load the emulator.
+- **Picker not opening (#185, not reproduced).** Once on the API 30 emulator the picker was not there after "Add folder": Settings was still in front. 75 class runs and 300 openings did not repeat it, and the cause is unknown. `openPicker` now fails at that step with what is on screen; keep the logcat and look for the `OPEN_DOCUMENT_TREE` start line.
 
 ## Which tests run where
 

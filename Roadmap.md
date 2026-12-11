@@ -87,6 +87,7 @@ Tracked as [GitHub Issues](https://github.com/TomasGC/Osprey/issues) and the [pr
 - #175 History, Settings and the Trash stay on screen while jobs are shown: the job strip takes at most a third of the window or screen and scrolls, keeping the running job in view, and the desktop sidebar's upper part scrolls with the three pinned at its bottom as icons on one row, named for a screen reader. Tests on both platforms at the default 800x600 window, on the emulator and the Galaxy S9+.
 - #176 Android shows one title bar: the manifest theme has no action bar, and both system bars take the app's background, drawn behind, so the dark app keeps dark bars on Samsung phones; the review dialog and the previews stay clear of the bars. Tests on the emulator and the Galaxy S9+, portrait and landscape.
 - #182 Tests: a Back test that failed once on CI now waits for the activity to finish, since Back on the root activity finishes it only when the system calls back; one more Back case is covered.
+- #185 Tests: a folder picker test that failed once could not be made to fail again; the helper now reports a picker that does not open at that step. Cause unknown.
 
 ## Open, unscheduled
 
@@ -108,7 +109,6 @@ Each of these has an issue and, where it changes what the user sees, a drawing o
 - #178 Desktop: History, Settings and Trash can be cut off in a window far below 800x600.
 - #181 Android: the Visual Dupes preview leaves too little room for the photo in landscape.
 - #183 Build: move to Compose Multiplatform 1.13.0.
-- #185 Tests: the folder picker flow failed once on the local emulator.
 
 ## Known follow-ups, not yet issues
 

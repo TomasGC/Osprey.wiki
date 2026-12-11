@@ -11,4 +11,3 @@ What is decided and waiting in the backlog. Each section says what will change f
 - #178 Desktop: History, Settings and Trash can be cut off in a window far below 800x600.
 - #181 Android: the Visual Dupes preview leaves too little room for the photo in landscape.
 - #183 Build: move to Compose Multiplatform 1.13.0.
-- #185 Tests: the folder picker flow failed once on the local emulator.
