@@ -10,3 +10,5 @@ What is decided and waiting in the backlog. Each section says what will change f
 - #170 Android: check that a moved file is in the destination folder.
 - #178 Desktop: History, Settings and Trash can be cut off in a window far below 800x600.
 - #183 Build: move to Compose Multiplatform 1.13.0.
+- #188 Desktop: use a modern folder picker that shows the path.
+- #189 UI/UX: rework both apps to look and feel professional.
