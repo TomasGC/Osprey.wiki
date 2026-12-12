@@ -14,12 +14,14 @@ Finds the same picture saved as different bytes (recompression, re-export, a for
 - Desktop scans several files at once, one per core and four at most (#87), with the same hashes and groups as one at a time. Measured: 190 HEIC photos in 40 s instead of 245 s, about 1.4 GB of memory. Very large photos run fewer at once. With 8K video, memory can go higher. Android scans one at a time.
 - A file that gives no picture is counted in the scan's summary and listed as failed in the History (#87); a missing `ffmpeg` is said. A video of a second or less is compared by its first frame.
 - It is always **review before apply**, per group. The user checks the ones to keep; "Move unchecked" sends the rest to `Trash/<year>/VisualDupes`. At least one file must stay checked, and a group with nothing unchecked moves nothing.
-- A name collision in the Trash gets `__dupN`. A file that vanished since the scan is skipped, not an error.
+- A name collision in the Trash gets `__dupN`. A file that vanished since the scan is skipped, not an error. So is one that is no longer the size the scan saw, for example when another file has taken its name (#181). The size a saved turn left is accepted. Only sizes are compared.
 - A Trash name that differs only by case is a collision too (#132).
 
 ## The screen
 
 A grid of groups with stats chips, a lightbox preview, and burst badges. Video cards show the representative frame with a play badge; on desktop a click opens the file in the system player (no inline playback). On Android the grid wraps to about two columns on its own.
+
+On Android the preview uses the whole window, with the controls beside the photo when it is wider than tall and below it otherwise. Rotating keeps the preview, the turn and the ticks; Back closes only the preview (#181).
 
 ## Notes
 
