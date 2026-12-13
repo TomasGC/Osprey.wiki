@@ -8,6 +8,6 @@ What is decided and waiting in the backlog. Each section says what will change f
 - #90 Measure the history store and the Save turn hash on a phone.
 - #104 Move to JDK 25 once a stable detekt accepts it (look again on 2027-01-05).
 - #170 Android: check that a moved file is in the destination folder.
-- #178 Desktop: History, Settings and Trash can be cut off in a window far below 800x600.
 - #188 Desktop: use a modern folder picker that shows the path.
 - #189 UI/UX: rework both apps to look and feel professional.
+- #192 Scan: say when a file could not be read.

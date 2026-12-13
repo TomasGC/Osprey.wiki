@@ -118,7 +118,7 @@ The package `app.osprey.history` in `:core`; see [[Jobs]] for what the user sees
 - Settings is a screen on both platforms, opened from a cog (sidebar bottom on desktop, drawer on Android); it is the first screen until an output folder is set, and the actions read the output as the library. Until then the sidebar (desktop) and the drawer (Android) show only Settings: the actions, History and Trash are not drawn (#159).
 - History, Settings and Trash (#175) are icons on one row at the bottom of the sidebar and the drawer: History, Settings, then Trash, stacked when the desktop sidebar is collapsed. Each is named for a screen reader, which hears the name alone, not the icon; the desktop shows the name in a tooltip. The desktop sidebar's upper part scrolls, with a scrollbar, and the icons stay at the bottom. The job strip is never taller than a third of the window (`JOB_STRIP_MAX_SHARE`).
 - Dates on Android shows its limit in the UI: Apply is disabled with an inline explanation.
-- A photo that cannot be decoded (ffmpeg missing, a damaged file) shows "Preview unavailable" in its card and in the viewer on both platforms (`FrameState`); a video whose frame cannot be read keeps its play button and no placeholder.
+- A photo that cannot be decoded (ffmpeg missing, a damaged file, a file removed while it loads) shows "Preview unavailable" in its card and in the viewer on both platforms (`FrameState`); a video whose frame cannot be read keeps its play button and no placeholder.
 
 ## CI
 
