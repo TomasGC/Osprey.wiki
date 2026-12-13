@@ -89,6 +89,7 @@ Tracked as [GitHub Issues](https://github.com/TomasGC/Osprey/issues) and the [pr
 - #181 Android previews use the whole window, with the controls beside the photo when it is wider than tall; they survive rotation and Back closes only the preview. On desktop and Android an unsaved turn is dropped on leaving the preview, and "Move unchecked" and Retry leave a file whose size changed. Tests on the emulator and the Galaxy S9+.
 - #182 Tests: a Back test that failed once on CI now waits for the activity to finish, since Back on the root activity finishes it only when the system calls back; one more Back case is covered.
 - #185 Tests: a folder picker test that failed once could not be made to fail again; the helper now reports a picker that does not open at that step. Cause unknown.
+- #183 Compose Multiplatform 1.13.0 with Compose Hot Reload 1.3.0, whose Gradle 10 warnings are gone (detekt's and Kover's remain). The desktop Compose libraries are declared in the version catalog, desktop `material3` moves from 1.9.0 to 1.13.0, and the desktop app ships only its own platform's Skiko libraries (see [[Development Conventions]]).
 
 ## Open, unscheduled
 
@@ -108,7 +109,6 @@ Each of these has an issue and, where it changes what the user sees, a drawing o
 - #104 Build: move to JDK 25 once a stable detekt accepts it (look again on 2027-01-05).
 - #170 Android: check that a moved file is in the destination folder.
 - #178 Desktop: History, Settings and Trash can be cut off in a window far below 800x600.
-- #183 Build: move to Compose Multiplatform 1.13.0.
 - #188 Desktop: use a modern folder picker that shows the path.
 - #189 UI/UX: rework both apps to look and feel professional.
 
