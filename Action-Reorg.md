@@ -11,6 +11,7 @@ Gathers every photo and video from the input folders saved in [[Settings]] into 
 - The output is always scanned too, for misfiled files (a 2016 photo in `2019`). It has no Move / Copy switch, files only move within it, and it is never in the input list. A file nested deeper than `<output>/<year>/` moves up to the year folder.
 - The `Trash` folder is never read, in the inputs or the output.
 - The year comes from the shared [[date resolution|Date Resolution]] in local time (for a video shot in another timezone, the time in its file name). A file with no resolvable date stays where it is and is listed as `UNDATED`.
+- A file that gives no date from inside and whose first bytes cannot be read is listed as `UNREADABLE` (`unreadable=N`) and is neither copied, moved nor compared. The History records it as Failed, "could not be read". Because an unreadable library file is not compared, an input holding a copy of it is added again, under a `__yearN` name.
 - **Per input, Move or Copy:**
   - **Copy** keeps the original.
   - **Move** copies, verifies (size, then a SHA-256 of both read in chunks, so videos are never loaded whole), then deletes the original. A failed verification discards the copy, keeps the original and is reported.
@@ -49,7 +50,7 @@ The copy is written under a temporary `.osprey-part` name and renamed when compl
 
 ## Log lines
 
-`COPY`, `MOVE` or `REFILE` per file (`MOVE WhatsApp/Media/a.jpg -> 2019/a.jpg`), then `DUPLICATE <input> == <library>` (a pair waiting for the dialog), `SKIP`, `UNDATED` and `UNREACHABLE` lines. After apply, a result line `APPLIED copied=.. moved=.. refiled=.. trashed=.. failed=..`.
+`COPY`, `MOVE` or `REFILE` per file (`MOVE WhatsApp/Media/a.jpg -> 2019/a.jpg`), then `DUPLICATE <input> == <library>` (a pair waiting for the dialog), `SKIP`, `UNDATED`, `UNREADABLE` and `UNREACHABLE` lines. After apply, a result line `APPLIED copied=.. moved=.. refiled=.. trashed=.. failed=..`.
 
 ## Checked
 

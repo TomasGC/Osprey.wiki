@@ -22,6 +22,7 @@ A result reads like `Reorg: 375 done, 0 failed (stopped)`.
 - Quit now on the desktop, or killing the Android process, ends the run at once. Nothing is lost (a Move copies, verifies, then deletes the source), and a new scan finds what is left. A cut copy can leave a `<name>.osprey-part` file; it is left alone, and a later run overwrites the same name.
 - The job strip keeps the last five finished jobs; the History (below) keeps runs for 24 hours after they end.
 - A file that fails does not stop the run: it is recorded as failed and the other files are processed.
+- A Dates, Standardize or Reorg scan records each file it cannot read as failed (#192). A retry records a file its scan still cannot read as Failed, "could not be read", not as gone.
 
 ## The History (#79)
 
