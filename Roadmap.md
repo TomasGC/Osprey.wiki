@@ -92,6 +92,7 @@ Tracked as [GitHub Issues](https://github.com/TomasGC/Osprey/issues) and the [pr
 - #183 Compose Multiplatform 1.13.0 with Compose Hot Reload 1.3.0, whose Gradle 10 warnings are gone (detekt's and Kover's remain). The desktop Compose libraries are declared in the version catalog, desktop `material3` moves from 1.9.0 to 1.13.0, and the desktop app ships only its own platform's Skiko libraries (see [[Development Conventions]]).
 - #178 The desktop window cannot be made smaller than 800x600, so History, Settings and the Trash stay whole; on Android, a photo removed while being read no longer crashes the app or fails a scan.
 - #188 The desktop app chooses folders in the system's own dialog, which shows the path and takes a pasted one; it opens at the current folder.
+- #192 A Dates, Standardize or Reorg scan says when a file cannot be read and plans nothing for it; on Android a file removed before Apply fails only that file.
 
 ## Open, unscheduled
 
@@ -111,7 +112,9 @@ Each of these has an issue and, where it changes what the user sees, a drawing o
 - #104 Build: move to JDK 25 once a stable detekt accepts it (look again on 2027-01-05).
 - #170 Android: check that a moved file is in the destination folder.
 - #189 UI/UX: rework both apps to look and feel professional.
-- #192 Scan: say when a file could not be read.
+- #194 Dates, Standardize and Reorg: say when ffprobe is missing.
+- #195 Dedupe and Reorg: a file that cannot be hashed stops the whole scan.
+- #196 Share the app controllers duplicated between desktop and Android.
 
 ## Known follow-ups, not yet issues
 
