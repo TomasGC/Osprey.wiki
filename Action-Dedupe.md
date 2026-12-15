@@ -12,10 +12,11 @@ Finds byte-identical duplicates and sets all but one of each group aside in the 
 - A name in the Trash that differs only by case is taken too (#132). A `trash` folder in another case is used as the Trash.
 - Only files directly in the year folder are considered; subfolders are never touched.
 - The Trash folder is created only if there is something to move, so a run with no duplicates leaves no clutter.
+- A file that cannot be read to be compared (a damaged sector, a locked file, one removed meanwhile) is listed as `UNREADABLE` (`unreadable=N`), never moved to the Trash and never kept in place of another; the other files of its size are still compared. The History records it as Failed, "could not be read" (#195).
 
 ## Log lines
 
-`TRASH b.jpg  (dup of a.jpg)`.
+`TRASH b.jpg  (dup of a.jpg)`, then `UNREADABLE c.jpg` for a file that could not be read.
 
 ## Notes
 
