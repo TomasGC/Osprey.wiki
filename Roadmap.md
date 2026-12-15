@@ -96,6 +96,7 @@ Tracked as [GitHub Issues](https://github.com/TomasGC/Osprey/issues) and the [pr
 - #196 The controllers both apps used to copy (Trash, Reorg, the simple actions, Trash retry, Visual Dupes) exist once, in a shared :controllers module; the apps behave as before. Gate green, API 30 emulator 290 passed, desktop tried in the real window. Not covered: the phone.
 - #199 The TODO scan and ktlint cover every module (`:core`, `:controllers`, `:desktop`, `:app`), not only `app/src`: Push-CI passes `source-dirs` to Condor v2.2.0 (Condor#48). The scan found no TODO. ktlint stays non-blocking and reports on changed lines.
 - #195 A Dedupe or Reorg scan lists a file that cannot be read to be compared as unreadable and goes on; nothing is planned for it, and the History records it as failed.
+- #203 Android has tests that run a Dedupe and a Reorg scan with a document removed during the scan; the file is listed as unreadable and the scan goes on.
 
 ## Open, unscheduled
 
@@ -117,7 +118,6 @@ Each of these has an issue and, where it changes what the user sees, a drawing o
 - #189 UI/UX: rework both apps to look and feel professional.
 - #194 Dates, Standardize and Reorg: say when ffprobe is missing.
 - #202 Dedupe: hashing reads each whole file into memory.
-- #203 Android: test a Dedupe and a Reorg scan with a file removed during the scan.
 
 ## Known follow-ups, not yet issues
 
