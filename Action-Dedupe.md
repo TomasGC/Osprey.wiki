@@ -6,7 +6,7 @@ Finds byte-identical duplicates and sets all but one of each group aside in the 
 
 ## What it does
 
-- Groups the year folder's files by size first (cheap), then by content hash only within same-size groups (expensive).
+- Groups the year folder's files by size first (cheap), then by content hash only within same-size groups (expensive). The hash is a SHA-256 read in chunks, the one Reorg uses, so a file is never loaded whole into memory, however large (#202). Two files are duplicates exactly when their bytes are equal.
 - In each group the file with the shortest name is kept; ties are broken alphabetically, case-insensitively. Every other file moves to `Trash/<year>/Dedupe`.
 - A name already taken in that Trash folder gets a `__dupN` suffix; nothing is overwritten.
 - A name in the Trash that differs only by case is taken too (#132). A `trash` folder in another case is used as the Trash.

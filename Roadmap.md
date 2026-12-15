@@ -97,6 +97,7 @@ Tracked as [GitHub Issues](https://github.com/TomasGC/Osprey/issues) and the [pr
 - #199 The TODO scan and ktlint cover every module (`:core`, `:controllers`, `:desktop`, `:app`), not only `app/src`: Push-CI passes `source-dirs` to Condor v2.2.0 (Condor#48). The scan found no TODO. ktlint stays non-blocking and reports on changed lines.
 - #195 A Dedupe or Reorg scan lists a file that cannot be read to be compared as unreadable and goes on; nothing is planned for it, and the History records it as failed.
 - #203 Android has tests that run a Dedupe and a Reorg scan with a document removed during the scan; the file is listed as unreadable and the scan goes on.
+- #202 Dedupe compares content in chunks (SHA-256, the hash Reorg uses) instead of loading each file whole. Two identical 600 MB files, which ran the desktop planner out of memory with a 256 MB heap, are now planned as duplicates; every plan is the same as before, including for a file that cannot be read (#195). Gate green, instrumented suite 292 passed on the API 30 emulator and on a Galaxy S9+. Not covered: the desktop window (the proof ran the real planner on the real desktop file system), and speed on a large library (not measured).
 
 ## Open, unscheduled
 
@@ -117,7 +118,6 @@ Each of these has an issue and, where it changes what the user sees, a drawing o
 - #170 Android: check that a moved file is in the destination folder.
 - #189 UI/UX: rework both apps to look and feel professional.
 - #194 Dates, Standardize and Reorg: say when ffprobe is missing.
-- #202 Dedupe: hashing reads each whole file into memory.
 
 ## Known follow-ups, not yet issues
 

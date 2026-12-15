@@ -10,4 +10,3 @@ What is decided and waiting in the backlog. Each section says what will change f
 - #170 Android: check that a moved file is in the destination folder.
 - #189 UI/UX: rework both apps to look and feel professional.
 - #194 Dates, Standardize and Reorg: say when ffprobe is missing.
-- #202 Dedupe: hashing reads each whole file into memory.
