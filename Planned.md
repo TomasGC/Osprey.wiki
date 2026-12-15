@@ -11,4 +11,3 @@ What is decided and waiting in the backlog. Each section says what will change f
 - #189 UI/UX: rework both apps to look and feel professional.
 - #194 Dates, Standardize and Reorg: say when ffprobe is missing.
 - #195 Dedupe and Reorg: a file that cannot be hashed stops the whole scan.
-- #196 Share the app controllers duplicated between desktop and Android.

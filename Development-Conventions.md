@@ -10,7 +10,7 @@
 
 ## Module naming
 
-`:core`, `:desktop`, `:app`: not `:android`. Condor's shared APK-build workflow hardcodes `app/` output paths, so the Android module has to be named `:app`. The coverage report paths are inputs since Condor#27 (see below).
+`:core`, `:controllers`, `:desktop`, `:app`: not `:android`. Condor's shared APK-build workflow hardcodes `app/` output paths, so the Android module has to be named `:app`. The coverage report paths are inputs since Condor#27 (see below).
 
 ## Code style
 
@@ -34,7 +34,7 @@ Every library and tool stays on its latest stable version, major versions includ
 
 ## Testing
 
-- `:core` has `test`, `integrationMock` and `integrationReal` suites; `:desktop` has the same three; `:app` has `testDebugUnitTest`. `:app-instrumented` holds the Android instrumented tests (Compose test rule and real touch input, pinch included), and `:desktop:e2e` runs the real desktop app headless on a temp library; end-to-end runs are never part of the coverage figure. In CI each environment is its own check, declared in `push-ci.yml` as `app-environments` (Condor#23, #64): `E2E (android)` runs `:app-instrumented:connectedDebugAndroidTest` on the emulator in two shards, `E2E (windows)` and `E2E (linux)` run `:desktop:e2e`; each shows its passed, failed and skipped tests.
+- `:core` has `test`, `integrationMock` and `integrationReal` suites; `:controllers` has `test` (the controller tests, on the in-memory fakes; its test fixtures `immediateJobQueue` and `HeldDispatcher` are shared with `:app` and `:desktop`); `:desktop` has the same three as `:core`; `:app` has `testDebugUnitTest`. `:app-instrumented` holds the Android instrumented tests (Compose test rule and real touch input, pinch included), and `:desktop:e2e` runs the real desktop app headless on a temp library; end-to-end runs are never part of the coverage figure. In CI each environment is its own check, declared in `push-ci.yml` as `app-environments` (Condor#23, #64): `E2E (android)` runs `:app-instrumented:connectedDebugAndroidTest` on the emulator in two shards, `E2E (windows)` and `E2E (linux)` run `:desktop:e2e`; each shows its passed, failed and skipped tests.
 - Every `:core` planner is tested against the in-memory fakes, never the real implementations.
 - Real file-system and media behavior is covered by `:desktop`'s own real tier and by manual checks on the Android emulator.
 - **Every action over real files (#79).** `:desktop:integrationMock` runs each action through its real controller, a real job queue, real temp folders and a history on disk (`ActionHarness`), with only the media reader stubbed, and reads the history back as a new launch would; `:desktop:integrationReal` sees the same harness. `:desktop:e2e` can start the app's pieces as a process of its own (`KilledMidRun`, given the e2e classpath through the `osprey.e2e.classpath` property) and kill it, to prove what a crash leaves on disk.
@@ -111,10 +111,11 @@ Kover measures line and branch coverage. Two numbers matter, and they are enforc
 |--------|----------|-------------|
 | `:core` | 100% lines (2649/2649), 100% branches (1743/1743) | `:core:koverVerify`: two rules at 100, no exclusions. A new decision in `:core` needs the test that asserts it, or the build fails. |
 | `:desktop` | Counted in the merged figure only, outside its Compose screens (its classes share packages with `:core` there, so no exact figure of its own) | The merged threshold below. No rule of its own. |
-| `:app` | Counted in the merged figure only, outside its Compose screens | The merged threshold below. The controllers, the app state and the settings codec are tested on the JVM; what is left is device-only (see below). |
+| `:controllers` | Counted in the merged figure only | The merged threshold below. No rule of its own: the 100% rule is `:core`'s. |
+| `:app` | Counted in the merged figure only, outside its Compose screens | The merged threshold below. The app state and the settings codec are tested on the JVM; what is left is device-only (see below). |
 | Merged | 89% (3955/4458) measured locally after #87 (3509/3996 after #91, 3319/3764 after #93, 3394/3873 after #79; the CI runner matches locally) | `coverage-threshold: 75` in `push-ci.yml`, line coverage only. The runner installs ffmpeg (`.github/tools/ffmpeg.sh`, named in `.github/condor.yml`), so the ffmpeg-based reader tests run there as they do locally. Raise the threshold as glue gets tests. |
 
-How it is wired: Kover 0.9 keeps the name `debug` for the Android variant, which holds neither `:core` nor `:desktop`, so the three modules each declare a `merged` variant (`:core` and `:desktop` add their `jvm` variant, `:app` adds `debug` and the dependencies' `jvm`). `push-ci.yml` names that report to Condor's coverage job: `coverage-report-tasks: '["koverXmlReportMerged", "koverHtmlReportMerged"]'` and `coverage-xml-path: app/build/reports/kover/reportMerged.xml` (Condor#27, #99). Kover writes `reportMerged.xml` and `htmlMerged/` itself; the old bridge that disguised the merged report as `reportDebug.xml` is gone, and so is the Android-only `reportDebugOnly.xml`. `koverXmlReportMerged` depends on `:core:koverVerify` (`app/build.gradle.kts`), so the `:core` rule is enforced in CI without a change to Condor (`pre-test-command` is not an option: it is also passed to every tier job); a Gradle dry run lists it before the report task. A bad value stops the first job with the input and the rule, and a missing report names the path and the XML files found next to it. The merged report holds `:app` plus `:core` and `:desktop`. Read its line total after any Kover or Android Gradle Plugin update: a report that lost a module still builds and only the threshold notices (#93: 47% instead of 88%).
+How it is wired: Kover 0.9 keeps the name `debug` for the Android variant, which holds neither `:core` nor `:desktop`, so the four modules each declare a `merged` variant (`:core`, `:controllers` and `:desktop` add their `jvm` variant, `:app` adds `debug` and the dependencies' `jvm`). `push-ci.yml` names that report to Condor's coverage job: `coverage-report-tasks: '["koverXmlReportMerged", "koverHtmlReportMerged"]'` and `coverage-xml-path: app/build/reports/kover/reportMerged.xml` (Condor#27, #99). Kover writes `reportMerged.xml` and `htmlMerged/` itself; the old bridge that disguised the merged report as `reportDebug.xml` is gone, and so is the Android-only `reportDebugOnly.xml`. `koverXmlReportMerged` depends on `:core:koverVerify` (`app/build.gradle.kts`), so the `:core` rule is enforced in CI without a change to Condor (`pre-test-command` is not an option: it is also passed to every tier job); a Gradle dry run lists it before the report task. A bad value stops the first job with the input and the rule, and a missing report names the path and the XML files found next to it. The merged report holds `:app` plus `:core`, `:controllers` and `:desktop`. Read its line total after any Kover or Android Gradle Plugin update: a report that lost a module still builds and only the threshold notices (#93: 47% instead of 88%).
 
 ```mermaid
 flowchart LR
@@ -164,12 +165,12 @@ Instrumented Compose tests wait for the photo node (its content description), ne
 Run before every commit, and it must be fully green:
 
 ```
-./gradlew build detekt :core:test :core:integrationMock :core:integrationReal \
+./gradlew build detekt :core:test :controllers:test :core:integrationMock :core:integrationReal \
   :app:testDebugUnitTest :desktop:test :desktop:integrationMock :desktop:integrationReal :desktop:e2e \
   :core:koverVerify koverXmlReportMerged :app-instrumented:assembleDebug
 ```
 
-`detekt` runs on `:app`, `:app-instrumented`, `:core`, `:desktop` and the root project's scripts (#107); Condor's Kotlin Quality job runs the same `./gradlew detekt`.
+`detekt` runs on `:app`, `:app-instrumented`, `:controllers`, `:core`, `:desktop` and the root project's scripts (#107); Condor's Kotlin Quality job runs the same `./gradlew detekt`. Condor's ktlint and TODO scan read only `app/src` (Condor#48), so they miss `:core`, `:controllers` and `:desktop`; detekt covers those.
 
 On Windows, if it runs in the background, redirect its output to a file rather than piping it, or a detached Gradle daemon can hold the pipe open.
 

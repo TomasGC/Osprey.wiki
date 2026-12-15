@@ -36,4 +36,4 @@ Every job, and every Save turn, is kept as a run: the action, when it was queued
 
 ## Where it lives
 
-See [[Architecture]]: `JobQueue` and `JobControl` in `:core`, the controllers of each platform, and the Android `JobService`. How the numbers behind it are tested: [[Development Conventions]].
+See [[Architecture]]: `JobQueue` and `JobControl` in `:core`, the shared controllers, and the Android `JobService`. How the numbers behind it are tested: [[Development Conventions]].

@@ -93,6 +93,7 @@ Tracked as [GitHub Issues](https://github.com/TomasGC/Osprey/issues) and the [pr
 - #178 The desktop window cannot be made smaller than 800x600, so History, Settings and the Trash stay whole; on Android, a photo removed while being read no longer crashes the app or fails a scan.
 - #188 The desktop app chooses folders in the system's own dialog, which shows the path and takes a pasted one; it opens at the current folder.
 - #192 A Dates, Standardize or Reorg scan says when a file cannot be read and plans nothing for it; on Android a file removed before Apply fails only that file.
+- #196 The controllers both apps used to copy (Trash, Reorg, the simple actions, Trash retry, Visual Dupes) exist once, in a shared :controllers module; the apps behave as before. Gate green, API 30 emulator 290 passed, desktop tried in the real window. Not covered: the phone.
 
 ## Open, unscheduled
 
@@ -114,7 +115,6 @@ Each of these has an issue and, where it changes what the user sees, a drawing o
 - #189 UI/UX: rework both apps to look and feel professional.
 - #194 Dates, Standardize and Reorg: say when ffprobe is missing.
 - #195 Dedupe and Reorg: a file that cannot be hashed stops the whole scan.
-- #196 Share the app controllers duplicated between desktop and Android.
 
 ## Known follow-ups, not yet issues
 
