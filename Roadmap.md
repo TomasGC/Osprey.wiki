@@ -94,6 +94,7 @@ Tracked as [GitHub Issues](https://github.com/TomasGC/Osprey/issues) and the [pr
 - #188 The desktop app chooses folders in the system's own dialog, which shows the path and takes a pasted one; it opens at the current folder.
 - #192 A Dates, Standardize or Reorg scan says when a file cannot be read and plans nothing for it; on Android a file removed before Apply fails only that file.
 - #196 The controllers both apps used to copy (Trash, Reorg, the simple actions, Trash retry, Visual Dupes) exist once, in a shared :controllers module; the apps behave as before. Gate green, API 30 emulator 290 passed, desktop tried in the real window. Not covered: the phone.
+- #199 The TODO scan and ktlint cover every module (`:core`, `:controllers`, `:desktop`, `:app`), not only `app/src`: Push-CI passes `source-dirs` to Condor v2.2.0 (Condor#48). The scan found no TODO. ktlint stays non-blocking and reports on changed lines.
 
 ## Open, unscheduled
 

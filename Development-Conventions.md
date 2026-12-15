@@ -170,7 +170,7 @@ Run before every commit, and it must be fully green:
   :core:koverVerify koverXmlReportMerged :app-instrumented:assembleDebug
 ```
 
-`detekt` runs on `:app`, `:app-instrumented`, `:controllers`, `:core`, `:desktop` and the root project's scripts (#107); Condor's Kotlin Quality job runs the same `./gradlew detekt`. Condor's ktlint and TODO scan read only `app/src` (Condor#48), so they miss `:core`, `:controllers` and `:desktop`; detekt covers those.
+`detekt` runs on `:app`, `:app-instrumented`, `:controllers`, `:core`, `:desktop` and the root project's scripts (#107); Condor's Kotlin Quality job runs the same `./gradlew detekt`. Condor's ktlint and TODO scan read the folders named by `source-dirs` in `push-ci.yml` (Condor#48, v2.2.0, #199): `core/src controllers/src desktop/src app/src`. ktlint has no `.editorconfig` here and is non-blocking (it comments on changed lines only): it reported 523 findings over the four folders when first run, mostly argument-list-wrapping and import-ordering.
 
 On Windows, if it runs in the background, redirect its output to a file rather than piping it, or a detached Gradle daemon can hold the pipe open.
 
