@@ -9,4 +9,3 @@ What is decided and waiting in the backlog. Each section says what will change f
 - #104 Move to JDK 25 once a stable detekt accepts it (look again on 2027-01-05).
 - #170 Android: check that a moved file is in the destination folder.
 - #189 UI/UX: rework both apps to look and feel professional.
-- #209 Check how an unreadable photo EXIF and a failing Android video probe are dated.

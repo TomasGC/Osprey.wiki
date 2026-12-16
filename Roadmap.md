@@ -100,6 +100,7 @@ Tracked as [GitHub Issues](https://github.com/TomasGC/Osprey/issues) and the [pr
 - #202 Dedupe compares content in chunks (SHA-256, the hash Reorg uses) instead of loading each file whole. Two identical 600 MB files, which ran the desktop planner out of memory with a 256 MB heap, are now planned as duplicates; every plan is the same as before, including for a file that cannot be read (#195). Gate green, instrumented suite 292 passed on the API 30 emulator and on a Galaxy S9+. Not covered: the desktop window (the proof ran the real planner on the real desktop file system), and speed on a large library (not measured).
 - #206 Photos are no longer loaded whole where only a part or a chunk is needed: a HEIC or PNG turn checks the size before reading, Android restores a safety copy in chunks, and desktop reads only a HEIC's `meta` box for its rotation, saying so in the large preview when it cannot. Gate green, instrumented suite 293 passed on the API 30 emulator, then 294 on an Android 10 phone, its real-photo tests included.
 - #194 A Dates, Standardize or Reorg scan says when `ffprobe` is missing or cannot read a video, and leaves that video alone instead of dating it from its name.
+- #209 A damaged photo, or a damaged video on Android, is listed as unreadable and left alone instead of being dated from its name; both apps now read a photo's capture date with the same function.
 
 ## Open, unscheduled
 
@@ -119,7 +120,6 @@ Each of these has an issue and, where it changes what the user sees, a drawing o
 - #104 Build: move to JDK 25 once a stable detekt accepts it (look again on 2027-01-05).
 - #170 Android: check that a moved file is in the destination folder.
 - #189 UI/UX: rework both apps to look and feel professional.
-- #209 Check how an unreadable photo EXIF and a failing Android video probe are dated.
 
 ## Known follow-ups, not yet issues
 
