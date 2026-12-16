@@ -16,7 +16,15 @@ If none works, the file is undated: actions leave it where it is and list it, ra
 
 - A date before 1970 is treated as missing. An unset camera clock leaves an EXIF date with year 0, and an MP4 with no creation time reports its 1904 epoch; neither is a real capture date.
 - Dates carry no timezone, because EXIF and file names do not. Only the video container is converted (UTC to local) so it is comparable with the others. The year used by Reorg is the local one, so the machine's zone decides a 31 December night.
-- The file name is a fallback only for a file that was read and holds no date. If a video's date could not be read, or the tool that reads it is missing, the file is not dated at all (#194).
+- The file name is a fallback only for a file that was read and holds no date. If the date inside could not be read, or the tool that reads it is missing, the file is not dated at all (#194, #209).
+
+## When the date cannot be read
+
+- A photo, on both platforms: it cannot be opened or parsed, or it ends too soon, or its EXIF is damaged and no capture date comes out of it. The date of the last edit is not used then. Errors outside the EXIF, such as a bad colour profile, do not count.
+- A video on desktop: `ffprobe` cannot read it.
+- A video on Android: the file is refused or has no picture track. A refused AVI counts as holding no date, because Android refuses some healthy ones.
+
+Such a file is listed as `UNREADABLE` and nothing is planned for it.
 
 ## A video shot in another timezone
 

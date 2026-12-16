@@ -13,6 +13,7 @@ Gathers every photo and video from the input folders saved in [[Settings]] into 
 - The year comes from the shared [[date resolution|Date Resolution]] in local time (for a video shot in another timezone, the time in its file name). A file with no resolvable date stays where it is and is listed as `UNDATED`.
 - A file that gives no date from inside and whose first bytes cannot be read is listed as `UNREADABLE` (`unreadable=N`) and is neither copied, moved nor compared. The History records it as Failed, "could not be read". Because an unreadable library file is not compared, an input holding a copy of it is added again, under a `__yearN` name when the names match.
 - A video whose date cannot be read is neither copied, moved nor compared: `NO FFPROBE name` when `ffprobe` cannot be found, `UNREADABLE` when it cannot read that video (#194). A library video left out this way is not compared either.
+- A damaged photo or video is listed as `UNREADABLE` too (#209, see [[date resolution|Date Resolution]]). A damaged library file is not compared either.
 - The same listing applies to a file that gives a date but whose content cannot be read to be compared (a damaged sector further in, #195): an input file is not planned; a library file is listed once, matches nothing and its refile is not planned. Only a file that an input file's size reaches is found this way, since the library is hashed only when a size matches.
 - **Per input, Move or Copy:**
   - **Copy** keeps the original.
