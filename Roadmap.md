@@ -119,6 +119,7 @@ Each of these has an issue and, where it changes what the user sees, a drawing o
 - #104 Build: move to JDK 25 once a stable detekt accepts it (look again on 2027-01-05).
 - #170 Android: check that a moved file is in the destination folder.
 - #189 UI/UX: rework both apps to look and feel professional.
+- #209 Check how an unreadable photo EXIF and a failing Android video probe are dated.
 
 ## Known follow-ups, not yet issues
 
