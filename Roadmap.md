@@ -98,6 +98,7 @@ Tracked as [GitHub Issues](https://github.com/TomasGC/Osprey/issues) and the [pr
 - #195 A Dedupe or Reorg scan lists a file that cannot be read to be compared as unreadable and goes on; nothing is planned for it, and the History records it as failed.
 - #203 Android has tests that run a Dedupe and a Reorg scan with a document removed during the scan; the file is listed as unreadable and the scan goes on.
 - #202 Dedupe compares content in chunks (SHA-256, the hash Reorg uses) instead of loading each file whole. Two identical 600 MB files, which ran the desktop planner out of memory with a 256 MB heap, are now planned as duplicates; every plan is the same as before, including for a file that cannot be read (#195). Gate green, instrumented suite 292 passed on the API 30 emulator and on a Galaxy S9+. Not covered: the desktop window (the proof ran the real planner on the real desktop file system), and speed on a large library (not measured).
+- #206 Photos are no longer loaded whole where only a part or a chunk is needed: a HEIC or PNG turn checks the size before reading, Android restores a safety copy in chunks, and desktop reads only a HEIC's `meta` box for its rotation, saying so in the large preview when it cannot. Gate green, instrumented suite 293 passed on the API 30 emulator; not run on a phone.
 
 ## Open, unscheduled
 
