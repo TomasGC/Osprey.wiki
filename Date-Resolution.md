@@ -16,6 +16,7 @@ If none works, the file is undated: actions leave it where it is and list it, ra
 
 - A date before 1970 is treated as missing. An unset camera clock leaves an EXIF date with year 0, and an MP4 with no creation time reports its 1904 epoch; neither is a real capture date.
 - Dates carry no timezone, because EXIF and file names do not. Only the video container is converted (UTC to local) so it is comparable with the others. The year used by Reorg is the local one, so the machine's zone decides a 31 December night.
+- The file name is a fallback only for a file that was read and holds no date. If a video's date could not be read, or the tool that reads it is missing, the file is not dated at all (#194).
 
 ## A video shot in another timezone
 

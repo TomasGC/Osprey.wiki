@@ -45,7 +45,7 @@ How a capture date is decided, shared by Dates, Standardize and Reorg: [[Date Re
 
 ## Platforms
 
-- **Desktop** (Windows/Unix): all actions. Needs `ffmpeg` and `ffprobe` on the path to read video dates and frames; without them video dates and frames are skipped instead of failing. Dates sets the Created time on Windows only, the modified time elsewhere. The output and input folders are remembered between runs: see [[Settings]].
+- **Desktop** (Windows/Unix): all actions. Needs `ffmpeg` and `ffprobe` on the path to read video dates and frames; without `ffprobe`, Dates, Standardize and Reorg leave videos out and say so; without `ffmpeg`, video frames cannot be compared. Dates sets the Created time on Windows only, the modified time elsewhere. The output and input folders are remembered between runs: see [[Settings]].
 - **Android** (API 26+): all actions through the Storage Access Framework, with every folder picked through the system picker (see [[Settings]]). **Dates is scan-only** there. See [[Android Platform]].
 
 ## Planned
