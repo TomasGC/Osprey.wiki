@@ -4,7 +4,7 @@ One rule decides a file's capture date, shared by [[Dates|Action Dates]], [[Stan
 
 ## Priority order
 
-1. **EXIF** capture date, for images.
+1. **EXIF** capture date, for images (JPEG, PNG, HEIC and HEIF, and since #62 WebP, AVIF and TIFF).
 2. **Video container** creation time, for videos. This is UTC, so it is converted to local time first (one exception, below).
 3. A **date parsed from the file name** (for example `IMG_20160828_193034.jpg`).
 
