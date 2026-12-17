@@ -101,6 +101,7 @@ Tracked as [GitHub Issues](https://github.com/TomasGC/Osprey/issues) and the [pr
 - #206 Photos are no longer loaded whole where only a part or a chunk is needed: a HEIC or PNG turn checks the size before reading, Android restores a safety copy in chunks, and desktop reads only a HEIC's `meta` box for its rotation, saying so in the large preview when it cannot. Gate green, instrumented suite 293 passed on the API 30 emulator, then 294 on an Android 10 phone, its real-photo tests included.
 - #194 A Dates, Standardize or Reorg scan says when `ffprobe` is missing or cannot read a video, and leaves that video alone instead of dating it from its name.
 - #209 A damaged photo, or a damaged video on Android, is listed as unreadable and left alone instead of being dated from its name; both apps now read a photo's capture date with the same function.
+- #212 A photo whose capture date is not a date (an unset camera clock) is dated from its name instead of from the date of its last edit; the Android HEIC reading has a test with the Exif after the picture data.
 
 ## Open, unscheduled
 
