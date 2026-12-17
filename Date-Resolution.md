@@ -20,7 +20,7 @@ If none works, the file is undated: actions leave it where it is and list it, ra
 
 ## When the date cannot be read
 
-- A photo, on both platforms: it cannot be opened or parsed, or it ends too soon, or its EXIF is damaged and no capture date comes out of it. The date of the last edit is not used then. Errors outside the EXIF, such as a bad colour profile, do not count.
+- A photo, on both platforms: it cannot be opened or parsed, or it ends too soon, or its EXIF is damaged and no capture date comes out of it. Since #62 that covers a WebP that ends too soon and an AVIF whose boxes end before their declared size (its parser reports nothing, so the boxes are walked); the same is true of a TIFF. The date of the last edit is not used then. Errors outside the EXIF, such as a bad colour profile, do not count.
 - A video on desktop: `ffprobe` cannot read it.
 - A video on Android: the file is refused or has no picture track. A refused AVI counts as holding no date, because Android refuses some healthy ones.
 
