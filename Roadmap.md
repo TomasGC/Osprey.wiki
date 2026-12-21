@@ -102,10 +102,10 @@ Tracked as [GitHub Issues](https://github.com/TomasGC/Osprey/issues) and the [pr
 - #194 A Dates, Standardize or Reorg scan says when `ffprobe` is missing or cannot read a video, and leaves that video alone instead of dating it from its name.
 - #209 A damaged photo, or a damaged video on Android, is listed as unreadable and left alone instead of being dated from its name; both apps now read a photo's capture date with the same function.
 - #212 A photo whose capture date is not a date (an unset camera clock) is dated from its name instead of from the date of its last edit; the Android HEIC reading has a test with the Exif after the picture data.
+- #62 WebP, AVIF and TIFF photos are recognised by Reorg, Standardize and Visual Dupes, dated from their EXIF, and decoded on both platforms where the device can; a damaged one is listed as unreadable.
 
 ## Open, unscheduled
 
-- **#62 Recognise more image types** (`.webp`, `.avif`, `.tiff`; `.heif` came with #71), unscheduled.
 
 ## Closed, won't do
 
