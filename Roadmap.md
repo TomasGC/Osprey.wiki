@@ -106,6 +106,7 @@ Tracked as [GitHub Issues](https://github.com/TomasGC/Osprey/issues) and the [pr
 
 ## Open, unscheduled
 
+- Nothing.
 
 ## Closed, won't do
 
