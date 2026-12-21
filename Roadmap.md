@@ -103,6 +103,7 @@ Tracked as [GitHub Issues](https://github.com/TomasGC/Osprey/issues) and the [pr
 - #209 A damaged photo, or a damaged video on Android, is listed as unreadable and left alone instead of being dated from its name; both apps now read a photo's capture date with the same function.
 - #212 A photo whose capture date is not a date (an unset camera clock) is dated from its name instead of from the date of its last edit; the Android HEIC reading has a test with the Exif after the picture data.
 - #62 WebP, AVIF and TIFF photos are recognised by Reorg, Standardize and Visual Dupes, dated from their EXIF, and decoded on both platforms where the device can; a damaged one is listed as unreadable.
+- #170 Android: a move checks that the file is in the destination folder itself, where the storage can give its path; otherwise that file fails and stays where it landed.
 
 ## Open, unscheduled
 
@@ -120,11 +121,11 @@ Each of these has an issue and, where it changes what the user sees, a drawing o
 - #88 Check Samsung Gallery's Revert and saving on cloud and SD-card folders.
 - #90 Measure the cost of the history store and of the Save turn hash on a phone.
 - #104 Build: move to JDK 25 once a stable detekt accepts it (look again on 2027-01-05).
-- #170 Android: check that a moved file is in the destination folder.
 - #189 UI/UX: rework both apps to look and feel professional.
 
 ## Known follow-ups, not yet issues
 
+- Time the #170 move check on the S9+ at 100, 500 and 1,000 files, and try it on a real SD card, once the phone is back.
 - Nothing but the Trash screen ever deletes.
 - A headless Compose test in `:desktop` that waits for a state that never arrives now fails after the time limit (#89, see [[Development Conventions]]) instead of hanging the run. Still write such a test as `waitForIdle()` then assert, and wait for async work on plain state (a `StateFlow`) instead of polling the screen (`SaveProgressTest`, #74): a red run is much faster that way.
 - A turn that fails to save after the viewer was closed, on a photo the user never opens again, is listed in the History as a failed Save turn (#79), besides the message kept per photo and shown when that photo is opened (#74).
