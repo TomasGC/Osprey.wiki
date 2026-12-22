@@ -7,6 +7,7 @@
 - [[Trash screen|Trash Screen]]
 - [[Date Resolution]]
 - [[Jobs]]
+- [[UI design|UI Design]]
 - [[Android Platform]]
 
 **Actions**
