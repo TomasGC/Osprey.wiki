@@ -15,7 +15,7 @@ Mockups below are synthetic (no file or name from the private test sets). They a
 
 One shared theme source, read by both apps: a light scheme, a dark scheme, shapes and a type scale. A screen never writes a colour, a corner radius or a font size of its own; it reads the theme. It follows the system light or dark setting. The source is one folder both apps compile (no new module and no new dependency); both apps already use Material 3 and the package is the same on both. Checked on a throwaway copy: it builds on desktop and on Android (#189).
 
-Delivered by: the theme issue.
+Delivered by: #217.
 
 ### Colours
 
@@ -64,7 +64,7 @@ The sidebar groups them, in this order: **Bring in** (Import, Merge), **Remove c
 
 The French explanations are written (in the mockups) and move into the translation files with the translation issue.
 
-Delivered by: the names issue.
+Delivered by: #219.
 
 ## Languages
 
@@ -78,7 +78,7 @@ English and French at first, more later. One text file per language in `:core`, 
 
 The language is switched in **Settings**, with two flags at the top right and no text: the UK flag for English, the French flag for French. Each flag has an accessible name ("English", "Français"). The change applies at once, even while a job runs, since it changes no folder. Flags are image files in the repo, because Windows draws no flag emoji. A first run follows the system language if it is English or French, and English otherwise.
 
-Delivered by: the translation issue.
+Delivered by: #218.
 
 ## Screens
 
@@ -149,6 +149,23 @@ Agreed in #189 (everything else on this page is looks and wording):
 7. A History shortcut in the Android app bar, next to the drawer entry.
 8. Moving files to the Trash is amber; red is for permanent delete only.
 9. The desktop and Android language is chosen from the system language on the first run.
+10. An About block at the bottom of Settings: version, licence, third-party licences and links (#228).
+11. Sizes, counts and dates follow the app language, not the machine's (#218).
+12. Every failure message says what happened and what to do next (#221, #223).
+13. The desktop window remembers its size and position (#220).
+
+## Accessibility
+
+Every screen meets these rules, checked in the tests of the issue that builds it:
+
+- Status is never shown by colour alone: each state also has an icon or a word.
+- Text scales: Android at the largest system font size, desktop at 150 and 200 percent, with no clipped or overlapping text.
+- Screen-reader order follows the reading order, every control has a name, and the desktop Tab order follows the screen.
+- The system "remove animations" setting is respected.
+
+## Issues
+
+Theme #217, translation #218, names #219, sidebar and job bar #220, action screens #221, Look-alikes and keep dialog #222, Trash, History and Settings #223, Android portrait and touch targets #224, app icon #225, packaging bug #226, how-to page #227, About #228, screenshot tests #229, notifications check #230.
 
 ## What stays as it is
 
