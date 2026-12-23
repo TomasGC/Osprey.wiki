@@ -15,7 +15,7 @@ Mockups below are synthetic (no file or name from the private test sets). They a
 
 One shared theme source, read by both apps: a light scheme, a dark scheme, shapes and a type scale. A screen never writes a colour, a corner radius or a font size of its own; it reads the theme. It follows the system light or dark setting. The source is one folder both apps compile (no new module and no new dependency); both apps already use Material 3 and the package is the same on both. Checked on a throwaway copy: it builds on desktop and on Android (#189).
 
-Delivered by: #217.
+Built in #217: the folder `theme/src/main/kotlin/app/osprey/theme/`, compiled into both apps.
 
 ### Colours
 
@@ -35,16 +35,19 @@ The brand is **Bleu Canard `#048B9A`**. It is used where no text sits on it (pro
 | Amber (move to Trash) | `#FFB870` on `#3A1F00` | `#9A4A00` on `#FFFFFF` |
 | Success | `#7FDC9A` | `#1B6B3A` |
 
-Contrast, computed (WCAG ratios): body text 14.9:1 dark, 16.7:1 light; muted text on a card 6.6:1 and 6.2:1; primary button 9.0:1 and 6.2:1; danger button 7.8:1 and 6.5:1; amber button 9.0:1 and 6.3:1. Disabled controls are 3.2:1 and 3.5:1, which WCAG exempts. The red button today is about 2.0:1.
+Contrast, computed (WCAG ratios): body text 14.9:1 dark, 16.7:1 light; muted text on a card 6.6:1 and 6.2:1; primary button 9.0:1 and 6.2:1; danger button 7.8:1 and 6.5:1; amber button 9.0:1 and 6.3:1. Disabled controls: Material's own 38 percent content was 2.9:1 in dark and 2.3:1 in light, so the theme uses 60 percent, 4.2:1 or more on every surface of both modes, measured by a test. The red button today is about 2.0:1.
 
 ### Shape, type, size
 
 - Corners: buttons 6 dp, cards and panels 20 dp, chips 10 dp, thumbnails 12 dp.
 - Text: body 13, small 11, screen title 1.35 times the body. One family: the platform's (Segoe UI on Windows, Roboto on Android).
+- Type scale in the theme: labelSmall 10, labelMedium 11, labelLarge 13 (medium), bodySmall 12, body 13, titleMedium 16 (semibold), headings 18 and 20; line height 1.4 times the size.
 - Android buttons are 40 dp tall with a 48 dp tap area. Desktop buttons are not changed.
 - Icons: Material Symbols (Apache-2.0) as vector files in the repo, replacing the text glyphs and emoji. No new library and no font.
+- The ten icons: menu, history, settings, trash, close, info, play, check, rotate left, rotate right (Material Symbols Outlined, one vector file each in `OspreyIcons`).
 - Motion: only the job bar expanding and collapsing, and the standard press effect.
 - Desktop gets a visible hover and keyboard-focus state, so every control is reachable with Tab and Enter. No keyboard shortcuts are added.
+- Focus: a 2 dp ring in the text colour on every control, on both platforms (`Modifier.focusRing`, and the Osprey button, icon button, check box and switch that carry it).
 
 ## Names and explanations
 
@@ -161,7 +164,8 @@ Every screen meets these rules, checked in the tests of the issue that builds it
 - Status is never shown by colour alone: each state also has an icon or a word.
 - Text scales: Android at the largest system font size, desktop at 150 and 200 percent, with no clipped or overlapping text.
 - Screen-reader order follows the reading order, every control has a name, and the desktop Tab order follows the screen.
-- The system "remove animations" setting is respected.
+- The system "remove animations" setting is respected: the app adds no animation of its own, so Android's setting governs Material's.
+- A photo's selection toggle is named "Select" and says "Selected" or "Not selected"; the Android top bar is read before the screen.
 
 ## Issues
 
