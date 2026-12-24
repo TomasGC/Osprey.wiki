@@ -21,6 +21,10 @@ Changing the output folder, adding or removing an input, or switching Move / Cop
 
 Why: a job reads the output and input folders when it runs, so a change in between would send its files to another library. A job stuck on one file keeps Settings locked until it ends or is stopped, since Stop acts between two files.
 
+## Appearance (#217)
+
+A choice of **System**, **Light** or **Dark**, under the folders. System follows the light or dark setting of the device; Light and Dark fix the colours whatever the device says. It starts on System, is saved at once, and applies to the whole app as soon as it is chosen, on Android the system bars included. It is not a folder, so it can be changed while a job runs and it never drops a scan.
+
 ## The two kinds of folder
 
 - **Output media folder:** the one root holding the year folders and the [[Trash]]. It is the library every action works on, so once it is set the action screens only ask for the year.
@@ -48,7 +52,7 @@ Folders are compared by volume and path, ignoring case, so the same rules apply 
 
 ## Where it is saved
 
-- **Desktop:** the existing config file in the user's home (`~/.osprey/config.json`), with `output_path` and `input_folders`. Other keys in the file are kept, a corrupt file means "nothing saved yet", and `--library` on the command line still sets the output.
+- **Desktop:** the existing config file in the user's home (`~/.osprey/config.json`), with `output_path`, `input_folders` and `theme`. Other keys in the file are kept, a corrupt file means "nothing saved yet", and `--library` on the command line still sets the output.
 - **Android:** the app's preferences, one persisted folder grant per folder. A saved folder whose grant was revoked is dropped, never reused. The grant of a refused pick or of a removed input is released at once, so grants do not pile up against the system's limit.
 
 ## Android notes
