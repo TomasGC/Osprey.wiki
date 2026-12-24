@@ -34,6 +34,7 @@ The brand is **Bleu Canard `#048B9A`**. It is used where no text sits on it (pro
 | Danger (permanent delete) | `#FFB4AB` on `#561E19` | `#BA1A1A` on `#FFFFFF` |
 | Amber (move to Trash) | `#FFB870` on `#3A1F00` | `#9A4A00` on `#FFFFFF` |
 | Success | `#7FDC9A` | `#1B6B3A` |
+| On a photo (lightbox, card overlays) | `#FFFFFF`, muted `#B8B8B8`, on `#000000` | same |
 
 Contrast, computed (WCAG ratios): body text 14.9:1 dark, 16.7:1 light; muted text on a card 6.6:1 and 6.2:1; primary button 9.0:1 and 6.2:1; danger button 7.8:1 and 6.5:1; amber button 9.0:1 and 6.3:1. Disabled controls: Material's own 38 percent content was 2.9:1 in dark and 2.3:1 in light, so the theme uses 60 percent, 4.2:1 or more on every surface of both modes, measured by a test. The red button today is about 2.0:1.
 
@@ -164,7 +165,7 @@ Every screen meets these rules, checked in the tests of the issue that builds it
 - Status is never shown by colour alone: each state also has an icon or a word.
 - Text scales: Android at the largest system font size, desktop at 150 and 200 percent, with no clipped or overlapping text.
 - Screen-reader order follows the reading order, every control has a name, and the desktop Tab order follows the screen.
-- The system "remove animations" setting is respected: the app adds no animation of its own, so Android's setting governs Material's.
+- The system "remove animations" setting is respected: the app writes no animation of its own (none in the sources, the job bar included), so only Material's built-in transitions (drawer, switch, dialogs) remain, and those are the platform's. Not measured against the setting yet.
 - A photo's selection toggle is named "Select" and says "Selected" or "Not selected"; the Android top bar is read before the screen.
 
 ## Issues
